@@ -1,0 +1,57 @@
+name: Deploy portfolio
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run validate:data
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://yousefsalah.com
+          SITE_INDEXABLE: 'true'
+          PORTFOLIO_STATIC_EXPORT: '1'
+      - run: npm run typecheck
+
+      - name: Publish and verify the release
+        env:
+          PORTFOLIO_DEPLOY_KEY: ${{ secrets.PORTFOLIO_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          latest_commit=$(git ls-remote origin refs/heads/main | cut -f 1)
+          if [[ "$latest_commit" != "$GITHUB_SHA" ]]; then
+            echo "A newer commit is on main. Skipping this release."
+            exit 0
+          fi
+
+          umask 077
+          deploy_dir=$(mktemp -d "$RUNNER_TEMP/portfolio-deploy.XXXXXX")
+          trap 'rm -rf "$deploy_dir"' EXIT
+          printf '%s\n' "$PORTFOLIO_DEPLOY_KEY" > "$deploy_dir/key"
+          unset PORTFOLIO_DEPLOY_KEY
+          tar -czf "$deploy_dir/site.tar.gz" -C out .
+          ssh -T -i "$deploy_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.github/portfolio-vps-known-hosts \
+            -o ConnectTimeout=15 -o ServerAliveInterval=15 \
+            portfolio-deploy@187.124.32.6 "publish $GITHUB_SHA" < "$deploy_dir/site.tar.gz"
