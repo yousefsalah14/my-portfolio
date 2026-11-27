@@ -1,0 +1,1148 @@
+{
+  "preview_skill_ids": ["typescript", "react", "next-js", "nestjs", "mysql", "docker"],
+  "items": [
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "category": "languages",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/javascript.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/javascript/javascript-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "languages",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/typescript.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "stayexpo",
+        "lokalmarknaden",
+        "evaaz-lms",
+        "evaaz-waicy",
+        "food-ordering"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL",
+      "category": "languages",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "html5",
+      "name": "HTML5",
+      "category": "languages",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/html5.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/html5/html5-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "css3",
+      "name": "CSS3",
+      "category": "languages",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/css3.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/css3/css3-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "category": "languages",
+      "source": [
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/python.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/python/python-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "github-n-puzzles"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/react.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "stayexpo",
+        "evaaz-lms",
+        "evaaz-waicy",
+        "evaaz-form",
+        "food-ordering",
+        "chat",
+        "ecommerce"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "next-js",
+      "name": "Next.js",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/nextjs.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nextjs/nextjs-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "lokalmarknaden",
+        "evaaz-waicy"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "tailwind-css",
+      "name": "Tailwind CSS",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/tailwindcss.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/tailwindcss/tailwindcss-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "lokalmarknaden",
+        "evaaz-waicy",
+        "evaaz-form"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "tanstack-query",
+      "name": "TanStack Query",
+      "category": "frontend",
+      "source": [
+        "cv",
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/tanstack-query.svg",
+        "source_url": "https://raw.githubusercontent.com/simple-icons/simple-icons/801eaab5b70f4933137069397ebbd2ce5f9ad56e/icons/reactquery.svg",
+        "source_repository": "https://github.com/simple-icons/simple-icons",
+        "revision": "801eaab5b70f4933137069397ebbd2ce5f9ad56e"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "github-food-ordering-front"
+      ]
+    },
+    {
+      "id": "redux",
+      "name": "Redux",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/redux.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/redux/redux-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "zustand",
+      "name": "Zustand",
+      "category": "frontend",
+      "source": [
+        "cv",
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/zustand.webp",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/zustand/zustand-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "chat"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "github-chat-frontend",
+        "github-studgo"
+      ]
+    },
+    {
+      "id": "formik",
+      "name": "Formik",
+      "category": "frontend",
+      "source": [
+        "cv",
+        "project",
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/formik.svg",
+        "source_url": "https://raw.githubusercontent.com/simple-icons/simple-icons/801eaab5b70f4933137069397ebbd2ce5f9ad56e/icons/formik.svg",
+        "source_repository": "https://github.com/simple-icons/simple-icons",
+        "revision": "801eaab5b70f4933137069397ebbd2ce5f9ad56e"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-form",
+        "ecommerce"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "github-evaaz-registration",
+        "github-ecommerce-frontend"
+      ]
+    },
+    {
+      "id": "responsive-design",
+      "name": "Responsive design",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "arabic-rtl",
+      "name": "Arabic RTL",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-landing"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "multilingual-interfaces",
+      "name": "Multilingual interfaces",
+      "category": "frontend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "react-router",
+      "name": "React Router",
+      "category": "frontend",
+      "source": [
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/react-router.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/reactrouter/reactrouter-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-form",
+        "food-ordering",
+        "chat",
+        "ecommerce"
+      ],
+      "source_ids": [
+        "github-evaaz-registration",
+        "github-food-ordering-front",
+        "github-chat-frontend",
+        "github-ecommerce-frontend"
+      ]
+    },
+    {
+      "id": "react-hook-form",
+      "name": "React Hook Form",
+      "category": "frontend",
+      "source": [
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/react-hook-form.svg",
+        "source_url": "https://raw.githubusercontent.com/simple-icons/simple-icons/801eaab5b70f4933137069397ebbd2ce5f9ad56e/icons/reacthookform.svg",
+        "source_repository": "https://github.com/simple-icons/simple-icons",
+        "revision": "801eaab5b70f4933137069397ebbd2ce5f9ad56e"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering"
+      ],
+      "source_ids": [
+        "github-food-ordering-front"
+      ]
+    },
+    {
+      "id": "recharts",
+      "name": "Recharts",
+      "category": "frontend",
+      "source": [
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering"
+      ],
+      "source_ids": [
+        "github-food-ordering-front",
+        "github-studgo"
+      ]
+    },
+    {
+      "id": "framer-motion",
+      "name": "Framer Motion",
+      "category": "frontend",
+      "source": [
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "github-studgo"
+      ]
+    },
+    {
+      "id": "node-js",
+      "name": "Node.js",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/nodejs.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nodejs/nodejs-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/nestjs.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nestjs/nestjs-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "lokalmarknaden",
+        "evaaz-lms",
+        "food-ordering"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "express-js",
+      "name": "Express.js",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/express.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/express/express-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "stayexpo",
+        "chat",
+        "ecommerce",
+        "job-search"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "rest-apis",
+      "name": "REST APIs",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "jwt",
+      "name": "JWT",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/jwt.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/jwt/jwt-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "job-search"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "oauth-2-0",
+      "name": "OAuth 2.0",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "role-based-access-control",
+      "name": "Role-based access control",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "socket-io",
+      "name": "Socket.IO",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/socketio.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/socketio/socketio-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-lms",
+        "chat"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "websockets",
+      "name": "WebSockets",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "server-sent-events",
+      "name": "Server-Sent Events",
+      "category": "backend",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "swagger",
+      "name": "Swagger",
+      "category": "backend",
+      "source": [
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/swagger.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/swagger/swagger-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering"
+      ],
+      "source_ids": [
+        "github-food-ordering-backend"
+      ]
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "category": "data",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/mysql.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mysql/mysql-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "lokalmarknaden",
+        "evaaz-lms",
+        "food-ordering"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "category": "data",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/mongodb.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mongodb/mongodb-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "stayexpo",
+        "chat",
+        "ecommerce",
+        "job-search"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "typeorm",
+      "name": "TypeORM",
+      "category": "data",
+      "source": [
+        "cv",
+        "project",
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/typeorm.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typeorm/typeorm-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "lokalmarknaden",
+        "evaaz-lms",
+        "food-ordering"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "github-food-ordering-backend"
+      ]
+    },
+    {
+      "id": "mongoose",
+      "name": "Mongoose",
+      "category": "data",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/mongoose.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/mongoose/mongoose-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "sequelize",
+      "name": "Sequelize",
+      "category": "data",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/sequelize.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/sequelize/sequelize-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "database-indexing",
+      "name": "Database indexing",
+      "category": "data",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "category": "data",
+      "source": [
+        "user"
+      ],
+      "icon": {
+        "path": "/skills/elasticsearch.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/elasticsearch/elasticsearch-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "user-confirmed-skills"
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "category": "integrations",
+      "source": [
+        "cv",
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/stripe.svg",
+        "source_url": "https://raw.githubusercontent.com/simple-icons/simple-icons/801eaab5b70f4933137069397ebbd2ce5f9ad56e/icons/stripe.svg",
+        "source_repository": "https://github.com/simple-icons/simple-icons",
+        "revision": "801eaab5b70f4933137069397ebbd2ce5f9ad56e"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering",
+        "ecommerce"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "github-food-ordering-backend"
+      ]
+    },
+    {
+      "id": "cloudinary",
+      "name": "Cloudinary",
+      "category": "integrations",
+      "source": [
+        "cv",
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/cloudinary.svg",
+        "source_url": "https://raw.githubusercontent.com/simple-icons/simple-icons/801eaab5b70f4933137069397ebbd2ce5f9ad56e/icons/cloudinary.svg",
+        "source_repository": "https://github.com/simple-icons/simple-icons",
+        "revision": "801eaab5b70f4933137069397ebbd2ce5f9ad56e"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "chat",
+        "job-search"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "github-chat-backend"
+      ]
+    },
+    {
+      "id": "input-validation",
+      "name": "Input validation",
+      "category": "integrations",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "excel-exports",
+      "name": "Excel exports",
+      "category": "integrations",
+      "source": [
+        "cv",
+        "project",
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "job-search",
+        "evaaz-form"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "github-evaaz-registration"
+      ]
+    },
+    {
+      "id": "axios",
+      "name": "Axios",
+      "category": "integrations",
+      "source": [
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/axios.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/axios/axios-plain.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-form",
+        "food-ordering",
+        "chat"
+      ],
+      "source_ids": [
+        "github-evaaz-registration",
+        "github-food-ordering-front",
+        "github-chat-frontend"
+      ]
+    },
+    {
+      "id": "yup",
+      "name": "Yup",
+      "category": "integrations",
+      "source": [
+        "cv",
+        "project",
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-form",
+        "ecommerce"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "github-evaaz-registration",
+        "github-ecommerce-frontend"
+      ]
+    },
+    {
+      "id": "exceljs",
+      "name": "ExcelJS",
+      "category": "integrations",
+      "source": [
+        "cv",
+        "project",
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-form"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "github-evaaz-registration"
+      ]
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "category": "delivery",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/git.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/git/git-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "category": "delivery",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/docker.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/docker/docker-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "stayexpo",
+        "evaaz-lms"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "category": "delivery",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/githubactions.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/githubactions/githubactions-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "gitlab-ci-cd",
+      "name": "GitLab CI/CD",
+      "category": "delivery",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/gitlab.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/gitlab/gitlab-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "stayexpo"
+      ],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "server-management",
+      "name": "Server management",
+      "category": "delivery",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "delivery",
+      "source": [
+        "user"
+      ],
+      "icon": {
+        "path": "/skills/linux.webp",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/linux/linux-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "user-confirmed-skills"
+      ]
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "category": "delivery",
+      "source": [
+        "github"
+      ],
+      "icon": {
+        "path": "/skills/vite.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vitejs/vitejs-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [
+        "evaaz-form",
+        "food-ordering",
+        "chat"
+      ],
+      "source_ids": [
+        "github-evaaz-registration",
+        "github-food-ordering-front",
+        "github-chat-frontend"
+      ]
+    },
+    {
+      "id": "docker-compose",
+      "name": "Docker Compose",
+      "category": "delivery",
+      "source": [
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering"
+      ],
+      "source_ids": [
+        "github-food-ordering-backend"
+      ]
+    },
+    {
+      "id": "jest",
+      "name": "Jest",
+      "category": "testing",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/jest.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/jest/jest-plain.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "category": "testing",
+      "source": [
+        "cv"
+      ],
+      "icon": {
+        "path": "/skills/playwright.svg",
+        "source_url": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/playwright/playwright-original.svg",
+        "source_repository": "https://github.com/devicons/devicon",
+        "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
+      },
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "unit-testing",
+      "name": "Unit testing",
+      "category": "testing",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "integration-testing",
+      "name": "Integration testing",
+      "category": "testing",
+      "source": [
+        "cv"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "supertest",
+      "name": "Supertest",
+      "category": "testing",
+      "source": [
+        "github"
+      ],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [
+        "food-ordering"
+      ],
+      "source_ids": [
+        "github-food-ordering-backend"
+      ]
+    }
+  ],
+  "rules": [
+    "No invented percentage ratings",
+    "Icons indicate technology identity, not expertise level",
+    "Project associations have per-project evidence notes"
+  ],
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en"
+}

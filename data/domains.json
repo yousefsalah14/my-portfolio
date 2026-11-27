@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "label": "Domains I have worked in",
+  "items": [
+    {
+      "id": "travel-and-hospitality",
+      "name": "Travel and hospitality",
+      "summary": "Corporate travel, hotel discovery and reservation experiences.",
+      "project_ids": [
+        "stayexpo"
+      ],
+      "role_note": "Frontend, backend, integrations and deployment contribution on StayExpo.",
+      "commercial_experience": true
+    },
+    {
+      "id": "destinations-and-real-estate",
+      "name": "Destinations and lifestyle",
+      "summary": "Destination websites spanning visitor experiences, hospitality and residences.",
+      "project_ids": [
+        "diriyah",
+        "wadi-safar"
+      ],
+      "role_note": "Website development team contributions through Digitas ME, Publicis Groupe. Exact project technology stacks are not confirmed.",
+      "commercial_experience": true
+    },
+    {
+      "id": "education-and-training",
+      "name": "Education and training",
+      "summary": "Learning platforms, academy websites, program pages and registration workflows.",
+      "project_ids": [
+        "evaaz-lms",
+        "evaaz-waicy",
+        "evaaz-landing",
+        "bighero-landing",
+        "bighero-lms",
+        "evaaz-form"
+      ],
+      "role_note": "Full-stack work on Evaaz systems and contributions to Big Hero Academy website/LMS. Employer attribution for Big Hero is unconfirmed.",
+      "commercial_experience": true
+    },
+    {
+      "id": "local-commerce",
+      "name": "Local commerce and marketplaces",
+      "summary": "Product discovery and purchase workflows connecting local producers and customers.",
+      "project_ids": [
+        "lokalmarknaden"
+      ],
+      "role_note": "Frontend and backend development for the Swedish and English marketplace. Employer attribution is unconfirmed.",
+      "commercial_experience": true
+    },
+    {
+      "id": "biotechnology",
+      "name": "Biotechnology",
+      "summary": "Company, product and service information for a biotechnology business.",
+      "project_ids": [
+        "nasbiotech"
+      ],
+      "role_note": "Website contribution; this does not imply scientific or biotechnology subject-matter expertise.",
+      "commercial_experience": true
+    },
+    {
+      "id": "commerce-and-realtime-experiments",
+      "name": "Commerce, messaging and recruitment tools",
+      "summary": "Technical projects exploring orders, messaging and job/application APIs.",
+      "project_ids": [
+        "food-ordering",
+        "ecommerce",
+        "chat",
+        "job-search"
+      ],
+      "role_note": "Public repository work. Commercial client delivery, employment attribution and production deployments are not confirmed.",
+      "commercial_experience": null
+    }
+  ],
+  "source_ids": [
+    "enhanced-cv",
+    "verified-project-research",
+    "repository-research"
+  ],
+  "note": "Domain descriptions describe project context, not specialist industry qualifications."
+}

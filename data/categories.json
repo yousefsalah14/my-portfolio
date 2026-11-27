@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "projects": [
+    {
+      "id": "destinations",
+      "label": "Destination websites"
+    },
+    {
+      "id": "travel",
+      "label": "Travel platforms"
+    },
+    {
+      "id": "marketplaces",
+      "label": "Marketplaces"
+    },
+    {
+      "id": "learning",
+      "label": "Learning management systems"
+    },
+    {
+      "id": "landing-pages",
+      "label": "Landing websites"
+    },
+    {
+      "id": "corporate",
+      "label": "Corporate websites"
+    },
+    {
+      "id": "forms",
+      "label": "Forms and workflows"
+    },
+    {
+      "id": "commerce",
+      "label": "Commerce"
+    },
+    {
+      "id": "realtime",
+      "label": "Real-time applications"
+    },
+    {
+      "id": "backend",
+      "label": "Backend APIs"
+    }
+  ],
+  "skills": [
+    {
+      "id": "languages",
+      "label": "Languages"
+    },
+    {
+      "id": "frontend",
+      "label": "Frontend"
+    },
+    {
+      "id": "backend",
+      "label": "Backend"
+    },
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "integrations",
+      "label": "Integrations"
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery"
+    },
+    {
+      "id": "testing",
+      "label": "Testing"
+    }
+  ]
+}

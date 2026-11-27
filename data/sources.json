@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "items": [
+    {
+      "id": "linkedin-profile",
+      "kind": "public-profile",
+      "url": "https://eg.linkedin.com/in/yousef-salah12",
+      "note": "LinkedIn Experience lists a full-time Elsewedy Electric summer internship from July to August 2023. The corresponding credential was issued in August 2023."
+    },
+    {
+      "id": "elsewedy-internship-post",
+      "kind": "public-profile-post",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7104779572197400576/",
+      "note": "Yousef’s completion post identifies Elsewedy Electric Power Systems Projects and describes the internship as experience in information technology."
+    },
+    {
+      "id": "ieee-hsb-season-recap",
+      "kind": "public-profile-post",
+      "url": "https://www.linkedin.com/posts/yousef-salah12_leadership-techinnovation-ieeehelwan-activity-7233509248226258944-5OPC",
+      "note": "Yousef’s IEEE Helwan Student Branch season recap describes his IT Director and Webmaster roles and provides the five volunteering gallery photos."
+    },
+    {
+      "id": "enhanced-cv",
+      "kind": "document",
+      "path": "data/cv/Yousef-Salah-Enhanced-CV.pdf",
+      "note": "User-provided CV as enhanced and corrected in this conversation."
+    },
+    {
+      "id": "user-confirmations",
+      "kind": "conversation",
+      "note": "User confirmed Digitas ME / Publicis Groupe from August 2026, end of prior current jobs July 2026, named client work, the WAICY 2025 Competition Team Lead role and the WAICY KSA Summer Program LMS Engineer role."
+    },
+    {
+      "id": "evaaz-waicy-landing",
+      "kind": "official-website",
+      "url": "https://waicy.evaaz.com/ar",
+      "note": "Evaaz published its WAICY 2025 participation and completion figures and the KSA Summer Program recap."
+    },
+    {
+      "id": "evaaz-program-landing",
+      "kind": "official-website",
+      "url": "https://evaaz.com/",
+      "note": "Evaaz describes the academy's school programs, recorded lessons, student assignments and progress assessments."
+    },
+    {
+      "id": "evaaz-waicy-2025-recap",
+      "kind": "official-website",
+      "label": "Evaaz 2025 recap",
+      "url": "https://waicy.evaaz.com/ar#waicy-2025",
+      "note": "Evaaz's WAICY 2025 participation and completion figures."
+    },
+    {
+      "id": "waicy-2025-results",
+      "kind": "official-results",
+      "label": "Global results (PDF)",
+      "url": "https://waicy-cdn.wholeren.cn/wp-content/uploads/2025/12/WAICY-2025-Winner-Announcement-Global-4.pdf#page=7",
+      "note": "The official WAICY 2025 global winners announcement lists Evaaz Academy teams receiving silver and bronze in the high school AI large language model track on page 7."
+    },
+    {
+      "id": "waicy-2025-ksa-winners",
+      "kind": "official-results",
+      "label": "KSA results (PDF)",
+      "url": "https://waicy-cdn.wholeren.cn/wp-content/uploads/2025/12/WAICY-2025-Winner-Announcement-KSA-1.pdf#page=7",
+      "note": "The official WAICY 2025 Saudi winners announcement lists Evaaz Academy teams placing first and second in the high school AI large language model track on page 7."
+    },
+    {
+      "id": "waicy-2025-saudi-results",
+      "kind": "official-results",
+      "label": "Saudi Press Agency",
+      "url": "https://www.spa.gov.sa/N2467260",
+      "note": "The Saudi Press Agency reported first place globally and 26 awards for Saudi Arabia as a whole."
+    },
+    {
+      "id": "evaaz-waicy-ksa-recap",
+      "kind": "official-website",
+      "label": "Evaaz summer program recap",
+      "url": "https://waicy.evaaz.com/ar#waicy-ksa-2026",
+      "note": "Evaaz's recap of the KSA Summer Program and the national finals in Al Namas."
+    },
+    {
+      "id": "waicy-ksa-summer-program",
+      "kind": "official-website",
+      "url": "https://www.waicy.org/waicy-2026-ksa/",
+      "note": "WAICY describes Evaaz's role as organizer and the summer training and project-building program. Personal employment dates are maintained in the work timeline."
+    },
+    {
+      "id": "verified-project-research",
+      "kind": "prepared-research",
+      "path": "../outputs/Professional-Portfolio-V1/data/projects.json",
+      "note": "Prior verified source and production-site research. Unknown values remain empty."
+    },
+    {
+      "id": "diriyah-company-projects",
+      "kind": "official-website",
+      "url": "https://www.wadisafar.com/en/news/diriyah-signs-financing-agreement-with-banque-saudi-fransi",
+      "note": "Diriyah Company identifies Wadi Safar as one of its masterplans within the Diriyah development."
+    },
+    {
+      "id": "repository-research",
+      "kind": "prepared-research",
+      "path": "../outputs/Portfolio-Inspiration-Pack/data/projects.json",
+      "note": "Previously inspected public README/source/modules. No fresh live API lookup during data preparation."
+    },
+    {
+      "id": "github-evaaz-registration",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/EvaazPollFront",
+      "note": "The registration frontend uses Formik and Yup for forms, ExcelJS for exports, Axios for requests, React Router for navigation, and Vite for builds."
+    },
+    {
+      "id": "github-food-ordering-front",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/food-ordering-front",
+      "note": "The frontend uses React Router and TanStack Query in src/App.tsx, React Hook Form in admin categories, Recharts in the dashboard, Axios for requests, and a Vite configuration."
+    },
+    {
+      "id": "github-food-ordering-backend",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/food-ordering-backend",
+      "note": "The NestJS backend uses TypeORM, Swagger, and Stripe. The repository includes Docker Compose configuration and a Supertest end-to-end test."
+    },
+    {
+      "id": "github-chat-frontend",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/chatapp-frontend",
+      "note": "The chat frontend uses Zustand for authentication state, React Router for navigation, Axios for API requests, and Vite for builds."
+    },
+    {
+      "id": "github-chat-backend",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/chatApp-backend",
+      "note": "The chat backend integrates Cloudinary through src/utils/cloud.js."
+    },
+    {
+      "id": "github-ecommerce-frontend",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/e-commerce-Frontend-",
+      "note": "The e-commerce frontend uses Formik and Yup for forms and React Router for route composition."
+    },
+    {
+      "id": "github-studgo",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/studgo",
+      "note": "The StudGo source imports Framer Motion in its NotFound component and uses Recharts in its attendance views."
+    },
+    {
+      "id": "github-n-puzzles",
+      "kind": "public-repository",
+      "url": "https://github.com/yousefsalah14/nPuzzles_AI_Project",
+      "note": "The repository includes a Python puzzle solver and a Tkinter interface in gui_test.py."
+    },
+    {
+      "id": "user-confirmed-skills",
+      "kind": "conversation",
+      "note": "Yousef confirmed Elasticsearch and Linux for the Skills section."
+    }
+  ],
+  "conventions": {
+    "null": "Unknown or unconfirmed; do not infer.",
+    "empty_skills": "Technical stack not confirmed.",
+    "empty_outcomes": "No quantified outcome verified.",
+    "empty_repositories": "No public source link supplied.",
+    "date_precision": "Preserves month/year/unknown precision from evidence."
+  }
+}

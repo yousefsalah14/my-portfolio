@@ -1,0 +1,25 @@
+@import "./tokens.css";
+* { box-sizing: border-box; }
+html { background: var(--color-bg); accent-color: var(--color-accent); scrollbar-color: var(--color-accent) var(--color-track); }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { min-height: 2.75rem; }
+a { color: inherit; text-underline-offset: .25em; }
+img, video, svg { max-width: 100%; }
+img, video { height: auto; }
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
+.container { width: min(100% - var(--gutter) * 2, var(--content-max)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 1rem; }
+  ::-webkit-scrollbar-track { background: var(--color-track); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  html:has([data-portfolio-home]):has(:is(#projects, #skills, #testimonials, #contact):target) { scroll-behavior: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

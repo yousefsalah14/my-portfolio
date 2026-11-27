@@ -1,0 +1,163 @@
+.screen {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    background: var(--color-bg);
+    animation: dismiss var(--opening-exit) cubic-bezier(.65, 0, .26, 1) var(--opening-hold) backwards;
+  }
+
+  body:focus-within .screen,
+  body:has(:target) .screen {
+    opacity: 0 !important;
+  }
+
+  .frame {
+    --corner-length: .875rem;
+    --corner-line: linear-gradient(var(--color-accent), var(--color-accent));
+    position: relative;
+    isolation: isolate;
+    width: min(42rem, 100% - var(--gutter) * 2);
+    min-height: min(26rem, 56svh);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    gap: clamp(.625rem, 2vh, 1.5rem);
+    padding: clamp(.875rem, 2.5vw, 1.875rem);
+    background:
+      var(--corner-line) left top / var(--corner-length) 1px,
+      var(--corner-line) left top / 1px var(--corner-length),
+      var(--corner-line) right top / var(--corner-length) 1px,
+      var(--corner-line) right top / 1px var(--corner-length),
+      var(--corner-line) left bottom / var(--corner-length) 1px,
+      var(--corner-line) left bottom / 1px var(--corner-length),
+      var(--corner-line) right bottom / var(--corner-length) 1px,
+      var(--corner-line) right bottom / 1px var(--corner-length);
+    background-repeat: no-repeat;
+    animation: foldFrame var(--opening-exit) var(--ease-out) var(--opening-hold) both;
+  }
+
+  .frame::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(circle at 1px 1px, var(--color-ring-teal) 1px, transparent 1.35px) 0 0 / 12px 12px;
+    mask-image: radial-gradient(ellipse at center, #000, transparent 70%);
+    opacity: .24;
+  }
+
+  .metadata {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-3);
+    color: var(--color-muted);
+    font: 500 var(--text-label) / 1.3 var(--font-mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .name {
+    color: var(--color-text);
+  }
+
+  .status,
+  .unit {
+    color: var(--color-accent-hover);
+  }
+
+  .count {
+    position: relative;
+    justify-self: center;
+    display: flex;
+    font: 900 min(clamp(5rem, 27vw, 12.5rem), 32svh) / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .reel {
+    display: block;
+    width: .55em;
+    height: 1em;
+    overflow: hidden;
+  }
+
+  .reel span {
+    display: block;
+  }
+
+  .hundreds {
+    color: var(--color-accent-hover);
+    animation: rollHundreds var(--opening-count-duration) linear both;
+  }
+
+  .tens {
+    animation: roll var(--opening-count-duration) linear both;
+    animation-timing-function: linear(0 0% 5%, .1 10% 15%, .2 20% 25%, .3 30% 35%, .4 40% 45%, .5 50% 55%, .6 60% 65%, .7 70% 75%, .8 80% 85%, .9 90% 95%, 1 100%);
+  }
+
+  .ones {
+    --turns: 4;
+    animation: roll calc(var(--opening-count-duration) / var(--turns)) linear var(--turns) both;
+  }
+
+  .unit {
+    position: absolute;
+    inset-inline-start: calc(100% + .3rem);
+    inset-block-end: .75rem;
+    font: 500 1rem / 1 var(--font-mono);
+  }
+
+  .meter {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .track {
+    height: 2px;
+    background: var(--color-track);
+  }
+
+  .track::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform-origin: left;
+    animation: fill var(--opening-count-duration) linear both;
+  }
+}
+
+@keyframes rollHundreds {
+  0%, 88% { opacity: .35; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-1em); }
+}
+
+@keyframes roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10em); }
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes foldFrame {
+  to { opacity: 0; transform: scaleY(.045); }
+}
+
+@keyframes dismiss {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}

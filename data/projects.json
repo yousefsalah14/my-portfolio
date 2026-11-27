@@ -1,0 +1,800 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "items": [
+    {
+      "id": "diriyah",
+      "name": "Diriyah",
+      "category": "Destination website",
+      "company": "Digitas ME",
+      "company_status": "confirmed",
+      "client": "Diriyah Company",
+      "description": "A destination website bringing together heritage experiences, dining, places to visit, and practical visitor information.",
+      "contribution": "I contribute to Diriyah website development as part of the Digitas ME team, a Publicis Groupe company.",
+      "capabilities": [
+        "Arabic visitor experience and destination content",
+        "Place discovery through an interactive map",
+        "Paths to experiences and visit planning"
+      ],
+      "skills": [],
+      "skill_evidence": "Technical stack not confirmed",
+      "production_url": "https://www.diriyah.sa/ar",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/diriyah-home.jpg",
+          "caption": "Destination homepage",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.diriyah.sa/ar",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/diriyah-map.jpg",
+          "caption": "Places to visit and interactive map",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.diriyah.sa/ar",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Team project; repository not included.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "diriyah-company-projects"
+      ],
+      "cover_image": "/projects/diriyah-home.jpg",
+      "preview_image": "/projects/previews/diriyah.webp",
+      "category_id": "destinations"
+    },
+    {
+      "id": "wadi-safar",
+      "name": "Wadi Safar",
+      "category": "Destination and hospitality",
+      "company": "Digitas ME",
+      "company_status": "confirmed",
+      "client": "Diriyah Company",
+      "description": "A destination website presenting residences, hospitality, and lifestyle experiences through an immersive visual journey.",
+      "contribution": "I contributed to the Wadi Safar website through Digitas ME. This project represents my contribution within the delivery team.",
+      "capabilities": [
+        "Destination storytelling and visual content",
+        "Branded residences and hospitality discovery",
+        "Connected pages for exploring the destination"
+      ],
+      "skills": [],
+      "skill_evidence": "Technical stack not confirmed",
+      "production_url": "https://www.wadisafar.com/en",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/wadi-home.jpg",
+          "caption": "Destination homepage",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.wadisafar.com/en",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/wadi-residences.jpg",
+          "caption": "Branded residences experience",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.wadisafar.com/en",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Public production link added following the request for site links. Team project; repository not included.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "diriyah-company-projects"
+      ],
+      "cover_image": "/projects/wadi-home.jpg",
+      "preview_image": "/projects/previews/wadi-safar.webp",
+      "category_id": "destinations"
+    },
+    {
+      "id": "stayexpo",
+      "name": "StayExpo",
+      "category": "Travel platform",
+      "company": "StayExpo",
+      "company_status": "confirmed",
+      "client": "StayExpo",
+      "description": "A corporate travel platform with hotel discovery, reservation workflows, customer interfaces, and administration tools.",
+      "contribution": "I developed frontend and backend features, integrated third-party services and APIs, and managed servers and automated deployments.",
+      "capabilities": [
+        "Hotel and destination discovery",
+        "Reservation and payment workflows",
+        "Customer interfaces and administration"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "Express.js",
+        "MongoDB",
+        "Docker",
+        "GitLab CI/CD"
+      ],
+      "skill_evidence": "Previously reviewed CV/source; no new stack claims",
+      "production_url": "https://stayexpo.com/home",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/stay-home-2026-11-25.jpg",
+          "caption": "Current production homepage",
+          "kind": "production_capture",
+          "captured_at": "2026-11-25",
+          "source_url": "https://stayexpo.com/home",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/stay-home.jpg",
+          "caption": "Travel homepage and search",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://stayexpo.com/home",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/stay-hotels.jpg",
+          "caption": "Hotel discovery and search interface",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://stayexpo.com/home",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Private GitLab repositories; access verified through connected GitLab.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/stay-home-2026-11-25.jpg",
+      "preview_image": "/projects/previews/stayexpo.webp",
+      "category_id": "travel"
+    },
+    {
+      "id": "lokalmarknaden",
+      "name": "Lokalmarknaden",
+      "category": "Local marketplace",
+      "company": null,
+      "company_status": "unconfirmed; do not infer employer from client brand",
+      "client": "Lokalmarknaden",
+      "description": "A marketplace connecting local producers and customers, with product discovery, maps, cart and order workflows.",
+      "contribution": "I built the marketplace across the frontend and backend, including multilingual interfaces and access for buyers, sellers, and administrators.",
+      "capabilities": [
+        "Local product and producer discovery",
+        "Maps, shopping carts, and order flows",
+        "Separate buyer, seller, and admin permissions"
+      ],
+      "skills": [
+        "Next.js",
+        "TypeScript",
+        "NestJS",
+        "MySQL",
+        "TypeORM",
+        "Tailwind CSS"
+      ],
+      "skill_evidence": "Previously reviewed CV/source; no new stack claims",
+      "production_url": "https://lokalaproducent.se/",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/lokal-home-2026-11-25.jpg",
+          "caption": "Current production homepage",
+          "kind": "production_capture",
+          "captured_at": "2026-11-25",
+          "source_url": "https://lokalaproducent.se/",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/lokal-home.jpg",
+          "caption": "Marketplace homepage",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://lokalaproducent.se/",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/lokal-products.jpg",
+          "caption": "Product catalog and category filters",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://lokalaproducent.se/",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Private GitHub repositories, verified in the signed-in account. The public market repository is a different project.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/lokal-home-2026-11-25.jpg",
+      "preview_image": "/projects/previews/lokalmarknaden.webp",
+      "category_id": "marketplaces"
+    },
+    {
+      "id": "evaaz-lms",
+      "name": "Evaaz LMS",
+      "category": "Learning management system",
+      "company": "Evaaz",
+      "company_status": "confirmed",
+      "client": "Evaaz",
+      "description": "A learning platform for managing education workflows, courses, schools, learner progress, and competition projects.",
+      "contribution": "I developed frontend and backend learning workspaces with role-based access, reporting, real-time features, and automated deployments.",
+      "capabilities": [
+        "Admin, instructor, student, operations, and school supervisor workspaces",
+        "Courses, schools, and learning content",
+        "Competitions, teams, and student projects",
+        "Reporting and learner progress workflows"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "NestJS",
+        "MySQL",
+        "Socket.IO",
+        "Docker",
+        "TypeORM"
+      ],
+      "skill_evidence": "Previously reviewed CV/source; no new stack claims",
+      "production_url": "https://lms.evaaz.tech/",
+      "production_note": "An account is required for internal workspaces.",
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/lms-login.jpg",
+          "caption": "Public sign-in experience",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://lms.evaaz.tech/",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Private GitHub repositories, verified in the signed-in account.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/lms-login.jpg",
+      "preview_image": "/projects/previews/evaaz-lms.webp",
+      "category_id": "learning"
+    },
+    {
+      "id": "evaaz-waicy",
+      "name": "Evaaz WAICY",
+      "category": "Program landing website",
+      "company": "Evaaz",
+      "company_status": "confirmed",
+      "client": "Evaaz",
+      "description": "A bilingual program website with WAICY event information, past results, and registration for families, students, schools, and instructors.",
+      "contribution": "I developed the program website with campaign content, FAQs, registration pathways, and links to the learning platform.",
+      "capabilities": [
+        "Program content and student project stories",
+        "WAICY 2025 participation and results recap",
+        "Arabic and English visitor journeys",
+        "Registration paths for different audiences"
+      ],
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "skill_evidence": "Previously reviewed CV/source; no new stack claims",
+      "production_url": "https://waicy.evaaz.com/ar",
+      "production_note": null,
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/evaaz-waicy-landing",
+          "visibility": "public"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/projects/waicy-home-2026-11-25.jpg",
+          "caption": "Current production homepage",
+          "kind": "production_capture",
+          "captured_at": "2026-11-25",
+          "source_url": "https://waicy.evaaz.com/ar",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/evaaz-landing.jpg",
+          "caption": "WAICY program landing page",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://waicy.evaaz.com/ar",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/evaaz-registration.jpg",
+          "caption": "Registration audience selection",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://waicy.evaaz.com/ar",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Related repositories: current Next.js main landing (private) and earlier WAICY landing (public). The active deployment's exact commit was not established.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research",
+        "evaaz-waicy-landing"
+      ],
+      "cover_image": "/projects/waicy-home-2026-11-25.jpg",
+      "preview_image": "/projects/previews/evaaz-waicy.webp",
+      "category_id": "landing-pages"
+    },
+    {
+      "id": "evaaz-landing",
+      "name": "Evaaz Academy Website",
+      "category": "School program website",
+      "company": "Evaaz",
+      "company_status": "confirmed",
+      "client": "Evaaz",
+      "description": "An Arabic website introducing Evaaz’s programming, AI, and robotics programs for schools in Saudi Arabia.",
+      "contribution": "I contributed to the academy’s main landing page as part of my work on Evaaz’s public websites.",
+      "capabilities": [
+        "Arabic program information and academy overview",
+        "Curriculum and competition schedules by school stage",
+        "Robotics pathways and school program details"
+      ],
+      "skills": ["Arabic RTL"],
+      "skill_evidence": "Arabic right-to-left layout observed on the public production site.",
+      "production_url": "https://evaaz.com/",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/evaaz-academy-home.jpg",
+          "caption": "Evaaz Academy homepage with Arabic navigation",
+          "kind": "production_capture",
+          "captured_at": "2026-11-27",
+          "source_url": "https://evaaz.com/",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/evaaz-academy-programs.jpg",
+          "caption": "Evaaz program offerings and academy history",
+          "kind": "production_capture",
+          "captured_at": "2026-11-27",
+          "source_url": "https://evaaz.com/",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Main academy website confirmed by Yousef. Program details and screenshots come from the public site.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": ["user-confirmations", "evaaz-program-landing"],
+      "cover_image": "/projects/evaaz-academy-home.jpg",
+      "preview_image": "/projects/previews/evaaz-landing.webp",
+      "category_id": "landing-pages"
+    },
+    {
+      "id": "bighero-landing",
+      "name": "Big Hero Academy",
+      "category": "Academy landing website",
+      "company": null,
+      "company_status": "unconfirmed; do not infer employer from client brand",
+      "client": "Big Hero Academy",
+      "description": "An academy website presenting its programs, student projects, branches, and approach to practical technology education.",
+      "contribution": "I contributed to the academy's public website, which introduces the academy and provides routes to programs, courses, and contact information.",
+      "capabilities": [
+        "Academy introduction and program storytelling",
+        "Student project and partner content",
+        "Navigation to courses and branches"
+      ],
+      "skills": [],
+      "skill_evidence": "Technical stack not confirmed",
+      "production_url": "https://www.bigherorobotics.com/",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/hero-home.jpg",
+          "caption": "Academy homepage",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.bigherorobotics.com/",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/hero-story.jpg",
+          "caption": "Academy story and partner content",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.bigherorobotics.com/",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Public academy site link added following the request for site links. No source repository included.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/hero-home.jpg",
+      "preview_image": "/projects/previews/bighero-landing.webp",
+      "category_id": "landing-pages"
+    },
+    {
+      "id": "bighero-lms",
+      "name": "Big Hero LMS",
+      "category": "Learning platform",
+      "company": null,
+      "company_status": "unconfirmed; do not infer employer from client brand",
+      "client": "Big Hero Academy",
+      "description": "Learning platform work for Big Hero Academy, presented separately from the academy's marketing website.",
+      "contribution": "I contributed to the academy's LMS. The previews here show the public course discovery and account access experience.",
+      "capabilities": [
+        "Course discovery by skill level and age",
+        "Course information and learning pathways",
+        "Account sign-in for returning learners"
+      ],
+      "skills": [],
+      "skill_evidence": "Technical stack not confirmed",
+      "production_url": "https://www.bigherorobotics.com/courses",
+      "production_note": "Public course catalog; internal workspaces require an account.",
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/hero-courses.jpg",
+          "caption": "Public course catalog",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.bigherorobotics.com/courses",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/hero-login.jpg",
+          "caption": "Public account sign-in",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.bigherorobotics.com/courses",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Public course catalog link included. Screens show public courses and sign-in, not authenticated learner or admin workspaces. No source repository included.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/hero-login.jpg",
+      "preview_image": "/projects/previews/bighero-lms.webp",
+      "category_id": "learning"
+    },
+    {
+      "id": "nasbiotech",
+      "name": "NASBiotech",
+      "category": "Corporate and product website",
+      "company": null,
+      "company_status": "unconfirmed; do not infer employer from client brand",
+      "client": "NASBiotech",
+      "description": "A biotechnology company website helping visitors explore product categories, product information, and company services.",
+      "contribution": "I contributed to the website presenting NASBiotech's company information, product catalog, services, and contact pathways.",
+      "capabilities": [
+        "Company introduction and service information",
+        "Product catalog with categories and search",
+        "Product details and inquiry pathways"
+      ],
+      "skills": [],
+      "skill_evidence": "Technical stack not confirmed",
+      "production_url": "https://www.nasbiotech.de/",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/nas-home.jpg",
+          "caption": "Corporate homepage",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.nasbiotech.de/",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/nas-products.jpg",
+          "caption": "Product catalog and category navigation",
+          "kind": "production_capture",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": "https://www.nasbiotech.de/",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "User-confirmed project. A matching source repository was not established.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/nas-home.jpg",
+      "preview_image": "/projects/previews/nasbiotech.webp",
+      "category_id": "corporate"
+    },
+    {
+      "id": "evaaz-form",
+      "name": "Evaaz Registration",
+      "category": "Forms and administration",
+      "company": "Evaaz",
+      "company_status": "confirmed",
+      "client": "Evaaz",
+      "description": "Bilingual school and branch registration forms, supported by administration tools for managing and exporting records.",
+      "contribution": "I built the registration flow with input validation and admin tools for search, date filtering, pagination, record management, and Excel exports.",
+      "capabilities": [
+        "Arabic and English registration interfaces",
+        "Required-field and input validation",
+        "Registration management and Excel export"
+      ],
+      "skills": [
+        "React",
+        "Tailwind CSS",
+        "Formik",
+        "Yup",
+        "ExcelJS"
+      ],
+      "skill_evidence": "Previously reviewed CV/source; no new stack claims",
+      "production_url": null,
+      "previously_in_production": true,
+      "production_note": "Previously deployed for Evaaz school registrations.",
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/EvaazPollFront",
+          "visibility": "public"
+        }
+      ],
+      "screenshots": [
+        {
+          "path": "/projects/form-ar.jpg",
+          "caption": "Arabic form - local source preview",
+          "kind": "local_source_preview",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": null,
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/form-en.jpg",
+          "caption": "English form - local source preview",
+          "kind": "local_source_preview",
+          "captured_at": null,
+          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
+          "source_url": null,
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Frontend is public; backend is private. Former production link unavailable; client portfolio contains screenshots only.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ],
+      "cover_image": "/projects/form-ar.jpg",
+      "preview_image": "/projects/previews/evaaz-form.webp",
+      "category_id": "forms"
+    },
+    {
+      "id": "food-ordering",
+      "name": "Food Ordering Platform",
+      "category": "Commerce / dashboards",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "description": "Food catalog, cart, order history and administration with authentication and payment integration.",
+      "contribution": null,
+      "capabilities": [],
+      "skills": [
+        "React",
+        "TypeScript",
+        "NestJS",
+        "MySQL",
+        "TypeORM",
+        "Stripe"
+      ],
+      "skill_evidence": "Source README and prior source review",
+      "production_url": null,
+      "production_note": "No verified production URL included",
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/food-ordering-front",
+          "visibility": "public"
+        },
+        {
+          "url": "https://github.com/yousefsalah14/food-ordering-backend",
+          "visibility": "public"
+        }
+      ],
+      "screenshots": [],
+      "tier": "technical_showcase",
+      "source_note": "Source README and prior source review",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "repository-research"
+      ],
+      "cover_image": null,
+      "category_id": "commerce"
+    },
+    {
+      "id": "chat",
+      "name": "Real-time Chat",
+      "category": "Messaging",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "description": "Messaging application with real-time communication and media handling.",
+      "contribution": null,
+      "capabilities": [],
+      "skills": [
+        "React",
+        "Zustand",
+        "Express.js",
+        "MongoDB",
+        "Socket.IO",
+        "Cloudinary"
+      ],
+      "skill_evidence": "Previously inspected message and socket modules; current manifests",
+      "production_url": null,
+      "production_note": "No verified production URL included",
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/chatapp-frontend",
+          "visibility": "public"
+        },
+        {
+          "url": "https://github.com/yousefsalah14/chatApp-backend",
+          "visibility": "public"
+        }
+      ],
+      "screenshots": [],
+      "tier": "technical_showcase",
+      "source_note": "Previously inspected message and socket modules; current manifests",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "repository-research"
+      ],
+      "cover_image": null,
+      "category_id": "realtime"
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce Application",
+      "category": "Commerce",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "description": "Storefront and backend with cart, authentication and order workflows.",
+      "contribution": null,
+      "capabilities": [],
+      "skills": [
+        "React",
+        "Express.js",
+        "MongoDB",
+        "Formik",
+        "Stripe"
+      ],
+      "skill_evidence": "Previously inspected cart and order modules; current manifests",
+      "production_url": null,
+      "production_note": "No verified production URL included",
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/e-commerce-Frontend-",
+          "visibility": "public"
+        },
+        {
+          "url": "https://github.com/yousefsalah14/E-commerce-Backend-",
+          "visibility": "public"
+        }
+      ],
+      "screenshots": [],
+      "tier": "technical_showcase",
+      "source_note": "Previously inspected cart and order modules; current manifests",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "repository-research"
+      ],
+      "cover_image": null,
+      "category_id": "commerce"
+    },
+    {
+      "id": "job-search",
+      "name": "Job Search API",
+      "category": "Backend / recruitment",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "description": "Recruitment API and related frontend repository for job and application workflows.",
+      "contribution": null,
+      "capabilities": [],
+      "skills": [
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Cloudinary",
+        "Excel exports"
+      ],
+      "skill_evidence": "Previously inspected job controller; current manifest",
+      "production_url": null,
+      "production_note": "No verified production URL included",
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/jobSearch",
+          "visibility": "public"
+        },
+        {
+          "url": "https://github.com/yousefsalah14/jobSearch-front",
+          "visibility": "public"
+        }
+      ],
+      "screenshots": [],
+      "tier": "technical_showcase",
+      "source_note": "Previously inspected job controller; current manifest",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "repository-research"
+      ],
+      "cover_image": null,
+      "category_id": "backend"
+    }
+  ],
+  "rules": [
+    "Team contribution is separate from product capabilities.",
+    "No invented project dates, costs, outcomes, or technology stacks.",
+    "Only public repository URLs are included.",
+    "Production URLs were verified during previous research, not rechecked on 2026-11-27.",
+    "Screenshots are historical production captures or explicitly labeled local source previews."
+  ]
+}

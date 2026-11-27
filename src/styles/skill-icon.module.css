@@ -1,0 +1,34 @@
+.icon {
+  --size: var(--skill-icon-size, 1.5rem);
+  --shadow: rgb(0 0 0 / .48);
+  --monochrome-tone: invert(1);
+  --dark-tone: brightness(1.8);
+  display: block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  object-fit: contain;
+  color: var(--color-accent-hover);
+  filter: var(--tone, brightness(1))
+    drop-shadow(0 calc(var(--size) * .07) calc(var(--size) * .085) var(--shadow))
+    drop-shadow(0 0 calc(var(--size) * .12) color-mix(in srgb, var(--color-accent) 21%, transparent));
+}
+
+:global([data-theme="light"]) .icon {
+  --shadow: rgb(21 40 36 / .22);
+  --monochrome-tone: brightness(1);
+  --dark-tone: brightness(1);
+}
+
+.icon:is([data-skill="express-js"], [data-skill="socket-io"]) {
+  --tone: var(--monochrome-tone);
+}
+
+.icon:is([data-skill="axios"], [data-skill="cloudinary"], [data-skill="mongoose"], [data-skill="mysql"]) {
+  --tone: var(--dark-tone);
+}
+
+.icon[data-skill="next-js"] {
+  border-radius: 50%;
+  outline: 1px solid color-mix(in srgb, var(--color-text) 23%, transparent);
+}

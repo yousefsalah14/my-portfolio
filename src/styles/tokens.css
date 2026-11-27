@@ -1,0 +1,56 @@
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #282828;
+  --color-surface: #303030;
+  --color-surface-raised: #383838;
+  --color-text: #f5f5f2;
+  --color-muted: #b9bbb7;
+  --color-border: #535651;
+  --color-accent: #1eaa98;
+  --color-accent-hover: #49cebb;
+  --color-on-accent: #101e1c;
+  --color-track: color-mix(in srgb, var(--color-accent) 12%, var(--color-bg));
+  --color-ring-teal: #356e6b;
+  --color-ring-copper: #79523b;
+  --color-ring-stone: #696b5c;
+  --font-sans: var(--font-geist, Arial), Helvetica, sans-serif;
+  --font-display: var(--font-barlow, var(--font-sans));
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-label: .875rem;
+  --text-body: 1rem;
+  --text-lead: clamp(1.125rem, 2vw, 1.75rem);
+  --text-heading: clamp(2rem, 5vw, 5rem);
+  --text-display: clamp(3.25rem, 11vw, 12rem);
+  --leading-body: 1.65;
+  --leading-display: .92;
+  --tracking-display: -.055em;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+  --content-max: 90rem;
+  --radius-small: .25rem;
+  --radius-medium: .75rem;
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-reveal: 600ms;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #f2f6f4;
+  --color-surface: #ffffff;
+  --color-surface-raised: #e6eeea;
+  --color-text: #202724;
+  --color-muted: #53615b;
+  --color-border: #a4b6ac;
+  --color-accent: #087a6c;
+  --color-accent-hover: #065e54;
+  --color-on-accent: #ffffff;
+}

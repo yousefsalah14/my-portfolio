@@ -1,0 +1,31 @@
+{
+  "id": "yousef-pixel",
+  "path": "/images/character/yousef-pixel.png",
+  "alt": "Pixel art portrait of Yousef Salah smiling and waving, in a dark striped polo and trousers.",
+  "createdAt": "2026-11-27",
+  "type": "static-character",
+  "generator": "built-in image_gen",
+  "identityReference": "User supplied face photos, including dark polo portrait and Nile-side portrait.",
+  "styleReference": "User supplied retro full-body pixel character example; not copied.",
+  "width": 1086,
+  "height": 1448,
+  "mode": "RGBA",
+  "hasTransparency": true,
+  "animation": null,
+  "notes": "Single full-body character with alpha transparency; no animation frames generated. Original source photos are not copied into public assets.",
+  "prompt": "Create one original full-body pixel-art character of Yousef Salah based on supplied photos. Preserve medium brown skin, short dark curls with faded sides, oval face, broad smile, dark eyebrows, subtle mustache and short chin beard. Dark navy polo with muted grey vertical stripes, charcoal trousers and dark sneakers with light soles. One hand raised in a relaxed greeting. Polished 16-bit style, crisp pixel clusters, restrained palette, entire head, hands and shoes visible. Transparent background with alpha, no scenery, text, logos, glasses, hat or props; one character only, not a sprite sheet.",
+  "variants": [
+    {
+      "path": "/images/character/yousef-pixel-4x6.png",
+      "width": 1024,
+      "height": 1536,
+      "aspectRatio": "2:3",
+      "requestedRatio": "4:6",
+      "mode": "RGBA",
+      "hasTransparency": true,
+      "generator": "built-in image_gen",
+      "prompt": "Canvas-only reframe: create ONE 1024x1536 portrait PNG (exact 2:3 / 4:6 ratio) with this same single full-body waving pixel-art character centered on true transparent background. Preserve his exact appearance, face, colors, clothing, pose, pixel style, and proportions. Add transparent padding as needed; no cropped body parts, no distortion, no redraw, no extra poses, no sprite sheet, no text, no background. Static image."
+    }
+  ],
+  "preferredAsset": "/images/character/yousef-pixel-4x6.png"
+}

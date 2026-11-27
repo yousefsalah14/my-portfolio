@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "person": {
+    "name": "Yousef Salah Yousef",
+    "title": "Full Stack Developer",
+    "location": {
+      "city": "Cairo",
+      "country": "Egypt"
+    },
+    "contacts": {
+      "email": "yousefsalah1242003@gmail.com",
+      "email_url": "mailto:yousefsalah1242003@gmail.com",
+      "phone": "+20 120 150 1922",
+      "phone_url": "tel:+201201501922",
+      "github": "https://github.com/yousefsalah14",
+      "linkedin": "https://www.linkedin.com/in/yousef-salah12"
+    }
+  },
+  "summary": "Full Stack Developer building web applications, business dashboards, and REST APIs for travel, education, and e-commerce. Experienced in React and Next.js interfaces, Node.js, NestJS and Express backends, authentication, SQL and NoSQL data, real-time features, integrations, and production deployment.",
+  "files": {
+    "pdf": "/documents/Yousef-Salah-CV.pdf",
+    "source_pdf": "data/cv/Yousef-Salah-Enhanced-CV.pdf",
+    "editable": "data/cv/Yousef-Salah-Enhanced-CV.docx",
+    "extracted_text": "data/cv/source-text.txt"
+  },
+  "work_ids": [
+    "digitas-me",
+    "stayexpo",
+    "shift-up-solutions",
+    "armstrong",
+    "evaaz",
+    "ischool"
+  ],
+  "education_ids": [
+    "helwan-bsc"
+  ],
+  "activity_ids": [
+    "ieee-hsb",
+    "ieee-best-technical-director",
+    "ieee-best-volunteer",
+    "modifier-7",
+    "ischool-teaching"
+  ],
+  "selected_project_ids": [
+    "stayexpo",
+    "lokalmarknaden",
+    "evaaz-lms",
+    "evaaz-waicy",
+    "bighero-landing",
+    "bighero-lms",
+    "diriyah",
+    "wadi-safar",
+    "evaaz-form",
+    "nasbiotech"
+  ],
+  "skill_ids": [
+    "javascript",
+    "typescript",
+    "sql",
+    "html5",
+    "css3",
+    "react",
+    "next-js",
+    "tailwind-css",
+    "tanstack-query",
+    "redux",
+    "zustand",
+    "formik",
+    "responsive-design",
+    "arabic-rtl",
+    "multilingual-interfaces",
+    "node-js",
+    "nestjs",
+    "express-js",
+    "rest-apis",
+    "jwt",
+    "oauth-2-0",
+    "role-based-access-control",
+    "socket-io",
+    "websockets",
+    "server-sent-events",
+    "mysql",
+    "mongodb",
+    "typeorm",
+    "mongoose",
+    "sequelize",
+    "database-indexing",
+    "stripe",
+    "cloudinary",
+    "input-validation",
+    "excel-exports",
+    "git",
+    "docker",
+    "github-actions",
+    "gitlab-ci-cd",
+    "server-management",
+    "jest",
+    "playwright",
+    "unit-testing",
+    "integration-testing"
+  ],
+  "languages": [
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Very Good"
+    }
+  ],
+  "source_ids": [
+    "enhanced-cv",
+    "user-confirmations"
+  ]
+}

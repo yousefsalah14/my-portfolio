@@ -1,0 +1,36 @@
+[data-scroll-section] {
+  position: relative;
+}
+
+[data-section-rule] {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: min(36%, 14rem);
+  block-size: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+  transform-origin: left;
+}
+
+[data-scroll-mask] {
+  display: inline-block;
+  overflow: clip;
+  margin-block: -.12em;
+  padding-block: .12em;
+  vertical-align: bottom;
+}
+
+[data-scroll-mask] > span {
+  display: block;
+}
+
+[data-scroll-media] {
+  overflow: clip;
+}
+
+[data-reveal]:focus-within,
+[data-panel-piece]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}

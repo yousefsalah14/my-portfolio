@@ -1,0 +1,173 @@
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const errors = [];
+const checkedAssets = new Set();
+const fail = (message) => errors.push(message);
+const isText = (value) => typeof value === 'string' && value.trim().length > 0;
+
+async function jsonFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const lists = await Promise.all(entries.map(async (entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return jsonFiles(path);
+    return entry.isFile() && entry.name.endsWith('.json') ? [path] : [];
+  }));
+  return lists.flat();
+}
+
+async function checkAsset(value, label) {
+  const path = resolve(root, 'public', value.replace(/^\/+/, ''));
+  if (!path.startsWith(resolve(root, 'public') + sep)) {
+    fail(`${label}: public path escapes public/`);
+    return;
+  }
+  if (checkedAssets.has(path)) return;
+  checkedAssets.add(path);
+  try {
+    if (!(await stat(path)).isFile()) fail(`${label}: not a file (${value})`);
+  } catch {
+    fail(`${label}: asset missing (${value})`);
+  }
+}
+
+async function walk(value, label) {
+  if (Array.isArray(value)) {
+    const ids = new Set();
+    for (const [index, item] of value.entries()) {
+      if (item && typeof item === 'object' && 'id' in item) {
+        if (!isText(item.id)) fail(`${label}[${index}]: ID must be nonempty text`);
+        else if (ids.has(item.id)) fail(`${label}: duplicate ID ${item.id}`);
+        else ids.add(item.id);
+      }
+      await walk(item, `${label}[${index}]`);
+    }
+  } else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      const childLabel = `${label}.${key}`;
+      if (typeof child === 'string' && child.startsWith('/') && !child.startsWith('//')) {
+        await checkAsset(child, childLabel);
+      }
+      if (typeof child === 'string' && /^https?:\/\//.test(child)) {
+        try {
+          const url = new URL(child);
+          if (url.protocol !== 'https:') fail(`${childLabel}: use HTTPS`);
+          if (url.username || url.password) fail(`${childLabel}: URL contains credentials`);
+          if ([...url.searchParams.keys()].some((name) => /token|secret|password|api.?key/i.test(name))) {
+            fail(`${childLabel}: URL contains a sensitive query parameter`);
+          }
+        } catch { fail(`${childLabel}: invalid URL`); }
+      }
+      await walk(child, childLabel);
+    }
+  }
+}
+
+const files = [...await jsonFiles(join(root, 'data')), ...await jsonFiles(join(root, 'public'))];
+const documents = new Map();
+for (const file of files) {
+  const name = relative(root, file);
+  try {
+    const document = JSON.parse(await readFile(file, 'utf8'));
+    documents.set(name, document);
+    await walk(document, name);
+  } catch (error) { fail(`${name}: ${error.message}`); }
+}
+const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context'];
+for (const name of required) if (!documents.has(`data/${name}.json`)) fail(`Required data/${name}.json is missing or invalid`);
+const get = (name) => documents.get(`data/${name}.json`);
+const projectItems = get('projects')?.items ?? [];
+const projectIds = new Set(projectItems.map((item) => item.id));
+const skillIds = new Set((get('skills')?.items ?? []).map((item) => item.id));
+const sourceIds = new Set((get('sources')?.items ?? []).map((item) => item.id));
+
+// Explicitly reviewed PUBLIC repositories. Additions require a fresh visibility check.
+// A `visibility: public` claim alone must not accidentally expose a private URL.
+const publicRepositories = new Set([
+  'https://github.com/yousefsalah14/evaaz-waicy-landing',
+  'https://github.com/yousefsalah14/EvaazPollFront',
+  'https://github.com/yousefsalah14/food-ordering-front',
+  'https://github.com/yousefsalah14/food-ordering-backend',
+  'https://github.com/yousefsalah14/chatapp-frontend',
+  'https://github.com/yousefsalah14/chatApp-backend',
+  'https://github.com/yousefsalah14/e-commerce-Frontend-',
+  'https://github.com/yousefsalah14/E-commerce-Backend-',
+  'https://github.com/yousefsalah14/jobSearch',
+  'https://github.com/yousefsalah14/jobSearch-front',
+]);
+
+function checkReferences(value, label) {
+  if (Array.isArray(value)) value.forEach((item, index) => checkReferences(item, `${label}[${index}]`));
+  else if (value && typeof value === 'object') {
+    for (const [key, child] of Object.entries(value)) {
+      if (['project_ids', 'selected_project_ids'].includes(key) && Array.isArray(child)) {
+        child.forEach((id) => { if (!projectIds.has(id)) fail(`${label}.${key}: unknown project ${id}`); });
+      }
+      if (key === 'preview_skill_ids' && Array.isArray(child)) {
+        child.forEach((id) => { if (!skillIds.has(id)) fail(`${label}.${key}: unknown skill ${id}`); });
+      }
+      if (key === 'source_ids' && Array.isArray(child)) {
+        child.forEach((id) => { if (!sourceIds.has(id)) fail(`${label}.${key}: unknown source ${id}`); });
+      }
+      if (key === 'repositories' && Array.isArray(child)) {
+        child.forEach((repository) => {
+          if (repository.visibility !== 'public' || !publicRepositories.has(repository.url)) {
+            fail(`${label}.repositories: repository is not on the reviewed public allowlist`);
+          }
+        });
+      }
+      checkReferences(child, `${label}.${key}`);
+    }
+  }
+}
+for (const [name, document] of documents) checkReferences(document, name);
+
+for (const project of projectItems) {
+  const label = `Project ${project.id}`;
+  if (!isText(project.name) || !isText(project.description)) fail(`${label}: name and description are required`);
+  if (!Object.hasOwn(project, 'production_url')) fail(`${label}: production_url must be explicit (URL or null)`);
+  else if (project.production_url !== null && !/^https:\/\//.test(project.production_url)) fail(`${label}: invalid production URL`);
+  if (!Array.isArray(project.screenshots)) fail(`${label}: screenshots must be an array, even when empty`);
+  if (!project.production_url && !project.screenshots?.length && !project.repositories?.length) {
+    fail(`${label}: needs a production link, screenshot or verified public source link`);
+  }
+  for (const screenshot of project.screenshots ?? []) {
+    if (screenshot.visibility !== 'public') fail(`${label}: non-public screenshot`);
+    if (!isText(screenshot.path) || !isText(screenshot.caption) || !isText(screenshot.kind)) fail(`${label}: screenshot path, caption and kind required`);
+  }
+  if (project.cover_image && !project.screenshots?.some((image) => image.path === project.cover_image)) fail(`${label}: cover image is absent from screenshots`);
+}
+
+for (const testimonial of get('testimonials')?.items ?? []) {
+  const label = `Testimonial ${testimonial.id}`;
+  if (testimonial.verified !== true || testimonial.attribution_consent !== true || !isText(testimonial.author_name) || !isText(testimonial.source_reference)) {
+    fail(`${label}: verification, permission and attribution evidence are required`);
+  }
+
+  const { video, quote } = testimonial;
+  if (video) {
+    if (quote !== null || !/^\/(?!\/).+\.mp4$/.test(video.path) || !/^\/(?!\/).+/.test(video.poster)) {
+      fail(`${label}: video requires a local MP4 and poster with a null quote`);
+    }
+    if (![video.width, video.height, video.duration_seconds].every((value) => Number.isInteger(value) && value > 0)) {
+      fail(`${label}: video dimensions and duration must be positive integers`);
+    }
+    if (video.captions && (!/^\/(?!\/).+\.vtt$/.test(video.captions.path) || !isText(video.captions.language) || !isText(video.captions.label))) {
+      fail(`${label}: captions require a local WebVTT file, language and label`);
+    }
+  } else if (!isText(quote)) {
+    fail(`${label}: a written quote or video is required`);
+  }
+}
+for (const section of get('portfolio-context')?.planned_sections ?? []) {
+  for (const file of section.data_files ?? []) if (!documents.has(`data/${file}`)) fail(`Context section ${section.id}: missing ${file}`);
+}
+
+if (errors.length) {
+  console.error(`Data validation failed (${errors.length}):\n${errors.map((error) => `- ${error}`).join('\n')}`);
+  process.exitCode = 1;
+} else {
+  console.log(`Data valid: ${documents.size} JSON files, ${projectItems.length} projects, ${checkedAssets.size} public assets; IDs, references, URLs and testimonial policy checked.`);
+}

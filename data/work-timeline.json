@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "items": [
+    {
+      "company": "Digitas ME",
+      "role": "Full Stack Developer",
+      "start": "2026-08",
+      "end": null,
+      "summary": "Part of Publicis Groupe; team contribution to Diriyah and Wadi Safar.",
+      "id": "digitas-me",
+      "kind": "employment",
+      "is_current": true,
+      "date_precision": "month",
+      "source_ids": [
+        "enhanced-cv",
+        "user-confirmations"
+      ],
+      "project_ids": [
+        "diriyah",
+        "wadi-safar"
+      ],
+      "company_url": "https://www.digitas.com/en-ae/",
+      "company_description": "Publicis Groupe agency working across digital products, experience design, and marketing technology.",
+      "company_logo": {
+        "path": "/companies/digitas-me.webp",
+        "source_url": "https://www.digitas.com/sites/en-ae/themes/digitasae/assets/fav-icons/apple-touch-icon.png"
+      }
+    },
+    {
+      "company": "StayExpo",
+      "role": "Full Stack Developer (Part Time)",
+      "start": "2026-02",
+      "end": "2026-07",
+      "summary": "Frontend, backend, integrations, servers and deployments.",
+      "id": "stayexpo",
+      "kind": "employment",
+      "is_current": false,
+      "date_precision": "month",
+      "source_ids": [
+        "enhanced-cv",
+        "user-confirmations"
+      ],
+      "project_ids": [
+        "stayexpo"
+      ],
+      "company_url": "https://stayexpo.com/",
+      "company_description": "Corporate travel platform for hotels, flights, and business travel bookings.",
+      "company_logo": {
+        "path": "/companies/stayexpo.webp",
+        "source_url": "https://stayexpo.com/stayexpo-favicon.png"
+      }
+    },
+    {
+      "company": "Shift Up Solutions",
+      "role": "Full Stack Developer",
+      "start": "2026-01",
+      "end": "2026-07",
+      "summary": "Full-stack applications, APIs and real-time features.",
+      "id": "shift-up-solutions",
+      "kind": "employment",
+      "is_current": false,
+      "date_precision": "month",
+      "source_ids": [
+        "enhanced-cv",
+        "user-confirmations"
+      ],
+      "project_ids": [],
+      "company_url": "https://shiftup-solutions.com/",
+      "company_description": "Cairo-based software company that builds web and mobile applications, learning platforms, and business systems.",
+      "company_logo": {
+        "path": "/companies/shift-up-solutions.webp",
+        "source_url": "https://shiftup-solutions.com/wp-content/uploads/2025/08/shift-up-icon1-300x300.webp"
+      }
+    },
+    {
+      "company": "Armstrong",
+      "role": "Backend Developer (Remote)",
+      "start": "2025-04",
+      "end": "2025-11",
+      "summary": "Express and MongoDB APIs for projects under DECI.",
+      "id": "armstrong",
+      "kind": "employment",
+      "is_current": false,
+      "date_precision": "month",
+      "source_ids": [
+        "enhanced-cv",
+        "user-confirmations"
+      ],
+      "project_ids": [],
+      "company_url": "https://armstrongedu.com/",
+      "company_description": "Education technology platform offering coding, AI, robotics, and STEM programs. Armstrong partners with Egypt’s Digital Egypt Cubs Initiative.",
+      "company_logo": {
+        "path": "/companies/armstrong.webp",
+        "source_url": "https://armstrongedu.com/logomark.png"
+      }
+    },
+    {
+      "company": "Evaaz",
+      "role": "EdTech Developer & Full Stack Developer (Remote)",
+      "start": "2024-04",
+      "end": "2025-12",
+      "summary": "Built landing pages, the learning management system, and tools for registration, reporting, and education operations. Also contributed to curriculum development.",
+      "id": "evaaz",
+      "kind": "employment",
+      "is_current": false,
+      "date_precision": "month",
+      "source_ids": [
+        "enhanced-cv",
+        "user-confirmations",
+        "evaaz-waicy-landing",
+        "evaaz-program-landing",
+        "evaaz-waicy-2025-recap",
+        "waicy-2025-results",
+        "waicy-2025-ksa-winners",
+        "waicy-2025-saudi-results",
+        "evaaz-waicy-ksa-recap",
+        "waicy-ksa-summer-program"
+      ],
+      "project_ids": [
+        "evaaz-lms",
+        "evaaz-waicy",
+        "evaaz-landing",
+        "evaaz-form"
+      ],
+      "programs": [
+        {
+          "id": "waicy-2025",
+          "name": "WAICY 2025",
+          "role": "Competition Team Lead",
+          "project_ids": ["evaaz-waicy"],
+          "features": [],
+          "highlights": [
+            {
+              "text": "Evaaz reported 838 participants and a 94% completion rate for its 2025 edition.",
+              "source_ids": ["evaaz-waicy-2025-recap"]
+            },
+            {
+              "text": "Evaaz Academy teams earned global silver and bronze and placed first and second in Saudi Arabia in the high school AI large language model track.",
+              "source_ids": ["waicy-2025-results", "waicy-2025-ksa-winners"]
+            },
+            {
+              "text": "Saudi Arabia placed first globally with 26 awards across the competition.",
+              "source_ids": ["waicy-2025-saudi-results"]
+            }
+          ]
+        },
+        {
+          "id": "waicy-ksa-summer",
+          "name": "WAICY KSA Summer Program",
+          "role": "LMS Engineer",
+          "project_ids": ["evaaz-lms"],
+          "features": [
+            "Role-based workspaces for students, instructors and administrators",
+            "Course content, team management and student project workflows",
+            "Learner progress tracking and reporting"
+          ],
+          "highlights": [
+            {
+              "text": "Students built AI, robotics and smart-city projects and presented them at the national finals in Al Namas.",
+              "source_ids": ["evaaz-waicy-ksa-recap"]
+            }
+          ]
+        }
+      ],
+      "company_url": "https://evaaz.com/",
+      "company_description": "Saudi education technology company offering schools programs in programming, AI, and robotics.",
+      "company_logo": {
+        "path": "/companies/evaaz.webp",
+        "source_url": "https://evaaz.com/assets/img/logo.png"
+      }
+    },
+    {
+      "company": "iSchool",
+      "role": "Coding Instructor",
+      "start": "2024-03",
+      "end": "2025-07",
+      "summary": "Project-based programming and AI instruction.",
+      "id": "ischool",
+      "kind": "employment",
+      "is_current": false,
+      "date_precision": "month",
+      "source_ids": [
+        "enhanced-cv",
+        "user-confirmations"
+      ],
+      "project_ids": [],
+      "company_url": "https://ischooltech.com/eg/home",
+      "company_description": "Education technology company that teaches coding and AI to children and teens.",
+      "company_logo": {
+        "path": "/companies/ischool.webp",
+        "source_url": "https://ischooltech.com/favicon.png"
+      }
+    },
+    {
+      "company": "Elsewedy Electric",
+      "role": "Summer Internship (Full-time)",
+      "start": "2023-07",
+      "end": "2023-08",
+      "credential_issued": "2023-08",
+      "summary": "Completed the summer internship at Elsewedy Electric Power Systems Projects (PSP) and gained practical exposure to information technology.",
+      "id": "elsewedy-electric-internship",
+      "kind": "internship",
+      "is_current": false,
+      "date_precision": "month",
+      "source_ids": [
+        "linkedin-profile",
+        "elsewedy-internship-post"
+      ],
+      "project_ids": [],
+      "company_url": "https://www.elsewedyelectric.com/",
+      "company_description": "Egyptian engineering and infrastructure group working across electrical products, energy, and infrastructure projects.",
+      "company_logo": {
+        "path": "/companies/elsewedy-electric.webp",
+        "source_url": "https://www.elsewedyelectric.com/apple-touch-icon.png"
+      },
+      "gallery": [
+        {
+          "path": "/experience/elsewedy-internship-office.webp",
+          "caption": "Beside the Elsewedy Electric sign, July 2023",
+          "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7084195905033183232/"
+        },
+        {
+          "path": "/experience/elsewedy-internship-ceremony.webp",
+          "caption": "Holding the completion certificate at the Elsewedy Electric internship ceremony, 2023",
+          "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7104779572197400576/"
+        },
+        {
+          "path": "/experience/elsewedy-internship-certificate.jpg",
+          "caption": "Elsewedy Electric information technology internship completion certificate, 2023"
+        }
+      ]
+    }
+  ],
+  "note": "Employment dates come from the CV and user corrections. The Elsewedy Electric role and dates come from Yousef’s LinkedIn Experience section."
+}

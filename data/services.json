@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "label": "What I can do",
+  "intro": "I build new web products from interface to deployment and help teams extend the applications they already use.",
+  "items": [
+    {
+      "id": "web-applications",
+      "title": "Full-stack web applications",
+      "summary": "Build connected interfaces, APIs and data workflows for real products.",
+      "deliverables": [
+        "Responsive frontend interfaces",
+        "Backend APIs and data models",
+        "Authentication and role-based access"
+      ],
+      "skills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "NestJS",
+        "Express.js",
+        "MySQL",
+        "MongoDB"
+      ],
+      "project_ids": [
+        "stayexpo",
+        "lokalmarknaden",
+        "evaaz-lms"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ]
+    },
+    {
+      "id": "websites-and-landings",
+      "title": "Websites and landing pages",
+      "summary": "Create clear, responsive websites with multilingual content and useful paths to registration or contact.",
+      "deliverables": [
+        "Responsive pages",
+        "Arabic and English experiences",
+        "Content and registration journeys"
+      ],
+      "skills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "Arabic RTL"
+      ],
+      "project_ids": [
+        "evaaz-waicy",
+        "evaaz-landing",
+        "bighero-landing",
+        "nasbiotech"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ]
+    },
+    {
+      "id": "dashboards-and-workflows",
+      "title": "Dashboards and business tools",
+      "summary": "Build workspaces that help teams manage people, content, orders and operations.",
+      "deliverables": [
+        "Admin and role-specific workspaces",
+        "Search, filtering and record management",
+        "Reporting and Excel exports"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "NestJS",
+        "Formik",
+        "Excel exports"
+      ],
+      "project_ids": [
+        "evaaz-lms",
+        "evaaz-form",
+        "lokalmarknaden"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ]
+    },
+    {
+      "id": "apis-and-integrations",
+      "title": "APIs and integrations",
+      "summary": "Connect frontend experiences to backend services, external APIs and real-time updates.",
+      "deliverables": [
+        "REST APIs",
+        "Authentication and access control",
+        "Third-party service integrations",
+        "Real-time features"
+      ],
+      "skills": [
+        "Node.js",
+        "NestJS",
+        "Express.js",
+        "REST APIs",
+        "Socket.IO",
+        "WebSockets",
+        "Server-Sent Events"
+      ],
+      "project_ids": [
+        "stayexpo",
+        "evaaz-lms",
+        "chat",
+        "job-search"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "repository-research"
+      ]
+    },
+    {
+      "id": "production-and-maintenance",
+      "title": "Deployment and ongoing development",
+      "summary": "Support applications through releases, server management and continued feature development.",
+      "deliverables": [
+        "Application deployment",
+        "CI/CD setup",
+        "Server management",
+        "Maintenance and iterative improvements"
+      ],
+      "skills": [
+        "Git",
+        "Docker",
+        "GitHub Actions",
+        "GitLab CI/CD",
+        "Server management"
+      ],
+      "project_ids": [
+        "stayexpo",
+        "evaaz-lms"
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "verified-project-research"
+      ]
+    }
+  ],
+  "note": "Capability descriptions are based on the CV and verified project work. No price, guaranteed outcome, deadline or availability is implied."
+}

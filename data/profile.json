@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "content_language": "en",
+  "id": "yousef-salah",
+  "name": "Yousef Salah Yousef",
+  "display_name": "Yousef Salah",
+  "title": "Full Stack Developer",
+  "location": {
+    "city": "Cairo",
+    "country": "Egypt"
+  },
+  "contacts": {
+    "email": "yousefsalah1242003@gmail.com",
+    "email_url": "mailto:yousefsalah1242003@gmail.com",
+    "phone": "+20 120 150 1922",
+    "phone_url": "tel:+201201501922",
+    "github": "https://github.com/yousefsalah14",
+    "linkedin": "https://www.linkedin.com/in/yousef-salah12"
+  },
+  "headline": "I build web apps that make complex work easier.",
+  "bio": "I am a full-stack developer based in Cairo. I build websites, learning platforms, marketplaces, and business tools with React, Next.js, Node.js, and NestJS. My work spans frontend development, APIs, databases, integrations, and production deployments. I currently work at Digitas ME, part of Publicis Groupe.",
+  "minimum_years_of_experience": 2,
+  "languages": [
+    {
+      "name": "Arabic",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Very Good"
+    }
+  ],
+  "cv": {
+    "pdf": "/documents/Yousef-Salah-CV.pdf",
+    "editable_source": "data/cv/Yousef-Salah-Enhanced-CV.docx"
+  },
+  "availability": null,
+  "hourly_rate": null,
+  "testimonials": [],
+  "updated_at": "2026-11-27",
+  "source_ids": [
+    "enhanced-cv",
+    "user-confirmations"
+  ],
+  "interests": [
+    "System design",
+    "Backend architecture",
+    "Real-time applications",
+    "Thoughtful interfaces",
+    "Teaching and mentoring"
+  ],
+  "current_company": {
+    "name": "Digitas ME",
+    "parent": "Publicis Groupe",
+    "start": "2026-08"
+  }
+}

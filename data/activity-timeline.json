@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "items": [
+    {
+      "id": "ieee-hsb",
+      "kind": "volunteering",
+      "title": "Web Volunteer, Director and Webmaster",
+      "organization": "IEEE Helwan Student Branch",
+      "start": "2023",
+      "end": "2025",
+      "date_precision": "year",
+      "summary": "Led web and mobile tracks and mentored developers.",
+      "organization_logo": {
+        "path": "/companies/ieee-helwan-student-branch.webp",
+        "source_url": "https://ieeehsb.com/assets/logos/ieeeIcon.png"
+      },
+      "gallery": [
+        {
+          "path": "/experience/ieee-hsb-award-with-team.webp",
+          "caption": "Yousef holding an award with fellow IEEE Helwan Student Branch members"
+        },
+        {
+          "path": "/experience/ieee-hsb-award-portrait.webp",
+          "caption": "Yousef with his IEEE Helwan Student Branch award"
+        },
+        {
+          "path": "/experience/ieee-hsb-on-stage.webp",
+          "caption": "Yousef on stage with a microphone"
+        },
+        {
+          "path": "/experience/ieee-hsb-group-on-stage.webp",
+          "caption": "IEEE Helwan Student Branch group photo on stage"
+        },
+        {
+          "path": "/experience/ieee-hsb-event-portrait.webp",
+          "caption": "Yousef at an IEEE Helwan Student Branch event"
+        }
+      ],
+      "source_ids": [
+        "enhanced-cv",
+        "ieee-hsb-season-recap"
+      ]
+    },
+    {
+      "id": "ieee-best-technical-director",
+      "kind": "award",
+      "title": "Best Technical Director",
+      "organization": "IEEE Helwan Student Branch",
+      "start": null,
+      "end": null,
+      "date_precision": "unknown",
+      "context_period": "2023–2025",
+      "summary": "Recognized during IEEE HSB involvement. Exact award date is not recorded.",
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "ieee-best-volunteer",
+      "kind": "award",
+      "title": "Best Volunteer",
+      "organization": "IEEE Helwan Student Branch",
+      "start": null,
+      "end": null,
+      "date_precision": "unknown",
+      "context_period": "2023–2025",
+      "summary": "Recognized during IEEE HSB involvement. Exact award date is not recorded.",
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "modifier-7",
+      "kind": "judging",
+      "title": "Modifier 7 competition judge",
+      "organization": "IEEE Helwan Student Branch",
+      "start": null,
+      "end": null,
+      "date_precision": "unknown",
+      "context_period": "2023–2025",
+      "summary": "Served as a competition judge. Exact event date is not recorded.",
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    },
+    {
+      "id": "ischool-teaching",
+      "kind": "teaching",
+      "title": "Programming and AI instruction",
+      "organization": "iSchool",
+      "start": "2024-03",
+      "end": "2025-07",
+      "date_precision": "month",
+      "summary": "Delivered project-based programming and AI training under national initiatives.",
+      "related_work_id": "ischool",
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    }
+  ],
+  "sorting_note": "Keep undated awards in an undated group or their known context period; do not assign made-up dates.",
+  "github_activity": {
+    "profile_url": "https://github.com/yousefsalah14",
+    "events": [],
+    "mode": "not-connected",
+    "note": "No activity feed or commit timeline has been fabricated. A live integration can be added later."
+  }
+}

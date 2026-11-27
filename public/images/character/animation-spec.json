@@ -1,0 +1,74 @@
+{
+  "version": "2.0",
+  "status": "implemented",
+  "characterId": "yousef-pixel",
+  "referenceAsset": "/images/character/yousef-pixel-4x6-320.webp",
+  "staticAsset": "/images/character/yousef-pixel-4x6-hq.webp",
+  "spriteSheet": {
+    "path": "/images/character/yousef-greeting-sprites-hq.webp",
+    "frameWidth": 384,
+    "frameHeight": 576,
+    "columns": 4,
+    "rows": 3,
+    "order": [
+      "Near heel strike",
+      "Near foot bears weight",
+      "Far foot passes",
+      "Far foot reaches",
+      "Far heel strike",
+      "Far foot bears weight",
+      "Near foot passes",
+      "Near foot reaches",
+      "Standing",
+      "Hand rising",
+      "Original raised-hand pose",
+      "Hand tilted outward"
+    ]
+  },
+  "sequence": {
+    "trigger": "When the opening count has cleared and the character is in view. Say hello repeats the sequence.",
+    "walk": "A two-step approach with opposite arm swings, followed by a planted pause and a lifted hand.",
+    "wave": "The wrist moves while the original face, neck and planted feet stay fixed. The bubble starts with Hi.",
+    "durationMs": 1960,
+    "greetingDisplayMs": 5000,
+    "playback": "Runs once per activation. Pauses outside the viewport or when the document is hidden."
+  },
+  "sound": {
+    "implemented": false
+  },
+  "accessibility": {
+    "keyboardActivation": [
+      "Enter",
+      "Space"
+    ],
+    "reducedMotion": "Display the standing portrait and reveal the complete text without motion.",
+    "textAlternative": "Announce the full introduction independently of the sprite frames."
+  },
+  "suitPortrait": {
+    "siteAsset": "/images/character/yousef-suit-avatar.webp",
+    "teamsAsset": "docs/references/character/Yousef-Salah-Teams-Avatar.png",
+    "teamsSize": "512 × 512",
+    "shareAsset": "/images/character/yousef-suit-share.png",
+    "favicon": "src/app/favicon.ico"
+  },
+  "artwork": {
+    "tool": "Built-in ImageGen",
+    "inputs": [
+      {
+        "name": "Greeting poses",
+        "file": "docs/references/character/yousef-greeting-poses.png",
+        "prompt": "Use case: identity-preserve. Create a transparent, 4-column × 3-row sprite pose sheet of the exact uploaded full-body pixel-art Yousef character for a website greeting animation. The image input is the identity and art reference. Keep his facial features, short dark curls, smile, warm skin, dark navy polo with gray vertical stripes, charcoal trousers, dark sneakers and body proportions consistent in all 12 drawings. Crisp original 16-bit pixel clusters and palette. Match the source's near-front, subtly left-facing three-quarter angle. One character per equal-sized cell, identical scale, centered hips horizontally, same horizontal ground line for the planted soles within every cell. Leave a wide transparent gutter between cells and space above every head and raised hand. Every full body fits into its cell including soles. Exact pose order left to right, top to bottom: row 1 leftward walk near leg leading at heel strike with far arm leading, bent knees taking weight, back foot passing the planted leg, planted leg extended and other knee lifting; row 2 the four equivalent walk poses with near and far legs and arms reversed; row 3 relaxed stop with both soles planted and arms lowered, same planted stance with open hand raised to say hi tilted inward, same stance with raised hand tilted outward from the wrist and forearm, same stance mid-lowering the hand. Make the walking poses human and clear, with opposite arms swinging. No text, numbers, dividers, borders, shadows, backgrounds, shifts in camera or costume, or props. Real alpha transparency."
+      },
+      {
+        "name": "Walk poses",
+        "file": "docs/references/character/yousef-walk-poses.png",
+        "prompt": "Use case: identity-preserve. Make the locomotion sheet for the exact pixel-art man in the source image. It will be sampled in order by a web animation. Show exactly eight full-body drawings, four columns by two rows, on alpha-transparent canvas. Keep the same face with short curly dark hair, dark navy varsity-stripe polo, charcoal trousers and off-white soles, identical scale and the same directional camera angle in every cell. All eight are facing and walking toward screen LEFT at a slight three-quarter side view, with toes pointing left; the camera sees his smiling face as in the source. The relative light and shade on the near and far leg must let the animator follow each leg across frames. Row one: 1 near LEFTward foot lands heel-first and far arm swings forward waist height; 2 near foot goes flat and takes weight while far foot trails; 3 far leg passes the planted near foot with a slightly bent knee; 4 far leg extends forward and the near foot begins to push off. Row two: 5 far LEFTward foot lands in front and near arm is now forward; 6 far foot goes flat and bears weight while near foot trails; 7 near leg passes the planted far foot with a slightly bent knee; 8 near leg reaches forward while far foot pushes off. Show an ordinary adult walking at a relaxed pace, natural small knee bends, understated opposite arm swings beside the body, fingers relaxed. Keep hips, head size, ground baseline, body mass and screen-LEFT direction consistent, especially across the row break. Crisp real pixel art with solid clean edges, precise consistent cell gutters, space around each head and sole. No text, dividers, frame lines, shadow or scenery, no gradients outside subjects."
+      },
+      {
+        "name": "Suit portrait",
+        "file": "docs/references/character/yousef-suit-portrait.png",
+        "prompt": "Use case: identity-preserve. Make one new original square transparent half-body professional pixel-art profile portrait of the same Yousef character in the reference image, for a portfolio header, footer, and Teams avatar. Retain his recognizable warm medium-brown skin, oval face, short dark curly hair with faded sides, natural eyebrows, bright confident smile and subtle chin beard. Medium waist-up crop, head and both jacket shoulders completely within a circle inscribed in the frame, friendly straight-on three-quarter view with his eyes toward the viewer. He is wearing a clean fitted charcoal-navy two-piece business suit, a light ivory shirt and a restrained deep teal tie, relaxed posture with arms down. The head is the main focus and face must read when displayed at 44 pixels. Match the reference's deliberate crisp 16-bit pixel art, small deliberate square color clusters, dark edge pixels and muted shading. Shape the portrait as a tidy cutout with generous transparent margin and a straight quiet lower jacket cutoff. Actual alpha transparency. No arms waving, no props, scene, frame, badges, logos, watermarks, letters or captions."
+      }
+    ]
+  }
+}

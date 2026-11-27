@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.1.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "items": [
+    {
+      "id": "dr-ahmed-omar",
+      "quote": null,
+      "video": {
+        "path": "/testimonials/dr-ahmed-omar.mp4",
+        "poster": "/testimonials/dr-ahmed-omar.webp",
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 58,
+        "captions": {
+          "path": "/testimonials/dr-ahmed-omar.ar.vtt",
+          "language": "ar",
+          "label": "Arabic"
+        }
+      },
+      "author_name": "Dr Ahmed Omar",
+      "author_role": "Consultant and Project Manager",
+      "author_company": "Evaaz",
+      "project_ids": [],
+      "source_reference": "Video testimonial supplied by the portfolio owner for attributed display.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "menna-abuelkhair",
+      "quote": "Honestly, I really enjoy working with Yousef! He’s one of those people who always give their best & put so much effort into what they do.\n\nI really appreciate how he’s always trying to find solutions whenever something comes up, and how he’s always there to help everyone around him. It really makes a difference having someone like him on the team.\n\nHe’s not just a great teammate, but also a really good friend. I’m genuinely glad we got to work together, and I’d love to work with him again anytime. Keep being awesome, Yousef! 🤍",
+      "author_name": "Menna Abuelkhair",
+      "author_role": "Operation Manager",
+      "author_company": "Evaaz",
+      "project_ids": [],
+      "source_reference": "WhatsApp testimonial supplied by the portfolio owner for attributed display and adapted to third person at his request.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "ahmed-makboul",
+      "quote": "I had a great experience working with Yousef at Evaaz. He was a supportive and collaborative leader who actively participated with the team throughout the process of exploring ideas, trying different approaches, and finding the best possible solutions. I really appreciated his teamwork, positive attitude, and willingness to learn and explore together. Working with him was a valuable and enjoyable experience, and I would definitely recommend him.",
+      "author_name": "Ahmed Makboul",
+      "author_role": "AI Engineer",
+      "author_company": "Evaaz",
+      "project_ids": [],
+      "source_reference": "WhatsApp testimonial supplied by the portfolio owner for attributed display.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "dr-tarek",
+      "quote": "The experience with Yousef was very good. He is a professional and skilled developer whom I would highly recommend to my contacts and colleagues. I wish him great success in his career and hope he continues to develop and update his business to the highest levels, as he already does!",
+      "author_name": "Dr Tarek",
+      "author_role": null,
+      "author_company": "NASBiotech",
+      "project_ids": [],
+      "source_reference": "WhatsApp testimonial supplied by the portfolio owner for attributed display and adapted to third person at his request.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "dalia",
+      "quote": "Yousef was very helpful and always quick to respond to anything related to the platform or work in general. He was supportive, cooperative, and always willing to help whenever needed.",
+      "author_name": "Dalia",
+      "author_role": "Operations",
+      "author_company": "Evaaz",
+      "project_ids": [],
+      "source_reference": "WhatsApp testimonial supplied by the portfolio owner for attributed display and adapted to third person at his request.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "zeyad-amr",
+      "quote": "I am pleased to recommend Yousef, a highly skilled back-end developer. Yousef excels in server-side technologies, delivering efficient and scalable solutions. As a coding instructor, their ability to simplify complex concepts inspires students. Their leadership at IEEE drives innovation and collaboration, making them an invaluable asset to any team.",
+      "author_name": "Zeyad Amr",
+      "author_role": "Frontend Developer (React.js) · Coding Instructor",
+      "author_company": null,
+      "project_ids": [],
+      "source_reference": "Received LinkedIn recommendation dated June 9, 2024, visible to all LinkedIn members.",
+      "source_url": "https://www.linkedin.com/in/yousef-salah12/details/recommendations/",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "ahmed-ezzat",
+      "quote": "Yousef is a talented backend developer whose skills, work ethic, and positive attitude make them an invaluable addition to any organization. I highly recommend Yousef for any backend development role, confident that they will excel and contribute significantly to any project or team.",
+      "author_name": "Ahmed Ezzat",
+      "author_role": "Web & UI Trainee · Next.js Developer",
+      "author_company": "ITI",
+      "project_ids": [],
+      "source_reference": "Received LinkedIn recommendation dated June 5, 2024, visible to all LinkedIn members.",
+      "source_url": "https://www.linkedin.com/in/yousef-salah12/details/recommendations/",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    },
+    {
+      "id": "yara-emad",
+      "quote": "Yousef has very high social and technical skills and always strives to benefit and help everyone around him, in addition to improving himself. He is also comfortable in dealing with teams and problems and has a high leadership ability. I strongly recommend him.",
+      "author_name": "Yara Emad",
+      "author_role": "Software Engineer",
+      "author_company": "envnt.",
+      "project_ids": [],
+      "source_reference": "Received LinkedIn recommendation dated June 5, 2024, visible to all LinkedIn members. The portfolio owner's name is spelled Yousef in the displayed quote.",
+      "source_url": "https://www.linkedin.com/in/yousef-salah12/details/recommendations/",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-27"
+    }
+  ],
+  "display_policy": {
+    "show_section_when_empty": false,
+    "show_only_verified": true,
+    "require_quote_source": true,
+    "require_attribution_consent": true,
+    "require_name_role_company_confirmation": true,
+    "require_photo_permission_if_used": true,
+    "do_not_invent_reviews_or_ratings": true
+  },
+  "item_contract": {
+    "id": "Stable unique identifier",
+    "quote": "Approved testimonial text or null for a video testimonial",
+    "video": "Optional local video and poster paths, dimensions, duration in seconds and captions",
+    "author_name": "Confirmed display name",
+    "author_role": "Confirmed role or null",
+    "author_company": "Confirmed company or null",
+    "project_ids": "Verified associated project IDs",
+    "source_reference": "Testimonial source and display approval reference",
+    "source_url": "Source page when available",
+    "verified": "Boolean, must be true before display",
+    "attribution_consent": "Boolean, must be true before display",
+    "approved_at": "ISO date or null"
+  }
+}

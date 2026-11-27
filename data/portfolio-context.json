@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "project": "Yousef Salah professional portfolio",
+  "status": "homepage-preview",
+  "scope": {
+    "implement_now": [
+      "Next.js project setup",
+      "Folder structure",
+      "Theme tokens and reusable visual foundations",
+      "Structured data and local assets",
+      "Pixel character asset based on supplied portraits",
+      "Mobile-first hero, header and footer",
+      "Opening count, staggered hero entrance and animated pixel-character greeting",
+      "About & Work section with an employer picker, education and volunteering",
+      "Evaaz program roles and sourced results, education and volunteering icons, and the Elsewedy gallery popup",
+      "Services and a filterable project grid with a gallery view and shareable case studies",
+      "Skills section with large transparent logos and a brief fade on scroll",
+      "Testimonials gallery below Skills with a featured video, attributed quotes and an author picker",
+      "GSAP hero, scroll-linked headings, text and card reveals, and count-up statistics. Framer Motion panel and preview changes.",
+      "Contact section with featured email and WhatsApp links, profile links, and a suited pixel portrait"
+    ],
+    "do_not_implement_now": [
+      "Other portfolio content sections",
+      "Search indexing before the portfolio launch",
+      "Deployment before local approval"
+    ]
+  },
+  "navigation": [
+    { "id": "about", "label": "About & Work", "title": "About & Work", "upcoming": false },
+    { "id": "services", "label": "Services", "title": "Services", "upcoming": false },
+    { "id": "projects", "label": "Projects", "title": "Projects", "upcoming": false },
+    { "id": "skills", "label": "Skills", "title": "Skills", "upcoming": false },
+    { "id": "testimonials", "label": "Testimonials", "title": "Testimonials", "upcoming": false },
+    { "id": "contact", "label": "Contact", "title": "Contact", "upcoming": false }
+  ],
+  "design_direction": {
+    "primary_reference": {
+      "name": "Hon Tran v2",
+      "url": "https://www.hontran.dev/v2",
+      "applies_to": "homepage",
+      "intent": "Use a short introduction, compact technical metadata and a quiet technical backdrop. Center the brief opening count and let the animated Yousef Salah wordmark close the hero at every width. On phones, frame the character and profile details together above the contact buttons."
+    },
+    "secondary_reference": {
+      "name": "Aristide Benoist",
+      "url": "https://aristidebenoist.com/",
+      "applies_to": "selected-work",
+      "intent": "Adapt the narrow project-cover strip, focused project preview, contribution metadata and case-study navigation."
+    },
+    "interpretation": "An original professional engineer portfolio combining these directions, not a direct copy.",
+    "mood": [
+      "Professional",
+      "Cool",
+      "Confident",
+      "Clean",
+      "Personal"
+    ],
+    "colors": {
+      "background": "#282828",
+      "accent": "#1eaa98",
+      "source": "User-selected attached visual reference"
+    },
+    "background": "Subtle circuit rings, a dot field and a low-contrast teal glow.",
+    "hero_title": "Yousef Salah",
+    "character": {
+      "asset": "/images/character/yousef-pixel-4x6.png",
+      "avatar": "/images/character/yousef-suit-avatar.webp",
+      "sharePortrait": "/images/character/yousef-suit-share.png",
+      "contact": "/images/character/yousef-contact-suit.webp",
+      "greeting": {
+        "image": "/images/character/yousef-pixel-4x6-hq.webp",
+        "message": "Hi, I’m Yousef Salah, a full-stack developer.",
+        "spriteSheet": "/images/character/yousef-greeting-sprites-hq.webp"
+      },
+      "aspect_ratio": "4:6",
+      "animation_context": "public/images/character/animation-spec.json"
+    },
+    "project_presentation": {
+      "reference": "https://aristidebenoist.com/",
+      "desktop": "Default to Gallery with thumbnail and arrow navigation. Keep the gallery in the normal page flow so visitors can scroll directly to Skills. Preserve the category filter and Grid.",
+      "mobile": "Place previous and next arrows and scrollable thumbnails above the active preview, which also supports swiping. Offer an image-led List through the view switch. Preserve the category filter and project links. Case study screens use a native swipe gallery with labeled controls.",
+      "case_study": "Shareable route, project title, category, company or client, contribution, description, verified stack, captioned screens and live URL when available.",
+      "motion": "Brief crop or opacity changes; preserve native page scrolling, keyboard navigation, and reduced-motion access."
+    }
+  },
+  "planned_sections": [
+    {
+      "id": "hero",
+      "purpose": "Name, role and a short introduction with photo or pixel character accent.",
+      "data_files": [
+        "profile.json",
+        "social-links.json"
+      ]
+    },
+    {
+      "id": "about",
+      "purpose": "Professional bio, interests and languages. Open on Work Experience, with Education and Volunteering tabs. The employer picker includes official links and logos, dates, company descriptions and role details. Project screenshots belong in Projects.",
+      "data_files": [
+        "profile.json",
+        "work-timeline.json",
+        "education.json",
+        "activity-timeline.json",
+        "projects.json"
+      ]
+    },
+    {
+      "id": "services",
+      "purpose": "Expandable service offerings with teal category symbols, deliverables, and recognizable skill icons.",
+      "data_files": [
+        "services.json",
+        "skills.json"
+      ]
+    },
+    {
+      "id": "projects",
+      "purpose": "Aristide-inspired browser for selected projects with a larger active preview, case studies, descriptions, screenshots, contribution and verified production links.",
+      "data_files": [
+        "projects.json",
+        "categories.json"
+      ]
+    },
+    {
+      "id": "skills",
+      "purpose": "Open below Projects with a six-skill preview in the default All tab. Show more reveals the full list with Show less below it. Each category tab shows all its skills. On phones, use two rows of category buttons and three columns of skill tiles. Keep the labeled icons and respect reduced motion when switching tabs.",
+      "data_files": [
+        "skills.json",
+        "categories.json",
+        "sources.json"
+      ]
+    },
+    {
+      "id": "domains",
+      "purpose": "Industries and product contexts with honest role attribution.",
+      "data_files": [
+        "domains.json"
+      ]
+    },
+    {
+      "id": "testimonials",
+      "purpose": "Open on Dr Ahmed Omar’s on-demand video and show full attributed quotes from collaborators in a manually browsable gallery below Skills. Hide the section while there are no approved testimonials.",
+      "data_files": [
+        "testimonials.json"
+      ]
+    },
+    {
+      "id": "contact",
+      "purpose": "Feature email and WhatsApp, with links to GitHub, LinkedIn, phone and CV below. Show the suited portrait to the right on wider screens and between the intro and contact links on mobile.",
+      "data_files": [
+        "social-links.json",
+        "profile.json"
+      ]
+    }
+  ],
+  "responsive_requirements": {
+    "mobile_first": true,
+    "text_readability": "Legible body and metadata without zooming.",
+    "layout": "Reflow large typography, timelines and media for narrow screens; no unintended horizontal scrolling.",
+    "touch": "Usable touch targets and no hover-only access to content.",
+    "media": "Responsive images with preserved proportions and reasonable loading cost."
+  },
+  "motion_requirements": {
+    "progressive_enhancement": true,
+    "respect_prefers_reduced_motion": true,
+    "no_slow_animation": true,
+    "never_block_reading_or_navigation": true,
+    "keep_native_scrolling": true,
+    "examples": [
+      "Brief text or image reveals",
+      "Subtle hover/focus responses",
+      "Low-cost character accent motion"
+    ],
+    "avoid": [
+      "Long intro loaders",
+      "Scroll hijacking",
+      "Continuous distracting animation",
+      "Motion required to access content"
+    ]
+  },
+  "content_rules": [
+    "Keep CV, profile, career dates and projects consistent.",
+    "Describe individual contributions within team projects.",
+    "Do not invent employers, stacks, dates, performance metrics, prices, testimonials or client results.",
+    "Only public repository links belong in client-facing data.",
+    "Use production links only where verified; otherwise show screenshots or public source links.",
+    "Local-source screenshots must remain labeled as previews.",
+    "Display testimonials only when verified and approved."
+  ],
+  "payments": {
+    "allow_payments": false,
+    "allow_paid_credits": false,
+    "allow_subscriptions": false,
+    "allow_converting_trials": false,
+    "note": "Skip steps that require payment or subscription and report the limitation."
+  },
+  "experience_update": {
+    "work_id": "evaaz",
+    "role": "EdTech Developer & Full Stack Developer (Remote)",
+    "scope": "Evaaz landing pages, LMS, registration and reporting tools, education operations, and curriculum development. The Evaaz work record contains WAICY 2025 Competition Team Lead and WAICY KSA Summer Program LMS Engineer contributions with sourced program results.",
+    "program_ids": ["waicy-2025", "waicy-ksa-summer"],
+    "featured_project_id": "evaaz-lms",
+    "production_url": "https://lms.evaaz.tech/",
+    "public_screenshot": "/projects/lms-login.jpg"
+  },
+  "source_note": "Records Yousef's design and content directions on 2026-11-27. Domains are planned separately."
+}

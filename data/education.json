@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-27",
+  "content_language": "en",
+  "items": [
+    {
+      "id": "helwan-bsc",
+      "degree": "Bachelor of Science in Computer Science",
+      "institution": "Helwan University",
+      "faculty": "Faculty of Computers and Artificial Intelligence",
+      "start": "2021",
+      "end": "2025",
+      "date_precision": "year",
+      "grade": "Very Good with Honors",
+      "source_ids": [
+        "enhanced-cv"
+      ]
+    }
+  ]
+}
