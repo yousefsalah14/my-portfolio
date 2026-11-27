@@ -1,8 +1,11 @@
+import arabic from "@data/arabic.json";
 import categories from "@data/categories.json";
 import projects from "@data/projects.json";
 import skills from "@data/skills.json";
+import { portfolioPath, type Locale } from "@/lib/locale";
 
-export type Project = (typeof projects.items)[number];
+type ProjectRecord = (typeof projects.items)[number];
+export type Project = Omit<ProjectRecord, "screenshots"> & { screenshots: ProjectRecord["screenshots"][number][] };
 export type SkillDetails = { id: string | null; name: string; icon: string | null };
 
 const skillsByName = new Map<string, SkillDetails>(skills.items.map(({ id, name, icon }) => [
@@ -18,15 +21,35 @@ export const featuredCategories = categories.projects.filter(({ id }) => (
   featuredProjects.some((project) => project.category_id === id)
 ));
 
-export function projectPath(id: string) {
-  return `/work/${id}/`;
+const arabicProjects: Record<string, Pick<Project, "name" | "category" | "description" | "contribution" | "production_note" | "capabilities"> & {
+  captions: Record<string, string>;
+}> = arabic.projects;
+
+export function localizeProject(project: Project, locale: Locale): Project {
+  const localized = arabicProjects[project.id];
+  if (locale === "en" || !localized) return project;
+
+  const { captions, ...copy } = localized;
+  return {
+    ...project,
+    ...copy,
+    screenshots: project.screenshots.map((image) => ({ ...image, caption: captions[image.path] ?? image.caption })),
+  };
+}
+
+export function projectCategories(locale: Locale) {
+  if (locale === "en") return featuredCategories;
+
+  const localized: Record<string, string> = arabic.project_categories;
+  return featuredCategories.map(({ id, label }) => ({ id, label: localized[id] ?? label }));
 }
 
 export function projectCover(project: Project) {
   return project.screenshots.find(({ path }) => path === project.cover_image) ?? project.screenshots[0];
 }
 
-export function projectPreview(project: Project) {
+export function projectPreview(record: Project, locale: Locale) {
+  const project = localizeProject(record, locale);
   const cover = projectCover(project);
 
   return {
@@ -34,7 +57,7 @@ export function projectPreview(project: Project) {
     name: project.name,
     category: project.category,
     categoryId: project.category_id,
-    href: projectPath(project.id),
+    href: portfolioPath(locale, project.id),
     company: project.company,
     client: project.client,
     description: project.description,

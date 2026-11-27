@@ -187,6 +187,6 @@
   }
 
   .galleryLink:is(:hover, :focus-visible) > svg {
-    transform: translateX(.2rem);
+    transform: translateX(calc(.2rem * var(--reading-direction)));
   }
 }

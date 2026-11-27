@@ -87,7 +87,7 @@
   border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
   border-radius: var(--radius-medium);
   background: linear-gradient(140deg, color-mix(in srgb, var(--color-accent) 7%, var(--color-surface)), var(--color-surface) 68%);
-  box-shadow: inset 2px 0 var(--color-accent);
+  box-shadow: inset calc(2px * var(--reading-direction)) 0 var(--color-accent);
 }
 
 .summary {
@@ -252,7 +252,7 @@
   }
 
   .contact:is(:hover, :focus-visible) svg {
-    transform: translateX(.1875rem);
+    transform: translateX(calc(.1875rem * var(--reading-direction)));
   }
 }
 

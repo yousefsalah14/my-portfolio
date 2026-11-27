@@ -1,12 +1,9 @@
 import type { Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/providers/theme-provider";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { localeDirection, portfolioPath, type Locale } from "@/lib/locale";
 import "@/styles/globals.css";
 import "@/styles/scroll-motion.css";
-import styles from "@/styles/portfolio.module.css";
-
-export { metadata } from "@/lib/seo";
 
 const geist = localFont({
   src: "./fonts/geist-latin.woff2",
@@ -25,10 +22,10 @@ const barlow = localFont({
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#282828" };
 
 // Clear the old fragment before the browser looks for its target.
-const resetHomeScrollOnReload = `
+const resetHomeScrollOnReload = (locale: Locale) => `
   (() => {
     const { pathname, search, hash } = window.location;
-    if (pathname !== "/" || performance.getEntriesByType("navigation")[0]?.type !== "reload") return;
+    if (pathname !== ${JSON.stringify(portfolioPath(locale))} || performance.getEntriesByType("navigation")[0]?.type !== "reload") return;
 
     if (hash) history.replaceState(history.state, "", pathname + search);
 
@@ -43,21 +40,18 @@ const resetHomeScrollOnReload = `
   })();
 `;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export function DocumentLayout({ children, locale, fontClass = "" }: {
+  children: React.ReactNode;
+  locale: Locale;
+  fontClass?: string;
+}) {
   return (
-    <html lang="en" className={`${geist.variable} ${barlow.variable}`} suppressHydrationWarning>
+    <html lang={locale} dir={localeDirection(locale)} className={`${geist.variable} ${barlow.variable} ${fontClass}`.trim()} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: resetHomeScrollOnReload }} />
+        <script dangerouslySetInnerHTML={{ __html: resetHomeScrollOnReload(locale) }} />
       </head>
       <body>
-        <ThemeProvider>
-          <div className={styles.site} id="top">
-            <a className={styles.skipLink} href="#main-content">Skip to content</a>
-            <SiteHeader />
-            {children}
-            <SiteFooter />
-          </div>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

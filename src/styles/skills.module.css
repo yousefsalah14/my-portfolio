@@ -42,6 +42,11 @@
   cursor: pointer;
 }
 
+.category:lang(ar) {
+  line-height: 1.25;
+  text-align: center;
+}
+
 .radio:checked + .category {
   border-color: var(--color-accent);
   background: var(--color-accent);
@@ -170,7 +175,8 @@
 @media (min-width: 64rem) {
   .title {
     flex-basis: auto;
-    margin: 0 auto 0 0;
+    margin: 0;
+    margin-inline-end: auto;
   }
 }
 

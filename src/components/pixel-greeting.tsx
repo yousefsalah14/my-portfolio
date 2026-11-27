@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ActionIcon } from "@/components/action-icon";
+import { labels } from "@/lib/labels";
+import type { Locale } from "@/lib/locale";
 import styles from "@/styles/portfolio.module.css";
 
 const wordDelayMs = 145;
@@ -52,15 +54,19 @@ type Greeting = {
   spriteSheet: string;
   projectHref: string;
   cvHref: string;
+  locale: Locale;
 };
 
-export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref }: Greeting) {
+export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref, locale }: Greeting) {
+  const copy = labels[locale];
   const character = useRef<HTMLDivElement>(null);
   const figure = useRef<HTMLSpanElement>(null);
   const texture = useRef<HTMLImageElement>(null);
   const [replays, setReplays] = useState(0);
   const [greetingVisible, setGreetingVisible] = useState(false);
-  const words = message.trim().split(/\s+/);
+  const words = locale === "ar"
+    ? message.match(/[A-Za-z]+(?: +[A-Za-z]+)*[.!?]?|\S+/g) ?? []
+    : message.trim().split(/\s+/);
 
   useEffect(() => {
     if (!character.current || !figure.current || !texture.current) return;
@@ -228,20 +234,20 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
           <span key={replays} className={styles.bubbleMessage} data-visible={greetingVisible} aria-hidden="true">
             {greetingVisible ? words.map((word, index) => (
               <Fragment key={index}>
-                <span className={styles.greetingWord} style={{ animationDelay: `${index * wordDelayMs}ms` }}>
+                <bdi className={styles.greetingWord} style={{ animationDelay: `${index * wordDelayMs}ms` }}>
                   {word}
-                </span>{" "}
+                </bdi>{" "}
               </Fragment>
-            )) : "Hi!"}
+            )) : copy.home.hello}
           </span>
-          <span className={styles.bubblePrompt}>Explore <ActionIcon name="chevron" size={16} /></span>
+          <span className={styles.bubblePrompt}>{copy.home.explore} <ActionIcon name="chevron" size={16} /></span>
         </summary>
-        <ul className={styles.guideChoices} aria-label="Portfolio shortcuts" role="list">
-          <li><Link href={projectHref} prefetch={false}><ActionIcon name="right" /> Show me a project</Link></li>
-          <li><a href={cvHref} download><ActionIcon name="download" /> Download CV</a></li>
+        <ul className={styles.guideChoices} aria-label={copy.home.shortcuts} role="list">
+          <li><Link href={projectHref} prefetch={false}><ActionIcon name="right" /> {copy.home.showProject}</Link></li>
+          <li><a href={cvHref} download><ActionIcon name="download" /> {copy.downloadCv}</a></li>
           <li>
             <a href="#contact" onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}>
-              <ActionIcon name="email" /> Get in touch
+              <ActionIcon name="email" /> {copy.home.getInTouch}
             </a>
           </li>
         </ul>
@@ -249,7 +255,7 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
       <button
         type="button"
         className={styles.characterButton}
-        aria-label="Say hello to Yousef"
+        aria-label={copy.home.sayHelloLabel}
         onClick={() => {
           setGreetingVisible(false);
           setReplays((count) => count + 1);
@@ -277,7 +283,7 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
             />
           </span>
         </span>
-        <span className={styles.greetLabel}>Say hello <ActionIcon name="replay" /></span>
+        <span className={styles.greetLabel}>{copy.home.sayHello} <ActionIcon name="replay" /></span>
       </button>
       <span className="sr-only" role="status">
         {greetingVisible && message}

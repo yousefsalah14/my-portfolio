@@ -75,7 +75,7 @@ for (const file of files) {
     await walk(document, name);
   } catch (error) { fail(`${name}: ${error.message}`); }
 }
-const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context'];
+const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context', 'arabic'];
 for (const name of required) if (!documents.has(`data/${name}.json`)) fail(`Required data/${name}.json is missing or invalid`);
 const get = (name) => documents.get(`data/${name}.json`);
 const projectItems = get('projects')?.items ?? [];
@@ -165,9 +165,85 @@ for (const section of get('portfolio-context')?.planned_sections ?? []) {
   for (const file of section.data_files ?? []) if (!documents.has(`data/${file}`)) fail(`Context section ${section.id}: missing ${file}`);
 }
 
+function checkTranslation(source, translated, label) {
+  const valid = Array.isArray(source)
+    ? Array.isArray(translated) && translated.length === source.length && translated.every(isText)
+    : source === null ? translated === null : isText(translated);
+  if (!valid) fail(`${label}: missing or incomplete Arabic translation`);
+}
+
+function checkTranslatedFields(source, translation, fields, label) {
+  for (const field of fields) checkTranslation(source?.[field], translation?.[field], `${label}.${field}`);
+}
+
+if (!isText(get('profile')?.seo_description)) fail('profile.seo_description: English description required');
+const arabic = get('arabic');
+if (arabic) {
+  checkTranslatedFields(get('profile'), arabic.profile, ['display_name', 'headline', 'bio', 'seo_description', 'interests'], 'profile');
+  const greeting = get('portfolio-context')?.design_direction?.character?.greeting?.message;
+  checkTranslation(greeting, arabic.profile?.greeting, 'profile.greeting');
+  checkTranslatedFields(get('profile')?.location, arabic.profile?.location, ['city', 'country'], 'profile.location');
+  const languages = get('profile')?.languages ?? [];
+  if (!Array.isArray(arabic.profile?.languages) || arabic.profile.languages.length !== languages.length) {
+    fail('profile.languages: Arabic names and levels required');
+  } else {
+    languages.forEach((language, index) => checkTranslatedFields(language, arabic.profile.languages[index], ['name', 'level'], `profile.languages[${index}]`));
+  }
+
+  for (const project of projectItems.filter(({ tier }) => tier === 'featured')) {
+    const translation = arabic.projects?.[project.id];
+    checkTranslatedFields(project, translation, ['name', 'category', 'description', 'contribution', 'production_note', 'capabilities'], `projects.${project.id}`);
+    for (const image of project.screenshots ?? []) {
+      checkTranslation(image.caption, translation?.captions?.[image.path], `projects.${project.id} ${image.path}`);
+    }
+  }
+
+  for (const [group, translations] of [['projects', arabic.project_categories], ['skills', arabic.skill_categories]]) {
+    for (const { id, label } of get('categories')?.[group] ?? []) {
+      checkTranslation(label, translations?.[id], `${group} category ${id}`);
+    }
+  }
+
+  const services = get('services');
+  checkTranslatedFields(services, arabic.services, ['label', 'intro'], 'services');
+  for (const item of services?.items ?? []) {
+    checkTranslatedFields(item, arabic.services?.items?.[item.id], ['title', 'summary', 'deliverables'], `services.${item.id}`);
+  }
+
+  const roles = get('work-timeline')?.items ?? [];
+  const activities = get('activity-timeline')?.items ?? [];
+  const sourceLabels = new Map((get('sources')?.items ?? []).map(({ id, label }) => [id, label]));
+  for (const role of roles) {
+    checkTranslatedFields(role, arabic.work?.[role.id], ['summary', 'company_description'], `work.${role.id}`);
+    for (const program of role.programs ?? []) {
+      const translation = arabic.programs?.[program.id];
+      checkTranslation(program.features, translation?.features, `programs.${program.id}.features`);
+      checkTranslation(program.highlights.map(({ text }) => text), translation?.highlights, `programs.${program.id}.highlights`);
+      for (const id of new Set(program.highlights.flatMap(({ source_ids }) => source_ids))) {
+        checkTranslation(sourceLabels.get(id), arabic.source_labels?.[id], `source_labels.${id}`);
+      }
+    }
+  }
+  for (const activity of activities) {
+    checkTranslatedFields(activity, arabic.activities?.[activity.id], ['title', 'summary'], `activities.${activity.id}`);
+  }
+  for (const item of [...roles, ...activities]) {
+    for (const image of item.gallery ?? []) {
+      checkTranslation(image.caption, arabic.experience_captions?.[image.path], `experience_captions ${image.path}`);
+    }
+  }
+  for (const study of get('education')?.items ?? []) {
+    checkTranslatedFields(study, arabic.education?.[study.id], ['institution', 'degree', 'faculty', 'grade'], `education.${study.id}`);
+  }
+  for (const testimonial of get('testimonials')?.items ?? []) {
+    const source = { role: testimonial.author_role, quote: testimonial.quote };
+    checkTranslatedFields(source, arabic.testimonials?.[testimonial.id], ['role', 'quote'], `testimonials.${testimonial.id}`);
+  }
+}
+
 if (errors.length) {
   console.error(`Data validation failed (${errors.length}):\n${errors.map((error) => `- ${error}`).join('\n')}`);
   process.exitCode = 1;
 } else {
-  console.log(`Data valid: ${documents.size} JSON files, ${projectItems.length} projects, ${checkedAssets.size} public assets; IDs, references, URLs and testimonial policy checked.`);
+  console.log(`Data valid: ${documents.size} JSON files, ${projectItems.length} projects, ${checkedAssets.size} public assets. IDs, references, URLs, testimonial policy and Arabic translations checked.`);
 }

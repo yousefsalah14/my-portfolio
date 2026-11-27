@@ -4,6 +4,8 @@ import profile from "@data/profile.json";
 import social from "@data/social-links.json";
 import { ActionIcon, type ActionIconName } from "@/components/action-icon";
 import { NewTabLink } from "@/components/new-tab-link";
+import { labels } from "@/lib/labels";
+import type { Locale } from "@/lib/locale";
 import styles from "@/styles/contact.module.css";
 
 type ContactLink = {
@@ -19,27 +21,23 @@ const directLinks = [
   { id: "whatsapp", detail: profile.contacts.phone },
 ] as const;
 
-const moreLinks: ContactLink[] = [
-  ...social.items
-    .filter(({ id }) => !directLinks.some((link) => link.id === id))
-    .map<ContactLink>(({ id, label, url }) => ({
-      id,
-      label,
-      url,
-      icon: id === "github" || id === "linkedin" ? id : "link",
-    })),
-  { id: "phone", label: "Call me", url: profile.contacts.phone_url, icon: "phone" },
-  { id: "cv", label: "Download CV", url: profile.cv.pdf, icon: "download", download: true },
-];
+export function ContactSection({ locale }: { locale: Locale }) {
+  const copy = labels[locale];
+  const moreLinks: ContactLink[] = [
+    ...social.items
+      .filter(({ id }) => !directLinks.some((link) => link.id === id))
+      .map<ContactLink>(({ id, label, url }) => ({ id, label, url, icon: id === "github" || id === "linkedin" ? id : "link" })),
+    { id: "phone", label: copy.contact.call, url: profile.contacts.phone_url, icon: "phone" },
+    { id: "cv", label: copy.downloadCv, url: profile.cv.pdf, icon: "download", download: true },
+  ];
 
-export function ContactSection() {
   return (
     <section id="contact" className={`container ${styles.section}`} aria-labelledby="contact-title" tabIndex={-1}>
       <div className={styles.panel}>
         <div className={styles.introduction}>
-          <p className={styles.eyebrow}>Contact</p>
-          <h2 id="contact-title" className={styles.title}>Let’s talk<span>.</span></h2>
-          <p className={styles.intro}>Have a project or a role in mind? I’d like to hear from you.</p>
+          <p className={styles.eyebrow}>{copy.nav.contact}</p>
+          <h2 id="contact-title" className={styles.title}>{copy.contact.title}<span>.</span></h2>
+          <p className={styles.intro}>{copy.contact.intro}</p>
         </div>
 
         <div className={styles.stage} aria-hidden="true">
@@ -56,37 +54,44 @@ export function ContactSection() {
         </div>
 
         <div className={styles.links}>
-          <ul className={styles.methods} aria-label="Preferred contact methods" role="list">
+          <ul className={styles.methods} aria-label={copy.contact.preferredMethods} role="list">
             {directLinks.map(({ id, detail }) => {
               const link = social.items.find((item) => item.id === id);
               if (!link) return null;
 
               const external = link.url.startsWith("https://");
-              const Link = external ? NewTabLink : "a";
+              const linkProps = { href: link.url, className: styles.method, "data-method": id };
+              const content = (
+                <>
+                  <span className={styles.methodIcon}><ActionIcon name={id} /></span>
+                  <span className={styles.methodLabel}>{id === "email" ? copy.contact.email : <bdi lang="en">{link.label}</bdi>}</span>
+                  <span className={styles.methodDetail}><bdi dir="ltr">{detail}</bdi></span>
+                  <ActionIcon name={external ? "external" : "right"} size={22} className={styles.methodArrow} />
+                </>
+              );
               return (
                 <li key={id}>
-                  <Link href={link.url} className={styles.method} data-method={id}>
-                    <span className={styles.methodIcon}><ActionIcon name={id} /></span>
-                    <span className={styles.methodLabel}>{link.label}</span>
-                    <span className={styles.methodDetail}>{detail}</span>
-                    <ActionIcon name={external ? "external" : "right"} size={22} className={styles.methodArrow} />
-                  </Link>
+                  {external ? <NewTabLink locale={locale} {...linkProps}>{content}</NewTabLink> : <a {...linkProps}>{content}</a>}
                 </li>
               );
             })}
           </ul>
 
-          <ul className={styles.moreLinks} aria-label="More ways to connect" role="list">
+          <ul className={styles.moreLinks} aria-label={copy.contact.moreMethods} role="list">
             {moreLinks.map(({ id, label, url, icon, download }) => {
               const external = url.startsWith("https://");
-              const Link = external ? NewTabLink : "a";
+              const content = (
+                <>
+                  <ActionIcon name={icon} />
+                  <span>{label}</span>
+                  {external && <ActionIcon name="external" size={15} className={styles.moreArrow} />}
+                </>
+              );
               return (
                 <li key={id}>
-                  <Link href={url} className={styles.moreLink} download={download}>
-                    <ActionIcon name={icon} />
-                    <span>{label}</span>
-                    {external && <ActionIcon name="external" size={15} className={styles.moreArrow} />}
-                  </Link>
+                  {external
+                    ? <NewTabLink locale={locale} href={url} className={styles.moreLink}>{content}</NewTabLink>
+                    : <a href={url} className={styles.moreLink} download={download}>{content}</a>}
                 </li>
               );
             })}

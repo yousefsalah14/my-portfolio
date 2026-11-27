@@ -1,8 +1,8 @@
 import Image from "next/image";
+import arabic from "@data/arabic.json";
 import activityTimeline from "@data/activity-timeline.json";
 import education from "@data/education.json";
 import context from "@data/portfolio-context.json";
-import profile from "@data/profile.json";
 import projects from "@data/projects.json";
 import sources from "@data/sources.json";
 import workTimeline from "@data/work-timeline.json";
@@ -12,7 +12,10 @@ import { GalleryDialog, type GalleryImage } from "@/components/media-gallery";
 import { NewTabLink } from "@/components/new-tab-link";
 import { SectionHeading } from "@/components/section-heading";
 import { WorkBrowser } from "@/components/work-browser";
-import { projectPath } from "@/lib/portfolio-work";
+import { labels } from "@/lib/labels";
+import { portfolioPath, type Locale } from "@/lib/locale";
+import { portfolioProfile } from "@/lib/portfolio-profile";
+import { localizeProject } from "@/lib/portfolio-work";
 import styles from "@/styles/about-work.module.css";
 
 type Program = NonNullable<(typeof workTimeline.items)[number]["programs"]>[number];
@@ -37,46 +40,44 @@ type Entry = {
   gallery?: { title: string; images: GalleryImage[] };
 };
 
-const monthAndYear = new Intl.DateTimeFormat("en", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+const dateFormat: Intl.DateTimeFormatOptions = { month: "short", year: "numeric", timeZone: "UTC" };
+const monthAndYear = { en: new Intl.DateTimeFormat("en", dateFormat), ar: new Intl.DateTimeFormat("ar-EG", dateFormat) };
 
-function DateLabel({ date }: { date: string }) {
-  const label = date.length === 7 ? monthAndYear.format(new Date(`${date}-01T00:00:00Z`)) : date;
+function DateLabel({ date, locale }: { date: string; locale: Locale }) {
+  const label = date.length === 7 ? monthAndYear[locale].format(new Date(`${date}-01T00:00:00Z`)) : date;
   return <time dateTime={date}>{label}</time>;
 }
 
-function DateRange({ start, end, current, contextPeriod, credentialIssued }: Entry) {
-  if (contextPeriod) return <>During {contextPeriod}</>;
-  if (credentialIssued && !start && !end) return <>Certificate issued <DateLabel date={credentialIssued} /></>;
+function DateRange({ start, end, current, contextPeriod, credentialIssued, locale }: Entry & { locale: Locale }) {
+  const copy = labels[locale].about;
+  if (contextPeriod) return <>{copy.during} <bdi dir="ltr">{contextPeriod}</bdi></>;
+  if (credentialIssued && !start && !end) return <>{copy.certificateIssued} <DateLabel date={credentialIssued} locale={locale} /></>;
 
   return (
     <>
-      {start && <DateLabel date={start} />}
+      {start && <DateLabel date={start} locale={locale} />}
       {start && (end || current) && " – "}
-      {current ? "Present" : end && <DateLabel date={end} />}
+      {current ? copy.present : end && <DateLabel date={end} locale={locale} />}
     </>
   );
 }
 
-function ProjectLinks({ projectIds = [] }: { projectIds?: string[] }) {
+function ProjectLinks({ projectIds = [], locale }: { projectIds?: string[]; locale: Locale }) {
   const relatedProjects = projectIds.flatMap((id) => {
     const project = projectById.get(id);
-    return project ? [project] : [];
+    return project ? [localizeProject(project, locale)] : [];
   });
   if (!relatedProjects.length) return null;
 
   return (
-    <ul className={styles.projects} aria-label="Project contributions" role="list">
+    <ul className={styles.projects} aria-label={labels[locale].about.projects} role="list">
       {relatedProjects.map(({ id, name, production_url, tier }) => {
-        const href = production_url ?? (tier === "featured" ? projectPath(id) : null);
+        const href = production_url ?? (tier === "featured" ? portfolioPath(locale, id) : null);
         return (
           <li key={id}>
             {href
-              ? <NewTabLink href={href}>{name} <ActionIcon name="external" /></NewTabLink>
-              : <span>{name}</span>}
+              ? <NewTabLink locale={locale} href={href}><bdi>{name}</bdi> <ActionIcon name="external" /></NewTabLink>
+              : <bdi>{name}</bdi>}
           </li>
         );
       })}
@@ -84,7 +85,8 @@ function ProjectLinks({ projectIds = [] }: { projectIds?: string[] }) {
   );
 }
 
-function EntryContent({ entry, showHeadingLogo = false }: { entry: Entry; showHeadingLogo?: boolean }) {
+function EntryContent({ entry, locale, showHeadingLogo = false }: { entry: Entry; locale: Locale; showHeadingLogo?: boolean }) {
+  const copy = labels[locale];
   return (
     <div className={styles.entryContent}>
       <div className={styles.entryHeading} data-panel-piece>
@@ -96,40 +98,40 @@ function EntryContent({ entry, showHeadingLogo = false }: { entry: Entry; showHe
         <div>
           <h3>
             {entry.companyUrl
-              ? <NewTabLink href={entry.companyUrl} data-company-link>{entry.title} <ActionIcon name="external" /></NewTabLink>
+              ? <NewTabLink locale={locale} href={entry.companyUrl} data-company-link><bdi>{entry.title}</bdi> <ActionIcon name="external" /></NewTabLink>
               : entry.title}
           </h3>
-          <p className={styles.subtitle}>{entry.subtitle}</p>
+          <p className={styles.subtitle}><bdi>{entry.subtitle}</bdi></p>
         </div>
       </div>
       {entry.companyDescription ? (
         <dl className={styles.roleFacts} data-panel-piece>
           <div>
-            <dt>Company</dt>
+            <dt>{copy.company}</dt>
             <dd>{entry.companyDescription}</dd>
           </div>
           {entry.summary && (
             <div>
-              <dt>My role</dt>
+              <dt>{copy.about.role}</dt>
               <dd>{entry.summary}</dd>
             </div>
           )}
         </dl>
       ) : entry.summary && <p className={styles.summary} data-panel-piece>{entry.summary}</p>}
       {entry.grade && <p className={styles.grade}>{entry.grade}</p>}
-      <ProjectLinks projectIds={entry.projectIds} />
+      <ProjectLinks locale={locale} projectIds={entry.projectIds} />
       {!!entry.programs?.length && (
         <div className={styles.programs}>
           {entry.programs.map((program) => (
             <section className={styles.program} key={program.id}>
-              <h4>{program.name}</h4>
-              <p className={styles.programRole}>{program.role}</p>
+              <h4><bdi lang="en">{program.name}</bdi></h4>
+              <p className={styles.programRole}><bdi lang="en">{program.role}</bdi></p>
               {program.features.length > 0 && (
                 <ul className={styles.programFeatures}>
                   {program.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
               )}
-              <ul className={styles.programHighlights} aria-label={`${program.name} program results`} role="list">
+              <ul className={styles.programHighlights} aria-label={copy.about.programResults(program.name)} role="list">
                 {program.highlights.map(({ text, source_ids }) => (
                   <li key={text}>
                     <p>{text}</p>
@@ -139,8 +141,8 @@ function EntryContent({ entry, showHeadingLogo = false }: { entry: Entry; showHe
                         if (!source?.url || !source.label) return null;
 
                         return (
-                          <NewTabLink key={id} href={source.url}>
-                            {source.label} <ActionIcon name="external" />
+                          <NewTabLink locale={locale} key={id} href={source.url}>
+                            {locale === "ar" ? arabicSourceLabels[id] ?? source.label : source.label} <ActionIcon name="external" />
                           </NewTabLink>
                         );
                       })}
@@ -148,33 +150,33 @@ function EntryContent({ entry, showHeadingLogo = false }: { entry: Entry; showHe
                   </li>
                 ))}
               </ul>
-              <ProjectLinks projectIds={program.project_ids} />
+              <ProjectLinks locale={locale} projectIds={program.project_ids} />
             </section>
           ))}
         </div>
       )}
       {entry.gallery && (
         <div className={styles.entryGallery}>
-          <GalleryDialog {...entry.gallery} />
+          <GalleryDialog {...entry.gallery} locale={locale} />
         </div>
       )}
     </div>
   );
 }
 
-function Entries({ entries }: { entries: Entry[] }) {
+function Entries({ entries, locale }: { entries: Entry[]; locale: Locale }) {
   return (
     <ol className={styles.entries} role="list">
       {entries.map((entry) => (
         <li key={entry.id} className={styles.entry}>
           <article className={styles.card}>
             <div className={styles.entryMeta}>
-              <span><DateRange {...entry} /></span>
+              <span><DateRange {...entry} locale={locale} /></span>
               {entry.companyLogo && (
                 <Image className={styles.entryLogo} src={entry.companyLogo} alt="" width={56} height={56} loading="lazy" unoptimized />
               )}
             </div>
-            <EntryContent entry={entry} />
+            <EntryContent entry={entry} locale={locale} />
           </article>
         </li>
       ))}
@@ -190,36 +192,72 @@ const clientCount = new Set([
   ...projects.items.flatMap(({ client }) => client ? [client] : []),
 ]).size;
 
-const experience = workTimeline.items.map((role): Entry => {
-  const programProjectIds = new Set(role.programs?.flatMap((program) => program.project_ids));
-  return {
-    id: role.id,
-    title: role.company,
-    subtitle: role.role,
-    start: role.start,
-    end: role.end,
-    current: role.is_current,
-    credentialIssued: role.credential_issued,
-    companyUrl: role.company_url,
-    companyLogo: role.company_logo?.path,
-    companyDescription: role.company_description,
-    programs: role.programs,
-    gallery: role.gallery && { title: `${role.company} gallery`, images: role.gallery },
-    summary: activityTimeline.items.find((activity) => activity.related_work_id === role.id)?.summary ?? role.summary,
-    projectIds: role.project_ids.filter((id) => !programProjectIds.has(id)),
-  };
-});
+const arabicWork: Record<string, { summary: string; company_description: string; role?: string }> = arabic.work;
+const arabicActivities: Record<string, { title: string; summary: string }> = arabic.activities;
+const arabicEducation: Record<string, Pick<(typeof education.items)[number], "institution" | "degree" | "faculty" | "grade">> = arabic.education;
+const arabicPrograms: Record<string, { features: string[]; highlights: string[] }> = arabic.programs;
+const arabicCaptions: Record<string, string> = arabic.experience_captions;
+const arabicSourceLabels: Record<string, string> = arabic.source_labels;
 
-const studies = education.items.map((record): Entry => ({
-  id: record.id,
-  title: record.institution,
-  subtitle: record.degree,
-  start: record.start,
-  end: record.end,
-  summary: record.faculty,
-  grade: record.grade,
-  icon: "education",
-}));
+function entryGallery(locale: Locale, subject: string, images?: GalleryImage[]) {
+  if (!images) return undefined;
+
+  return {
+    title: labels[locale].about.gallery(subject),
+    images: locale === "en" ? images : images.map((image) => ({ ...image, caption: arabicCaptions[image.path] ?? image.caption })),
+  };
+}
+
+function localizedProgram(program: Program): Program {
+  const copy = arabicPrograms[program.id];
+  return copy ? {
+    ...program,
+    features: copy.features,
+    highlights: program.highlights.map((item, index) => ({ ...item, text: copy.highlights[index] ?? item.text })),
+  } : program;
+}
+
+function experienceEntries(locale: Locale): Entry[] {
+  return workTimeline.items.map((role) => {
+    const programProjectIds = new Set(role.programs?.flatMap((program) => program.project_ids));
+    const activity = activityTimeline.items.find(({ related_work_id }) => related_work_id === role.id);
+    const copy = locale === "ar" ? arabicWork[role.id] : undefined;
+    const activityCopy = locale === "ar" && activity ? arabicActivities[activity.id] : undefined;
+
+    return {
+      id: role.id,
+      title: role.company,
+      subtitle: copy?.role ?? role.role,
+      start: role.start,
+      end: role.end,
+      current: role.is_current,
+      credentialIssued: role.credential_issued,
+      companyUrl: role.company_url,
+      companyLogo: role.company_logo?.path,
+      companyDescription: copy?.company_description ?? role.company_description,
+      programs: locale === "ar" ? role.programs?.map(localizedProgram) : role.programs,
+      gallery: entryGallery(locale, role.company, role.gallery),
+      summary: activityCopy?.summary ?? copy?.summary ?? activity?.summary ?? role.summary,
+      projectIds: role.project_ids.filter((id) => !programProjectIds.has(id)),
+    };
+  });
+}
+
+function educationEntries(locale: Locale): Entry[] {
+  return education.items.map((record) => {
+    const copy = (locale === "ar" && arabicEducation[record.id]) || record;
+    return {
+      id: record.id,
+      title: copy.institution,
+      subtitle: copy.degree,
+      start: record.start,
+      end: record.end,
+      summary: copy.faculty,
+      grade: copy.grade,
+      icon: "education",
+    };
+  });
+}
 
 const activityIcons: Record<string, Entry["icon"]> = {
   volunteering: "volunteering",
@@ -233,40 +271,49 @@ const activityLogos = new Map(
   ),
 );
 
-const activities = activityTimeline.items.filter((activity) => !activity.related_work_id).map((activity): Entry => ({
-  id: activity.id,
-  title: activity.title,
-  subtitle: activity.organization,
-  start: activity.start,
-  end: activity.end,
-  contextPeriod: activity.context_period,
-  summary: activity.summary,
-  companyLogo: activity.organization_logo?.path ?? activityLogos.get(activity.organization),
-  icon: activityIcons[activity.kind],
-  gallery: activity.gallery && { title: `${activity.organization} gallery`, images: activity.gallery },
-}));
+function activityEntries(locale: Locale): Entry[] {
+  return activityTimeline.items.filter((activity) => !activity.related_work_id).map((activity) => {
+    const copy = (locale === "ar" && arabicActivities[activity.id]) || activity;
+    return {
+      id: activity.id,
+      title: copy.title,
+      subtitle: activity.organization,
+      start: activity.start,
+      end: activity.end,
+      contextPeriod: activity.context_period,
+      summary: copy.summary,
+      companyLogo: activity.organization_logo?.path ?? activityLogos.get(activity.organization),
+      icon: activityIcons[activity.kind],
+      gallery: entryGallery(locale, activity.organization, activity.gallery),
+    };
+  });
+}
 
 function StatValue({ value, suffix }: { value: number; suffix?: string }) {
   return (
     <dd>
-      <span className="sr-only">{value}{suffix}</span>
-      <span aria-hidden="true">
+      <bdi className="sr-only" dir="ltr">{value}{suffix}</bdi>
+      <bdi aria-hidden="true" dir="ltr">
         <span className={styles.statNumber} data-count-to={value}>{value}</span>{suffix}
-      </span>
+      </bdi>
     </dd>
   );
 }
 
-export function AboutWork() {
+export function AboutWork({ locale }: { locale: Locale }) {
+  const profile = portfolioProfile(locale);
+  const copy = labels[locale].about;
   const profileDetails = (
     <dl className={styles.profileDetails}>
       <div>
-        <dt>Interests</dt>
-        <dd>{profile.interests.join(" · ")}</dd>
+        <dt>{copy.interests}</dt>
+        <dd>{profile.interests.map((interest, index) => (
+          <span key={interest}>{index > 0 && " · "}<bdi>{interest}</bdi></span>
+        ))}</dd>
       </div>
       <div>
-        <dt>Languages</dt>
-        <dd>{profile.languages.map(({ name, level }) => `${name} (${level})`).join(", ")}</dd>
+        <dt>{copy.languages}</dt>
+        <dd>{profile.languages.map(({ name, level }) => `${name} (${level})`).join(locale === "ar" ? "، " : ", ")}</dd>
       </div>
     </dl>
   );
@@ -278,7 +325,7 @@ export function AboutWork() {
       <span className={styles.anchor} id="experience" aria-hidden="true" />
       <div className={styles.profile}>
         <div className={styles.profileCopy}>
-          <SectionHeading className={styles.title} id="about-title">About &amp; Work</SectionHeading>
+          <SectionHeading className={styles.title} id="about-title">{labels[locale].nav.about}</SectionHeading>
           <p className={styles.bio} data-reveal="copy">{profile.bio}</p>
           <div className={styles.desktopProfile} data-reveal="copy">{profileDetails}</div>
         </div>
@@ -287,7 +334,7 @@ export function AboutWork() {
             <Image
               className={styles.profilePortrait}
               src={context.design_direction.character.sharePortrait}
-              alt={`Pixel portrait of ${profile.display_name} in a suit`}
+              alt={copy.portrait}
               width={640}
               height={640}
               loading="lazy"
@@ -295,42 +342,42 @@ export function AboutWork() {
             />
           </div>
           <details className={styles.mobileProfile}>
-            <summary>Interests and languages <ActionIcon name="chevron" /></summary>
+            <summary>{copy.interestsAndLanguages} <ActionIcon name="chevron" /></summary>
             {profileDetails}
           </details>
         </div>
       </div>
       <dl className={styles.stats} data-count-group>
         <div data-reveal="tile">
-          <dt>Production Projects</dt>
+          <dt>{copy.productionProjects}</dt>
           <StatValue value={productionProjectCount} />
         </div>
         <div data-reveal="tile">
-          <dt>Years of Experience</dt>
+          <dt>{copy.experience}</dt>
           <StatValue value={profile.minimum_years_of_experience} suffix="+" />
         </div>
         <div data-reveal="tile">
-          <dt>Clients</dt>
+          <dt>{copy.clients}</dt>
           <StatValue value={clientCount} />
         </div>
       </dl>
-      <AboutTabs tabs={[
+      <AboutTabs locale={locale} tabs={[
         {
           id: "work",
-          label: "Work Experience",
-          shortLabel: "Work",
+          label: copy.workExperience,
+          shortLabel: copy.work,
           content: (
-            <WorkBrowser roles={experience.map((entry) => ({
+            <WorkBrowser locale={locale} roles={experienceEntries(locale).map((entry) => ({
               id: entry.id,
               company: entry.title,
               logo: entry.companyLogo,
-              dates: <DateRange {...entry} />,
-              details: <EntryContent entry={entry} showHeadingLogo />,
+              dates: <DateRange {...entry} locale={locale} />,
+              details: <EntryContent entry={entry} locale={locale} showHeadingLogo />,
             }))} />
           ),
         },
-        { id: "education", label: "Education", content: <Entries entries={studies} /> },
-        { id: "volunteering", label: "Volunteering", content: <Entries entries={activities} /> },
+        { id: "education", label: copy.education, content: <Entries entries={educationEntries(locale)} locale={locale} /> },
+        { id: "volunteering", label: copy.volunteering, content: <Entries entries={activityEntries(locale)} locale={locale} /> },
       ]} />
     </section>
   );

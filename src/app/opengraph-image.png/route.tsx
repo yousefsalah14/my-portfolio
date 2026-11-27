@@ -56,7 +56,7 @@ export async function GET() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 25 }}>
           <span style={{ width: 12, height: 12, backgroundColor: "#1eaa98" }} />
-          <span>{site.url?.hostname ?? "Portfolio"}</span>
+          <span>{site.url.hostname}</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>

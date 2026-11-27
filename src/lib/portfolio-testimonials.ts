@@ -1,4 +1,6 @@
+import arabic from "@data/arabic.json";
 import testimonials from "@data/testimonials.json";
+import type { Locale } from "@/lib/locale";
 
 export type TestimonialVideo = {
   path: string;
@@ -39,3 +41,10 @@ export const visibleTestimonials: Testimonial[] = entries
     role: author_role,
     company: author_company,
   }));
+
+const arabicTestimonials: Record<string, Pick<Testimonial, "quote" | "role">> = arabic.testimonials;
+
+export function portfolioTestimonials(locale: Locale) {
+  if (locale === "en") return visibleTestimonials;
+  return visibleTestimonials.map((item) => ({ ...item, ...arabicTestimonials[item.id] }));
+}

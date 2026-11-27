@@ -17,6 +17,9 @@ const paths = {
   play: "m8 5 11 7-11 7z",
   pause: "M9 5v14M15 5v14",
   close: "m6 6 12 12M6 18 18 6",
+  menu: "M4 6h16M4 12h16M4 18h16",
+  sun: "M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  moon: "M21 13.2A9.1 9.1 0 0 1 10.8 3 9 9 0 1 0 21 13.2Z",
   grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   gallery: "M4 4h3v16H4zM10.5 4h3v16h-3zM17 4h3v16h-3z",
   image: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01",
@@ -57,6 +60,7 @@ export function ActionIcon({ name, className = styles.actionIcon, size = 18 }: {
     <svg
       aria-hidden="true"
       focusable="false"
+      data-directional={name === "left" || name === "right" ? "" : undefined}
       className={className}
       width={size}
       height={size}

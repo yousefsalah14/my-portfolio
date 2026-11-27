@@ -3,6 +3,8 @@
   --color-bg: #282828;
   --color-surface: #303030;
   --color-surface-raised: #383838;
+  --color-chrome: #262626;
+  --color-inset: #222524;
   --color-text: #f5f5f2;
   --color-muted: #b9bbb7;
   --color-border: #535651;
@@ -13,8 +15,16 @@
   --color-ring-teal: #356e6b;
   --color-ring-copper: #79523b;
   --color-ring-stone: #696b5c;
+  --color-bubble-border: #ffffff;
+  --color-shadow: rgb(0 0 0 / 25%);
+  --color-portrait-bg: #1c2827;
+  --color-portrait-glow: #32605a;
+  --color-portrait-line: #86bdaf39;
+  --color-portrait-dot: #b2dacc39;
+  --color-portrait-marker: #76c2b2;
   --font-sans: var(--font-geist, Arial), Helvetica, sans-serif;
-  --font-display: var(--font-barlow, var(--font-sans));
+  --font-wordmark: var(--font-barlow, var(--font-sans));
+  --font-display: var(--font-wordmark);
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --text-label: .875rem;
   --text-body: 1rem;
@@ -41,16 +51,39 @@
   --duration-base: 280ms;
   --duration-reveal: 600ms;
   --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --reading-direction: 1;
+  --inline-start-edge: left;
 }
 [data-theme="light"] {
   color-scheme: light;
-  --color-bg: #f2f6f4;
+  --color-bg: #f4f7f4;
   --color-surface: #ffffff;
-  --color-surface-raised: #e6eeea;
-  --color-text: #202724;
-  --color-muted: #53615b;
+  --color-surface-raised: #e9f1ed;
+  --color-chrome: #edf3ef;
+  --color-inset: #e7efeb;
+  --color-text: #202a26;
+  --color-muted: #4b5c55;
   --color-border: #a4b6ac;
   --color-accent: #087a6c;
   --color-accent-hover: #065e54;
   --color-on-accent: #ffffff;
+  --color-ring-teal: #8bada2;
+  --color-ring-copper: #ad988a;
+  --color-ring-stone: #9da9a0;
+  --color-bubble-border: #b4c9bf;
+  --color-shadow: rgb(31 64 54 / 14%);
+  --color-portrait-bg: #e1ece6;
+  --color-portrait-glow: #b7d8ca;
+  --color-portrait-line: #2f645840;
+  --color-portrait-dot: #2c685239;
+  --color-portrait-marker: #538e7c;
+}
+
+:root[dir="rtl"] {
+  --font-sans: var(--font-arabic), var(--font-geist, Arial), Helvetica, sans-serif;
+  --font-display: var(--font-arabic), var(--font-wordmark);
+  --font-mono: var(--font-arabic), "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --leading-body: 1.75;
+  --reading-direction: -1;
+  --inline-start-edge: right;
 }

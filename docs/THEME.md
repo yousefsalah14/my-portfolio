@@ -2,9 +2,9 @@
 
 Dark first: charcoal `#282828`, off-white `#f5f5f2`, muted text `#b9bbb7`, teal `#1eaa98`, quiet copper/stone accents. The palette is a visual interpretation of the user reference, not sampled source code. Small accent-filled controls use dark text for contrast.
 
-`src/styles/tokens.css` owns colors, fluid typography, spacing and motion durations. `globals.css` provides mobile-first base styles, focus rings and reduced-motion rules. The homepage layout and animations live in `src/styles/portfolio.module.css`. `next-themes` uses `data-theme` with a dark default.
+`src/styles/tokens.css` owns colors, fluid typography, spacing and motion durations. `globals.css` provides mobile-first base styles, focus rings and reduced-motion rules. The homepage layout and animations live in `src/styles/portfolio.module.css`. The header theme control uses `next-themes` with a dark default and stores the visitor’s choice across both languages. Light mode uses a pale neutral background, mint-tinted surfaces, charcoal text, and a deeper teal for links and controls.
 
-The homepage uses self-hosted Barlow Condensed for the title and opening count, Geist for the body, and the system monospace stack for technical metadata. Both font licenses are in `src/app/fonts/`.
+The homepage uses self-hosted Barlow Condensed for the title and opening count, Geist for the body, and the system monospace stack for technical metadata. Arabic text uses IBM Plex Sans Arabic on the Arabic routes, where directional controls and the layout follow right-to-left reading order. Font licenses live in `src/app/fonts/`.
 
 Reference mix:
 - Homepage, Hon Tran v2: technical editorial composition, subtle dot/circuit texture, confident name scale, compact metadata.

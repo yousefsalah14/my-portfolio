@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
-import { featuredProjects, projectPath } from "@/lib/portfolio-work";
+import { locales } from "@/lib/locale";
+import { featuredProjects } from "@/lib/portfolio-work";
+import { languageAlternates } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!site.indexable || !site.url) return [];
+  if (!site.indexable) return [];
 
-  return [
-    { url: site.url.href },
-    ...featuredProjects.map(({ id }) => ({ url: new URL(projectPath(id), site.url).href })),
-  ];
+  return [undefined, ...featuredProjects.map(({ id }) => id)].flatMap((slug) => {
+    const languages = languageAlternates(slug);
+    return locales.map((locale) => ({ url: languages[locale], alternates: { languages } }));
+  });
 }

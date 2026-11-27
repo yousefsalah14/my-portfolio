@@ -1,6 +1,4 @@
-import type { Metadata } from "next";
 import { Fragment } from "react";
-import profile from "@data/profile.json";
 import context from "@data/portfolio-context.json";
 import social from "@data/social-links.json";
 import { AboutWork } from "@/components/about-work";
@@ -11,36 +9,35 @@ import { PixelGreeting } from "@/components/pixel-greeting";
 import { PortfolioMotion } from "@/components/portfolio-motion";
 import { ProjectsSection } from "@/components/projects-section";
 import { ServicesSection } from "@/components/services-section";
+import { SiteFrame } from "@/components/site-chrome";
 import { SkillsSection } from "@/components/skills-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
-import { site } from "@/config/site";
-import { featuredProjects, projectPath } from "@/lib/portfolio-work";
-import { metadata as sharedMetadata } from "@/lib/seo";
+import { labels } from "@/lib/labels";
+import { portfolioPath, type Locale } from "@/lib/locale";
+import { portfolioProfile } from "@/lib/portfolio-profile";
+import { featuredProjects } from "@/lib/portfolio-work";
+import { homepageJsonLd, serializeJsonLd } from "@/lib/seo";
 import styles from "@/styles/portfolio.module.css";
 
-export const metadata: Metadata = site.url
-  ? {
-      alternates: { canonical: site.url },
-      openGraph: { ...sharedMetadata.openGraph, url: site.url },
-    }
-  : {};
-
-export default function Home() {
+export function PortfolioHome({ locale }: { locale: Locale }) {
+  const copy = labels[locale];
+  const profile = portfolioProfile(locale);
   const { greeting } = context.design_direction.character;
   const guideProject = featuredProjects.find(({ id }) => id === context.experience_update.featured_project_id);
   const whatsapp = social.items.find(({ id }) => id === "whatsapp");
 
   return (
-    <>
+    <SiteFrame locale={locale}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageJsonLd(locale)) }} />
       <PortfolioMotion />
-      <PageOpening />
+      <PageOpening locale={locale} />
 
       <main id="main-content" className={styles.main} tabIndex={-1} data-portfolio-home>
         <div className={styles.heroFrame}>
           <div className={styles.circuit} aria-hidden="true" />
           <section className={`container ${styles.hero}`} id="hero" aria-labelledby="hero-title" tabIndex={-1}>
             <h1 className={styles.title} id="hero-title">
-              <span className={styles.titleText} data-hero-wordmark>
+              <span className={styles.titleText} lang="en" dir="ltr" data-hero-wordmark>
                 {profile.display_name.split(" ").map((word, index) => (
                   <Fragment key={word}>{index > 0 && " "}<span>{word}</span></Fragment>
                 ))}
@@ -48,46 +45,48 @@ export default function Home() {
             </h1>
 
             <div className={styles.intro}>
-              <p className={styles.role}>{profile.title}</p>
+              <p className={styles.role}><bdi lang="en">{profile.title}</bdi></p>
               <p className={styles.headline}>{profile.headline}</p>
             </div>
 
             <PixelGreeting
               {...greeting}
-              projectHref={guideProject ? projectPath(guideProject.id) : "#projects"}
+              message={profile.greeting}
+              locale={locale}
+              projectHref={guideProject ? portfolioPath(locale, guideProject.id) : "#projects"}
               cvHref={profile.cv.pdf}
             />
 
             <div className={styles.info}>
               <dl className={styles.details}>
                 <div>
-                  <dt>Based in</dt>
-                  <dd>{profile.location.city}, {profile.location.country}</dd>
+                  <dt>{copy.home.basedIn}</dt>
+                  <dd>{profile.location.city}{locale === "ar" ? "، " : ", "}{profile.location.country}</dd>
                 </div>
                 <div>
-                  <dt>Currently at</dt>
-                  <dd>{profile.current_company.name}</dd>
+                  <dt>{copy.home.currentlyAt}</dt>
+                  <dd><bdi lang="en">{profile.current_company.name}</bdi></dd>
                 </div>
               </dl>
               <div className={styles.actions}>
                 {whatsapp && (
-                  <NewTabLink className={styles.whatsappLink} href={whatsapp.url} aria-label="Contact Yousef on WhatsApp">
-                    {whatsapp.label} <ActionIcon name="external" />
+                  <NewTabLink locale={locale} className={styles.whatsappLink} href={whatsapp.url} aria-label={copy.home.whatsapp}>
+                    <bdi lang="en">{whatsapp.label}</bdi> <ActionIcon name="external" />
                   </NewTabLink>
                 )}
                 <a className={styles.downloadLink} href={profile.cv.pdf} download>
-                  Download CV <ActionIcon name="download" />
+                  {copy.downloadCv} <ActionIcon name="download" />
                 </a>
               </div>
             </div>
           </section>
         </div>
-        <AboutWork />
-        <ServicesSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <TestimonialsSection />
+        <AboutWork locale={locale} />
+        <ServicesSection locale={locale} />
+        <ProjectsSection locale={locale} />
+        <SkillsSection locale={locale} />
+        <TestimonialsSection locale={locale} />
       </main>
-    </>
+    </SiteFrame>
   );
 }

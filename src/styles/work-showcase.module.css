@@ -1,9 +1,13 @@
-.section {
+.section,
+.caseStudy {
   --work-surface: color-mix(in srgb, var(--color-accent) 4%, var(--color-surface));
-  --work-inset: color-mix(in srgb, var(--color-bg) 75%, var(--color-on-accent));
+  --work-inset: var(--color-inset);
   --work-border: color-mix(in srgb, var(--color-accent) 15%, var(--color-border));
   --work-divider: color-mix(in srgb, var(--work-border) 64%, transparent);
   --work-radius: 1rem;
+}
+
+.section {
   padding-block: clamp(2.75rem, 6vw, 5.5rem);
   scroll-margin-top: calc(var(--header-height) + var(--space-3));
   border-top: 1px solid var(--color-border);
@@ -213,7 +217,7 @@
   display: block;
   height: 100%;
   background: var(--color-accent);
-  transform-origin: left;
+  transform-origin: var(--inline-start-edge);
 }
 
 .sliderButtons {
@@ -277,7 +281,8 @@
 
 .previewLabel {
   position: absolute;
-  inset: auto auto var(--space-2) var(--space-2);
+  inset-block-end: var(--space-2);
+  inset-inline-start: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border-radius: .375rem;
   background: var(--color-surface);
@@ -663,13 +668,14 @@
 .galleryStackPanel {
   position: absolute;
   z-index: 2;
-  inset: auto 0 calc(100% + .25rem) auto;
+  inset-block-end: calc(100% + .25rem);
+  inset-inline-end: 0;
   width: min(14rem, 68vw);
   padding: var(--space-2);
   border: 1px solid var(--work-border);
   border-radius: var(--radius-medium);
   background: var(--color-surface-raised);
-  box-shadow: 0 .5rem 1rem rgb(14 22 20 / 32%);
+  box-shadow: 0 .5rem 1rem var(--color-shadow);
   overflow-wrap: anywhere;
 }
 
@@ -685,7 +691,8 @@
   margin: var(--space-3) 0 0;
   padding: .625rem var(--space-3);
   border-inline-start: 2px solid var(--color-accent);
-  border-radius: 0 .375rem .375rem 0;
+  border-start-end-radius: .375rem;
+  border-end-end-radius: .375rem;
   background: var(--work-inset);
 }
 
@@ -699,6 +706,7 @@
 
 .caseStudy {
   padding-block: clamp(1rem, 4vw, 4rem) clamp(2rem, 6vw, 5rem);
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
 }
 
 .caseHeading {
@@ -807,10 +815,29 @@
   color: var(--color-accent-hover);
 }
 
+.sectionTitle:lang(ar) {
+  font-size: clamp(2.625rem, 5.2vw, 5rem);
+}
+
+.caseHeading h1:lang(ar) {
+  font-size: clamp(2.75rem, 7.2vw, 6.5rem);
+  line-height: 1.14;
+  letter-spacing: normal;
+}
+
+:is(.projectCard, .spotlight) h3:lang(ar) {
+  line-height: 1.16;
+  letter-spacing: normal;
+}
+
 @media (width < 43rem) {
   :global(#projects) > .sectionTitle {
     margin-block-end: 1.125rem;
     font-size: clamp(3.625rem, 16vw, 5rem);
+  }
+
+  :global(#projects) > .sectionTitle:lang(ar) {
+    font-size: clamp(2.625rem, 8.2vw, 3.75rem);
   }
 
   .projectToolbar {
@@ -1098,7 +1125,8 @@
   }
 
   .projectCards[data-view="grid"] .projectGrid > :only-child .cardArticle > .cover {
-    margin: .75rem 0 .75rem .75rem;
+    margin-block: .75rem;
+    margin-inline: .75rem 0;
   }
 
   .projectCards[data-view="grid"] .projectGrid > :only-child .projectCardBody {

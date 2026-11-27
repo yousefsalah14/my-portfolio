@@ -180,13 +180,12 @@
 }
 
 .stage {
-  --stage-line: #86bdaf39;
   position: relative;
   isolation: isolate;
   overflow: clip;
   min-block-size: clamp(15rem, 70vw, 23rem);
   border-block: 1px solid var(--panel-border);
-  background: radial-gradient(ellipse at 54% 46%, #32605a, transparent 76%), #1c2827;
+  background: radial-gradient(ellipse at 54% 46%, var(--color-portrait-glow), transparent 76%), var(--color-portrait-bg);
 }
 
 .stage::before,
@@ -199,12 +198,12 @@
 
 .stage::before {
   inset: 0;
-  background: radial-gradient(circle, #b2dacc39 1px, transparent 1.4px) center / 1.125rem 1.125rem;
+  background: radial-gradient(circle, var(--color-portrait-dot) 1px, transparent 1.4px) center / 1.125rem 1.125rem;
   mask-image: radial-gradient(ellipse at 52% 50%, #000 15%, transparent 78%);
 }
 
 .stage::after {
-  --mark: linear-gradient(var(--stage-line), var(--stage-line));
+  --mark: linear-gradient(var(--color-portrait-line), var(--color-portrait-line));
   inset: clamp(.75rem, 2.2vw, 1.75rem);
   background:
     var(--mark) top left / 1.25rem 1px no-repeat,
@@ -219,9 +218,9 @@
   inline-size: min(82%, 33rem);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border: 1px solid var(--stage-line);
+  border: 1px solid var(--color-portrait-line);
   border-radius: 50%;
-  background: radial-gradient(circle at 14.65% 14.65%, #76c2b2 0 2px, transparent 3px);
+  background: radial-gradient(circle at 14.65% 14.65%, var(--color-portrait-marker) 0 2px, transparent 3px);
 }
 
 .orbits::before,
@@ -229,7 +228,7 @@
   content: "";
   position: absolute;
   inset: 10%;
-  border: 1px solid var(--stage-line);
+  border: 1px solid var(--color-portrait-line);
   border-radius: inherit;
 }
 
@@ -245,6 +244,12 @@
   block-size: 94%;
   object-fit: contain;
   object-position: center bottom;
+}
+
+.title:lang(ar) {
+  font-size: clamp(3rem, 6.4vw, 6.5rem);
+  line-height: 1.18;
+  letter-spacing: normal;
 }
 
 @media (width >= 48rem) {

@@ -1,25 +1,17 @@
-# Search foundation
+# Search and launch
 
-The VPS build configuration provides a homepage title, description, author, Open Graph image, Twitter card and canonical URL at `https://yousefsalah.com/`. The preview serves `noindex, nofollow` in HTML and allows crawling so search engines can see that directive. The sitemap stays empty until indexable content is approved.
+The portfolio uses `https://yousefsalah.com/` as its canonical origin. English is the default at `/`, and Arabic is available at `/ar/`. Each case study has the same slug under `/work/` and `/ar/work/`. Each page provides its own title, description, canonical URL and social preview, with reciprocal `hreflang` entries and English as `x-default`. The homepage identifies Yousef Salah through his role, location, portrait and verified GitHub and LinkedIn profiles. [Google Search Central on localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions) · [ProfilePage structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
 
-The social preview features a large suited pixel portrait alongside Yousef's name and job title. The generated PNG is available at `/opengraph-image.png`.
+Write for the queries that distinguish this portfolio from other people named Yousef Salah. Use the role, employer, location and verified technologies naturally in the profile and case studies. The homepage covers full-stack development in Cairo, and project pages describe the specific product and contribution. [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
-## Content targets for the eventual portfolio
+## Preview and approved launch
 
-- Identity. Use Yousef Salah as the primary name and use the full name or Arabic spelling where relevant to the visible content.
-- Expertise: full-stack, frontend and backend development; React, Next.js, TypeScript, Node.js, NestJS, APIs, databases, deployment and the other verified skills in data.
-- Domains: learning platforms/EdTech, travel, marketplaces, destination/hospitality websites, corporate/biotech websites and real-time/business applications. Explain actual contribution and link the relevant case study.
+The preview sends `noindex, nofollow` and lets crawlers read it. Its sitemap stays empty. After the public launch is approved, build the VPS export with the canonical origin and indexing enabled.
 
-Use a single meaningful H1, readable service and domain copy, descriptive case-study titles and screenshot alt text. Prioritize helpful content, clear navigation and fast page loads.
+```sh
+NEXT_PUBLIC_SITE_URL=https://yousefsalah.com SITE_INDEXABLE=true PORTFOLIO_STATIC_EXPORT=1 npm run build
+```
 
-## Before launch
-
-1. Implement the approved content and case studies with server-rendered text and working links.
-2. Verify that `NEXT_PUBLIC_SITE_URL` is `https://yousefsalah.com` and that `www.yousefsalah.com` redirects to it.
-3. Build with `SITE_INDEXABLE=true` only after the completed public launch is approved. Check the VPS response for any preview `X-Robots-Tag` header.
-4. Add actual implemented URLs to the sitemap; never publish speculative routes. Add `lastModified` only from an actual content update.
-5. Emit the Person JSON-LD alongside corresponding visible profile information. Do not add fabricated review/rating markup.
-6. Verify social preview, canonical, status codes, robots and sitemap, then submit the sitemap in Google Search Console through the owner's verified account.
-7. Measure mobile Core Web Vitals after real content/assets are implemented. Installation/build success is not a performance score.
-
-[Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata) · [Google Search Central on noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+1. Check that the homepage and a case study in both languages return `200`, use their own canonical URLs, and allow indexing in HTML and HTTP headers. Confirm `www.yousefsalah.com` redirects to the canonical origin.
+2. Check that `/robots.txt` advertises `/sitemap.xml` and the sitemap lists every public English and Arabic page with language alternates.
+3. Submit the sitemap in the verified Google Search Console property. Inspect `/` and `/ar/`, then monitor indexing and impressions for queries such as `Yousef Salah full stack developer`, `Yousef Salah Digitas ME` and `يوسف صلاح مطور ويب`. [Google Search Console guide](https://developers.google.com/search/docs/monitor-debug/search-console-start)

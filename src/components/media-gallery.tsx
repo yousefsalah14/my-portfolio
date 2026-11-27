@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { ActionIcon } from "@/components/action-icon";
+import { labels } from "@/lib/labels";
+import type { Locale } from "@/lib/locale";
 import styles from "@/styles/media-gallery.module.css";
 
 export type GalleryImage = {
@@ -11,18 +13,21 @@ export type GalleryImage = {
   kind?: string;
 };
 
-export function MediaGallery({ images, label, eager = false }: {
+export function MediaGallery({ images, label, locale, eager = false }: {
   images: readonly GalleryImage[];
   label: string;
+  locale: Locale;
   eager?: boolean;
 }) {
   const track = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState(0);
   const multiple = images.length > 1;
+  const copy = labels[locale].media;
+  const direction = locale === "ar" ? -1 : 1;
 
   function goTo(index: number) {
     const list = track.current;
-    if (list) list.scrollTo({ left: index * list.clientWidth });
+    if (list) list.scrollTo({ left: index * list.clientWidth * direction });
   }
 
   return (
@@ -31,11 +36,12 @@ export function MediaGallery({ images, label, eager = false }: {
         ref={track}
         className={styles.track}
         role="list"
-        aria-label="Images"
+        aria-label={copy.images}
         tabIndex={multiple ? 0 : undefined}
         onScroll={({ currentTarget }) => {
           if (currentTarget.clientWidth) {
-            setCurrent(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth));
+            const index = Math.round(currentTarget.scrollLeft * direction / currentTarget.clientWidth);
+            setCurrent(Math.max(0, Math.min(images.length - 1, index)));
           }
         }}
       >
@@ -58,11 +64,11 @@ export function MediaGallery({ images, label, eager = false }: {
       </ul>
       {multiple && (
         <div className={styles.controls}>
-          <span role="status">Image {current + 1} of {images.length}</span>
-          <button type="button" onClick={() => goTo(current - 1)} disabled={current === 0} aria-label="Previous image">
+          <span role="status">{copy.position(current + 1, images.length)}</span>
+          <button type="button" onClick={() => goTo(current - 1)} disabled={current === 0} aria-label={copy.previous}>
             <ActionIcon name="left" />
           </button>
-          <button type="button" onClick={() => goTo(current + 1)} disabled={current === images.length - 1} aria-label="Next image">
+          <button type="button" onClick={() => goTo(current + 1)} disabled={current === images.length - 1} aria-label={copy.next}>
             <ActionIcon name="right" />
           </button>
         </div>
@@ -71,11 +77,12 @@ export function MediaGallery({ images, label, eager = false }: {
   );
 }
 
-export function GalleryDialog({ title, images }: { title: string; images: readonly GalleryImage[] }) {
+export function GalleryDialog({ title, images, locale }: { title: string; images: readonly GalleryImage[]; locale: Locale }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
   const titleId = useId();
   const first = images[0];
+  const copy = labels[locale].media;
   if (!first) return null;
 
   return (
@@ -92,8 +99,8 @@ export function GalleryDialog({ title, images }: { title: string; images: readon
       >
         <span className={styles.galleryIcon}><ActionIcon name="image" /></span>
         <span className={styles.galleryLabel}>
-          View gallery
-          <span className={styles.galleryCount}>{images.length} {images.length === 1 ? "image" : "images"}</span>
+          {copy.viewGallery}
+          <span className={styles.galleryCount}>{copy.count(images.length)}</span>
         </span>
         <ActionIcon name="right" />
       </a>
@@ -109,11 +116,11 @@ export function GalleryDialog({ title, images }: { title: string; images: readon
         <div className={styles.dialogBody}>
           <div className={styles.dialogHeader}>
             <h2 id={titleId}>{title}</h2>
-            <button type="button" aria-label="Close gallery" onClick={() => dialog.current?.close()} autoFocus>
+            <button type="button" aria-label={copy.closeGallery} onClick={() => dialog.current?.close()} autoFocus>
               <ActionIcon name="close" />
             </button>
           </div>
-          <MediaGallery images={images} label={title} />
+          <MediaGallery locale={locale} images={images} label={title} />
         </div>
       </dialog>
     </>

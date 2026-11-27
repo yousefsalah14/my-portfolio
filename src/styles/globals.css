@@ -7,6 +7,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 button { min-height: 2.75rem; }
 a { color: inherit; text-underline-offset: .25em; }
 img, video, svg { max-width: 100%; }
+[data-directional] { scale: var(--reading-direction) 1; }
 img, video { height: auto; }
 ::selection { background: var(--color-accent); color: var(--color-on-accent); }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }

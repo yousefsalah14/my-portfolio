@@ -54,6 +54,8 @@ Testimonials sits directly below Skills. The full-width preview opens on Dr Ahme
 
 The content is stored in `data/`, with `portfolio-context.json` as the machine-readable brief. `services.json` describes capabilities supported by prior work. `domains.json` connects industry contexts to actual projects. `testimonials.json` contains the approved quotes, video and attribution details.
 
+English uses `/` and `/work/`. Arabic uses `/ar/` and `/ar/work/` with right-to-left layout. Keep the `Yousef Salah` wordmark, skills and technical names in English. Keep Arabic portfolio copy in `data/arabic.json` and update it when changing the homepage or the featured case studies.
+
 ## Contact
 
 The footer opens with a contact panel. Email and WhatsApp are the featured actions, followed by the profile links, phone and CV from `social-links.json` and `profile.json`. The static suited pixel portrait fills the right half on wider screens and sits between the intro and contact links on phones.
