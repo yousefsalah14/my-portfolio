@@ -15,6 +15,7 @@ const [profile, arabic, projects] = await Promise.all([
   readData("profile.json"), readData("arabic.json"), readData("projects.json"),
 ]);
 const caseStudies = projects.items.filter(({ tier }) => tier === "featured");
+const portraitUrl = new URL(profile.portrait.path, origin).href;
 const sections = ["/", ...caseStudies.map(({ id }) => `/work/${id}/`)];
 const titles = new Set();
 const descriptions = new Set();
@@ -61,14 +62,19 @@ for (const englishPath of sections) {
     assert(Array.isArray(graph), `Missing structured data at ${path}`);
     const personId = `${origin}/#person`;
     if (englishPath === "/") {
-      const person = graph.find((item) => item["@type"] === "ProfilePage")?.mainEntity;
+      const profilePage = graph.find((item) => item["@type"] === "ProfilePage");
+      const person = profilePage?.mainEntity;
       const visible = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
-      const fullName = locale === "ar" ? arabic.profile.name : profile.name;
+      const localizedProfile = locale === "ar" ? arabic.profile : profile;
       assert(title.includes(profile.current_company.name), `Employer missing from homepage title at ${path}`);
-      assert(visible.includes(fullName), `Full name missing from the homepage biography at ${path}`);
+      assert(visible.includes(localizedProfile.name), `Full name missing from the homepage biography at ${path}`);
       assert.equal(person?.["@id"], personId, `Profile identity at ${path}`);
       assert.equal(person?.worksFor?.name, profile.current_company.name, `Employer in structured data at ${path}`);
       assert.deepEqual(person?.sameAs, [profile.contacts.github, profile.contacts.linkedin], `Profile links at ${path}`);
+      assert.equal(profilePage?.primaryImageOfPage, portraitUrl, `Primary image at ${path}`);
+      assert.equal(person?.image, portraitUrl, `Profile image in structured data at ${path}`);
+      assert((visible.match(/<img\b[^>]*>/g) ?? []).map(attributes)
+        .some(({ src, alt }) => src === profile.portrait.path && alt === localizedProfile.portrait_alt), `Visible profile image at ${path}`);
       const pageLinks = new Set((visible.match(/<a\b[^>]*>/g) ?? []).map(attributes).map(({ href }) => href));
       for (const { id } of caseStudies) {
         assert(pageLinks.has(`${path}work/${id}/`), `Case-study link missing from homepage at ${path}`);
@@ -94,7 +100,10 @@ for (const entry of entries) {
   const url = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
   assert(expectedSitemap.has(url), `Unexpected or duplicate sitemap URL ${url}`);
   assert.deepEqual(alternates(entry, (source) => source.match(/<xhtml:link\b[^>]*>/g) ?? []), expectedSitemap.get(url), `Sitemap languages for ${url}`);
+  const images = [...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => image);
+  const isHomepage = url === `${origin}/` || url === `${origin}/ar/`;
+  assert.deepEqual(images, isHomepage ? [portraitUrl] : [], `Sitemap images for ${url}`);
   expectedSitemap.delete(url);
 }
-await access(resolve(out, "favicon.ico"));
+await Promise.all([access(resolve(out, "favicon.ico")), access(resolve(out, `.${profile.portrait.path}`))]);
 console.log(`Search checks passed for ${titles.size} static pages and ${entries.length} sitemap URLs.`);

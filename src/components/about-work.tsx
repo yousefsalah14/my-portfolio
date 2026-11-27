@@ -3,7 +3,6 @@ import Link from "next/link";
 import arabic from "@data/arabic.json";
 import activityTimeline from "@data/activity-timeline.json";
 import education from "@data/education.json";
-import context from "@data/portfolio-context.json";
 import projects from "@data/projects.json";
 import sources from "@data/sources.json";
 import workTimeline from "@data/work-timeline.json";
@@ -333,10 +332,10 @@ export function AboutWork({ locale }: { locale: Locale }) {
           <div className={styles.portraitFrame} data-scroll-media="portrait">
             <Image
               className={styles.profilePortrait}
-              src={context.design_direction.character.sharePortrait}
-              alt={copy.portrait}
-              width={640}
-              height={640}
+              src={profile.portrait.path}
+              alt={profile.portrait_alt}
+              width={profile.portrait.width}
+              height={profile.portrait.height}
               loading="lazy"
               unoptimized
             />

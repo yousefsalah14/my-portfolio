@@ -3,7 +3,7 @@ import profile from "@data/profile.json";
 import { site } from "@/config/site";
 import { locales } from "@/lib/locale";
 import { featuredProjects } from "@/lib/portfolio-work";
-import { languageAlternates } from "@/lib/seo";
+import { languageAlternates, profilePortraitUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return locales.map((locale) => ({
       url: languages[locale],
       alternates: { languages },
-      ...(slug === undefined ? { lastModified: profile.updated_at } : {}),
+      ...(slug === undefined ? { lastModified: profile.updated_at, images: [profilePortraitUrl] } : {}),
     }));
   });
 }

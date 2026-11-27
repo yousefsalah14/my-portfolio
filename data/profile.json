@@ -19,6 +19,12 @@
   },
   "headline": "I build web apps, APIs, and learning platforms.",
   "bio": "I’m Yousef Salah Yousef, a full-stack developer based in Cairo, Egypt, and a computer science graduate of Helwan University. At Digitas ME, part of Publicis Groupe, I contribute to the Diriyah and Wadi Safar websites as part of the delivery team. I previously built role-based learning workspaces and reporting for Evaaz LMS. I work with React, Next.js, TypeScript, Node.js, and NestJS across frontend development, APIs, databases, and production deployments.",
+  "portrait": {
+    "path": "/experience/ieee-hsb-award-portrait.webp",
+    "width": 833,
+    "height": 1280
+  },
+  "portrait_alt": "Yousef Salah Yousef holding an IEEE Helwan Student Branch award",
   "seo_description": "Yousef Salah Yousef is a Full Stack Developer at Digitas ME in Cairo, Egypt. See his contributions to Diriyah, Wadi Safar, and the Evaaz LMS.",
   "minimum_years_of_experience": 2,
   "languages": [

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import context from "@data/portfolio-context.json";
 import education from "@data/education.json";
 import profile from "@data/profile.json";
 import skills from "@data/skills.json";
@@ -10,6 +9,7 @@ import { portfolioPath, type Locale } from "@/lib/locale";
 import { portfolioProfile } from "@/lib/portfolio-profile";
 
 export const shareImage = { url: "/opengraph-image.png", type: "image/png", width: 1200, height: 630 };
+export const profilePortraitUrl = new URL(profile.portrait.path, site.url).href;
 const websiteId = new URL("/#website", site.url).href;
 const personId = new URL("/#person", site.url).href;
 const currentEmployer = workTimeline.items.find(({ company, is_current }) => is_current && company === profile.current_company.name);
@@ -99,6 +99,7 @@ export function homepageJsonLd(locale: Locale) {
         name: profileTitle(locale, person),
         inLanguage: locale,
         dateModified: profile.updated_at,
+        primaryImageOfPage: profilePortraitUrl,
         isPartOf: { "@id": websiteId },
         mainEntity: {
           "@type": "Person",
@@ -107,7 +108,7 @@ export function homepageJsonLd(locale: Locale) {
           alternateName: [profile.name, arabicPerson.localName, arabicPerson.name],
           description: person.bio,
           url: site.url.href,
-          image: new URL(context.design_direction.character.sharePortrait, site.url).href,
+          image: profilePortraitUrl,
           jobTitle: profile.title,
           sameAs: [profile.contacts.github, profile.contacts.linkedin],
           homeLocation: {
