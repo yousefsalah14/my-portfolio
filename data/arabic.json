@@ -2,11 +2,12 @@
   "schema_version": "1.0.0",
   "content_language": "ar",
   "profile": {
+    "name": "يوسف صلاح يوسف",
     "display_name": "يوسف صلاح",
     "location": { "city": "القاهرة", "country": "مصر" },
-    "headline": "أطوّر تطبيقات ويب تجعل المهام المعقّدة أسهل.",
-    "bio": "أنا يوسف صلاح، Full Stack Developer مقيم في القاهرة. أطوّر مواقع الويب ومنصّات التعلّم والأسواق الإلكترونية وأدوات الأعمال باستخدام React وNext.js وNode.js وNestJS. يمتدّ عملي من تطوير واجهات المستخدم وتصميم APIs وقواعد البيانات إلى ربط الخدمات ونشر التطبيقات. أعمل حاليًا في Digitas ME، إحدى شركات Publicis Groupe.",
-    "seo_description": "يوسف صلاح، مطوّر ويب في Digitas ME بالقاهرة، مصر. استكشف أعمالي في تطوير تطبيقات الويب ومنصّات التعلّم وAPIs باستخدام React وNext.js وNestJS.",
+    "headline": "أطوّر تطبيقات ويب وAPIs ومنصّات للتعلّم.",
+    "bio": "أنا يوسف صلاح يوسف، Full Stack Developer مقيم في القاهرة وخريج علوم الحاسب من جامعة حلوان. أساهم في تطوير موقعي الدرعية ووادي صفار ضمن فريق Digitas ME، إحدى شركات Publicis Groupe. طوّرت سابقًا مساحات عمل بصلاحيات مخصّصة وأدوات لإعداد التقارير في Evaaz LMS. أعمل باستخدام React وNext.js وTypeScript وNode.js وNestJS، من تطوير الواجهات وAPIs وقواعد البيانات إلى نشر التطبيقات.",
+    "seo_description": "يوسف صلاح يوسف، مطوّر ويب في Digitas ME بالقاهرة، مصر. استكشف مساهماته في الدرعية ووادي صفار وEvaaz LMS، وخبرته في React وNext.js وNestJS.",
     "interests": ["System Design", "Backend Architecture", "Real-time Applications", "تصميم واجهات سهلة الاستخدام", "التدريس والإرشاد"],
     "languages": [
       { "name": "العربية", "level": "اللغة الأم" },

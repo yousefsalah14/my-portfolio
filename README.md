@@ -1,4 +1,6 @@
-# Yousef Salah — portfolio foundation
+# Yousef Salah — Full Stack Developer portfolio
+
+Explore the web applications, learning platforms, and websites I’ve worked on as a full-stack developer based in Cairo. [English portfolio](https://yousefsalah.com/) · [Arabic portfolio](https://yousefsalah.com/ar/)
 
 Local Next.js App Router, React and TypeScript project. The homepage preview includes a mobile-first hero with an animated wordmark, scroll-driven text reveals and count-up portfolio statistics.
 

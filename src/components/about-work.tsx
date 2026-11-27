@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import arabic from "@data/arabic.json";
 import activityTimeline from "@data/activity-timeline.json";
 import education from "@data/education.json";
@@ -71,16 +72,15 @@ function ProjectLinks({ projectIds = [], locale }: { projectIds?: string[]; loca
 
   return (
     <ul className={styles.projects} aria-label={labels[locale].about.projects} role="list">
-      {relatedProjects.map(({ id, name, production_url, tier }) => {
-        const href = production_url ?? (tier === "featured" ? portfolioPath(locale, id) : null);
-        return (
-          <li key={id}>
-            {href
-              ? <NewTabLink locale={locale} href={href}><bdi>{name}</bdi> <ActionIcon name="external" /></NewTabLink>
+      {relatedProjects.map(({ id, name, production_url, tier }) => (
+        <li key={id}>
+          {tier === "featured"
+            ? <Link href={portfolioPath(locale, id)} prefetch={false}><bdi>{name}</bdi> <ActionIcon name="right" /></Link>
+            : production_url
+              ? <NewTabLink locale={locale} href={production_url}><bdi>{name}</bdi> <ActionIcon name="external" /></NewTabLink>
               : <bdi>{name}</bdi>}
-          </li>
-        );
-      })}
+        </li>
+      ))}
     </ul>
   );
 }

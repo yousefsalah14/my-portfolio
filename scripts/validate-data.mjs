@@ -179,7 +179,7 @@ function checkTranslatedFields(source, translation, fields, label) {
 if (!isText(get('profile')?.seo_description)) fail('profile.seo_description: English description required');
 const arabic = get('arabic');
 if (arabic) {
-  checkTranslatedFields(get('profile'), arabic.profile, ['display_name', 'headline', 'bio', 'seo_description', 'interests'], 'profile');
+  checkTranslatedFields(get('profile'), arabic.profile, ['name', 'display_name', 'headline', 'bio', 'seo_description', 'interests'], 'profile');
   const greeting = get('portfolio-context')?.design_direction?.character?.greeting?.message;
   checkTranslation(greeting, arabic.profile?.greeting, 'profile.greeting');
   checkTranslatedFields(get('profile')?.location, arabic.profile?.location, ['city', 'country'], 'profile.location');

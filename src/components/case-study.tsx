@@ -9,7 +9,7 @@ import { labels } from "@/lib/labels";
 import { portfolioPath, type Locale } from "@/lib/locale";
 import { portfolioProfile } from "@/lib/portfolio-profile";
 import { describeSkills, featuredProjects, localizeProject, projectCover } from "@/lib/portfolio-work";
-import { portfolioMetadata, projectBreadcrumbs, serializeJsonLd } from "@/lib/seo";
+import { caseStudyJsonLd, portfolioMetadata, serializeJsonLd } from "@/lib/seo";
 import styles from "@/styles/work-showcase.module.css";
 
 export type CaseStudyParams = { params: Promise<{ slug: string }> };
@@ -43,7 +43,7 @@ export function CaseStudy({ locale, slug }: { locale: Locale; slug: string }) {
 
   return (
     <SiteFrame locale={locale} slug={slug}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(projectBreadcrumbs(locale, project)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(caseStudyJsonLd(locale, project)) }} />
       <main className={`container ${styles.caseStudy}`} id="main-content" tabIndex={-1}>
         <Link className={styles.backLink} href={`${portfolioPath(locale)}#projects`} prefetch={false}>
           <ActionIcon name="left" /> {copy.caseStudy.back}
