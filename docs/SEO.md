@@ -6,11 +6,13 @@ Write for the queries that distinguish this portfolio from other people named Yo
 
 ## Preview and approved launch
 
-The preview sends `noindex, nofollow` and lets crawlers read it. Its sitemap stays empty. After the public launch is approved, build the VPS export with the canonical origin and indexing enabled.
+The preview sends `noindex, nofollow` and lets crawlers read it. Its sitemap stays empty. The GitHub Actions workflow builds and deploys an indexable export to the VPS on every push to `main`.
 
 ```sh
 NEXT_PUBLIC_SITE_URL=https://yousefsalah.com SITE_INDEXABLE=true PORTFOLIO_STATIC_EXPORT=1 npm run build
 ```
+
+The workflow uses the repository secret `PORTFOLIO_DEPLOY_KEY` and verifies the VPS against the host key in `.github/portfolio-vps-known-hosts`. The VPS installs `scripts/publish-portfolio.py` as `/usr/local/libexec/yousef-portfolio-publish` and restricts the deployment account to that command. It switches the `current` symlink only after validating the export and restores the previous release if live verification fails.
 
 1. Check that the homepage and a case study in both languages return `200`, use their own canonical URLs, and allow indexing in HTML and HTTP headers. Confirm `www.yousefsalah.com` redirects to the canonical origin.
 2. Check that `/robots.txt` advertises `/sitemap.xml` and the sitemap lists every public English and Arabic page with language alternates.
