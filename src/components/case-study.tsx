@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ActionIcon } from "@/components/action-icon";
 import { MediaGallery } from "@/components/media-gallery";
 import { NewTabLink } from "@/components/new-tab-link";
+import { SearchDescription } from "@/components/search-description";
 import { SiteFrame } from "@/components/site-chrome";
 import { SkillList } from "@/components/skill-list";
 import { labels } from "@/lib/labels";
@@ -43,6 +44,7 @@ export function CaseStudy({ locale, slug }: { locale: Locale; slug: string }) {
 
   return (
     <SiteFrame locale={locale} slug={slug}>
+      <SearchDescription description={project.description} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(caseStudyJsonLd(locale, project)) }} />
       <main className={`container ${styles.caseStudy}`} id="main-content" tabIndex={-1}>
         <Link className={styles.backLink} href={`${portfolioPath(locale)}#projects`} prefetch={false}>

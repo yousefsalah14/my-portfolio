@@ -43,8 +43,8 @@ for (const englishPath of sections) {
     const document = attributes(html.match(/<html\b[^>]*>/)?.[0] ?? "");
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? "";
     const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
-    const metadata = Object.fromEntries((head.match(/<meta\b[^>]*>/g) ?? []).map(attributes)
-      .map(({ name, property, content }) => [name ?? property, content]));
+    const metaTags = (head.match(/<meta\b[^>]*>/g) ?? []).map(attributes);
+    const metadata = Object.fromEntries(metaTags.map(({ name, property, content }) => [name ?? property, content]));
     const links = (head.match(/<link\b[^>]*>/g) ?? []).map(attributes);
 
     assert.equal(document.lang, locale, `Page language at ${path}`);
@@ -55,6 +55,9 @@ for (const englishPath of sections) {
     assert.equal(metadata["og:url"], canonical, `Social URL at ${path}`);
     assert(title && !titles.has(title), `Missing or duplicate page title at ${path}`);
     assert(metadata.description && !descriptions.has(metadata.description), `Missing or duplicate description at ${path}`);
+    assert.deepEqual(metaTags.filter(({ name }) => name === "description").map(({ content }) => content),
+      [metadata["og:description"]], `Expected one search description matching the Open Graph description at ${path}`);
+    assert.equal(metadata["twitter:description"], metadata.description, `Twitter description at ${path}`);
     titles.add(title);
     descriptions.add(metadata.description);
 

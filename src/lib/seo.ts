@@ -59,7 +59,7 @@ export function portfolioMetadata(locale: Locale, project?: ProjectMetadata): Me
 
   return {
     title,
-    description,
+    // SearchDescription renders the standard description during prerendering.
     alternates: { canonical: url, languages },
     openGraph: {
       type: "website",
