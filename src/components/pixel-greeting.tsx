@@ -61,7 +61,7 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
   const copy = labels[locale];
   const character = useRef<HTMLDivElement>(null);
   const figure = useRef<HTMLSpanElement>(null);
-  const texture = useRef<HTMLImageElement>(null);
+  const texture = useRef<HTMLSpanElement>(null);
   const [replays, setReplays] = useState(0);
   const [greetingVisible, setGreetingVisible] = useState(false);
   const words = locale === "ar"
@@ -75,7 +75,7 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
     const atlas = texture.current;
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const canAnimate = typeof sprite.animate === "function" && typeof atlas.decode === "function";
+    const canAnimate = typeof sprite.animate === "function" && typeof HTMLImageElement.prototype.decode === "function";
     const opening = replays === 0 && !preference.matches
       ? document.querySelector("[data-page-opening]")?.getAnimations?.()[0]
       : undefined;
@@ -90,11 +90,17 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
     function prepareTexture() {
       if (textureReady) return textureReady;
 
-      if (atlas.getAttribute("src") !== spriteSheet) atlas.src = spriteSheet;
-      textureReady = atlas.decode().then(() => true, () => {
-        if (!disposed) atlas.removeAttribute("src");
-        return false;
-      });
+      const backgroundImage = `url("${spriteSheet}")`;
+      if (atlas.style.backgroundImage === backgroundImage) return Promise.resolve(true);
+
+      const sheet = new window.Image();
+      sheet.fetchPriority = "low";
+      sheet.src = spriteSheet;
+      textureReady = sheet.decode().then(() => {
+        if (disposed) return false;
+        atlas.style.backgroundImage = backgroundImage;
+        return true;
+      }, () => false);
       return textureReady;
     }
 
@@ -274,12 +280,10 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
           />
           <span ref={figure} className={styles.animatedSprite}>
             {/* The sheet is requested when the character enters the viewport. */}
-            <img
+            <span
               ref={texture}
               className={styles.spriteTexture}
               style={{ width: `${columns * 100}%`, height: `${rows * 100}%`, transform: framePosition(standing) }}
-              alt=""
-              fetchPriority="low"
             />
           </span>
         </span>

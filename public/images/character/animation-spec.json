@@ -49,7 +49,7 @@
     "teamsAsset": "docs/references/character/Yousef-Salah-Teams-Avatar.png",
     "teamsSize": "512 × 512",
     "shareAsset": "/images/character/yousef-suit-share.png",
-    "favicon": "src/app/favicon.ico"
+    "favicon": "public/favicon.png"
   },
   "artwork": {
     "tool": "Built-in ImageGen",

@@ -11,11 +11,12 @@ assert(!indexable || configuredOrigin, "The indexable export needs an explicit c
 const origin = new URL(configuredOrigin || "https://yousefsalah.com").origin;
 const out = resolve("out");
 const readData = async (file) => JSON.parse(await readFile(resolve("data", file), "utf8"));
-const [profile, arabic, projects] = await Promise.all([
-  readData("profile.json"), readData("arabic.json"), readData("projects.json"),
+const [profile, arabic, projects, context] = await Promise.all([
+  readData("profile.json"), readData("arabic.json"), readData("projects.json"), readData("portfolio-context.json"),
 ]);
 const caseStudies = projects.items.filter(({ tier }) => tier === "featured");
 const portraitUrl = new URL(profile.portrait.path, origin).href;
+const spriteSheet = context.design_direction.character.greeting.spriteSheet;
 const sections = ["/", ...caseStudies.map(({ id }) => `/work/${id}/`)];
 const titles = new Set();
 const descriptions = new Set();
@@ -49,6 +50,8 @@ for (const englishPath of sections) {
 
     assert.equal(document.lang, locale, `Page language at ${path}`);
     assert.equal(document.dir, locale === "ar" ? "rtl" : "ltr", `Page direction at ${path}`);
+    assert.deepEqual(links.filter(({ rel }) => rel === "icon").map(({ href, type, sizes }) => [href, type, sizes]),
+      [["/favicon.png", "image/png", "128x128"]], `Favicon at ${path}`);
     assert.deepEqual(links.filter(({ rel }) => rel === "canonical").map(({ href }) => href), [canonical], `Canonical at ${path}`);
     assert.deepEqual(alternates(head, (source) => source.match(/<link\b[^>]*>/g) ?? []), languages, `Language links at ${path}`);
     assert.equal(metadata.robots, indexable ? "index, follow" : "noindex, nofollow", `Indexing at ${path}`);
@@ -69,15 +72,26 @@ for (const englishPath of sections) {
       const person = profilePage?.mainEntity;
       const visible = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
       const localizedProfile = locale === "ar" ? arabic.profile : profile;
+      assert(title.startsWith(`${localizedProfile.display_name} | `), `Homepage title name at ${path}`);
       assert(title.includes(profile.current_company.name), `Employer missing from homepage title at ${path}`);
+      assert(metadata.description.includes(localizedProfile.display_name), `Homepage description name at ${path}`);
       assert(visible.includes(localizedProfile.name), `Full name missing from the homepage biography at ${path}`);
       assert.equal(person?.["@id"], personId, `Profile identity at ${path}`);
+      assert.equal(person?.name, profile.display_name, `Profile name at ${path}`);
       assert.equal(person?.worksFor?.name, profile.current_company.name, `Employer in structured data at ${path}`);
       assert.deepEqual(person?.sameAs, [profile.contacts.github, profile.contacts.linkedin], `Profile links at ${path}`);
       assert.equal(profilePage?.primaryImageOfPage, portraitUrl, `Primary image at ${path}`);
       assert.equal(person?.image, portraitUrl, `Profile image in structured data at ${path}`);
-      assert((visible.match(/<img\b[^>]*>/g) ?? []).map(attributes)
-        .some(({ src, alt }) => src === profile.portrait.path && alt === localizedProfile.portrait_alt), `Visible profile image at ${path}`);
+      assert.equal(metadata["og:image"], portraitUrl, `Preferred preview image at ${path}`);
+      assert.equal(metadata["og:site_name"], profile.display_name, `Open Graph site name at ${path}`);
+      if (locale === "en") {
+        const website = graph.find((item) => item["@type"] === "WebSite");
+        assert.equal(website?.name, profile.display_name, "English homepage site name");
+        assert.equal(website?.url, canonical, "English homepage site URL");
+      }
+      const images = (visible.match(/<img\b[^>]*>/g) ?? []).map(attributes);
+      assert(images.some(({ src, alt }) => src === profile.portrait.path && alt === localizedProfile.portrait_alt), `Visible profile image at ${path}`);
+      assert(!images.some(({ src, srcset }) => src?.includes(spriteSheet) || srcset?.includes(spriteSheet)), `Animation sheet in HTML images at ${path}`);
       const pageLinks = new Set((visible.match(/<a\b[^>]*>/g) ?? []).map(attributes).map(({ href }) => href));
       for (const { id } of caseStudies) {
         assert(pageLinks.has(`${path}work/${id}/`), `Case-study link missing from homepage at ${path}`);
@@ -91,10 +105,13 @@ for (const englishPath of sections) {
   }
 }
 
-const [robots, sitemap] = await Promise.all([
-  readFile(resolve(out, "robots.txt"), "utf8"), readFile(resolve(out, "sitemap.xml"), "utf8"),
+const [robots, sitemap, favicon] = await Promise.all([
+  readFile(resolve(out, "robots.txt"), "utf8"), readFile(resolve(out, "sitemap.xml"), "utf8"), readFile(resolve(out, "favicon.png")),
 ]);
 assert(robots.includes("Allow: /"), "Crawlers must be able to read the pages");
+assert.deepEqual(robots.match(/^Disallow: .*$/gm), [`Disallow: ${spriteSheet}`], "Only the animation sheet is excluded from crawling");
+assert.equal(favicon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Expected a PNG favicon");
+assert.deepEqual([favicon.readUInt32BE(16), favicon.readUInt32BE(20)], [128, 128], "Favicon dimensions");
 const advertised = robots.match(/^Sitemap: .*$/gm) ?? [];
 assert.deepEqual(advertised, indexable ? [`Sitemap: ${origin}/sitemap.xml`] : [], "Sitemap in robots.txt");
 const entries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
@@ -108,5 +125,5 @@ for (const entry of entries) {
   assert.deepEqual(images, isHomepage ? [portraitUrl] : [], `Sitemap images for ${url}`);
   expectedSitemap.delete(url);
 }
-await Promise.all([access(resolve(out, "favicon.ico")), access(resolve(out, `.${profile.portrait.path}`))]);
+await Promise.all([access(resolve(out, "favicon.ico")), access(resolve(out, `.${profile.portrait.path}`)), access(resolve(out, `.${spriteSheet}`))]);
 console.log(`Search checks passed for ${titles.size} static pages and ${entries.length} sitemap URLs.`);

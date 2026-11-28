@@ -16,6 +16,7 @@ const currentEmployer = workTimeline.items.find(({ company, is_current }) => is_
 
 export const baseMetadata: Metadata = {
   metadataBase: site.url,
+  icons: { icon: { url: "/favicon.png", sizes: "128x128", type: "image/png" } },
   authors: [{ name: site.name, url: profile.contacts.github }],
   creator: site.name,
   robots: site.indexable
@@ -56,6 +57,13 @@ export function portfolioMetadata(locale: Locale, project?: ProjectMetadata): Me
   const image = project?.cover
     ? { url: new URL(project.cover.path, site.url).href, alt: project.cover.caption }
     : { ...shareImage, url: new URL(shareImage.url, site.url).href, alt: labels[locale].about.portrait };
+  const previewImage = project ? image : {
+    url: profilePortraitUrl,
+    type: "image/webp",
+    width: person.portrait.width,
+    height: person.portrait.height,
+    alt: person.portrait_alt,
+  };
 
   return {
     title,
@@ -69,7 +77,7 @@ export function portfolioMetadata(locale: Locale, project?: ProjectMetadata): Me
       title,
       description,
       url,
-      images: [image],
+      images: [previewImage],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
@@ -88,7 +96,7 @@ export function homepageJsonLd(locale: Locale) {
         "@id": websiteId,
         url: site.url.href,
         name: site.name,
-        alternateName: `${site.name} Portfolio`,
+        alternateName: [`${site.name} Portfolio`, site.url.hostname],
         inLanguage: ["en", "ar"],
         publisher: { "@id": personId },
       }] : []),
