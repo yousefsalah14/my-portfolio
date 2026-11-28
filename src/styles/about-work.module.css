@@ -56,9 +56,8 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  place-items: center;
+  place-items: end center;
   min-height: clamp(11.25rem, 34vw, 15rem);
-  padding: var(--space-4);
   background: radial-gradient(ellipse at 50% 66%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 73%);
 }
 
@@ -78,10 +77,6 @@
   display: block;
   inline-size: clamp(10.5rem, 32vw, 13.75rem);
   block-size: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 38%;
-  border-radius: var(--radius-medium);
 }
 
 .profileDetails {
@@ -618,7 +613,8 @@
   }
 
   .profilePortrait {
-    inline-size: min(100%, 20rem);
+    max-inline-size: none;
+    inline-size: min(112%, 21rem);
   }
 
   .desktopProfile {

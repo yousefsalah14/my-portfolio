@@ -16,7 +16,7 @@ const [profile, arabic, projects, context] = await Promise.all([
 ]);
 const caseStudies = projects.items.filter(({ tier }) => tier === "featured");
 const portraitUrl = new URL(profile.portrait.path, origin).href;
-const spriteSheet = context.design_direction.character.greeting.spriteSheet;
+const { sharePortrait, greeting: { spriteSheet } } = context.design_direction.character;
 const sections = ["/", ...caseStudies.map(({ id }) => `/work/${id}/`)];
 const titles = new Set();
 const descriptions = new Set();
@@ -90,7 +90,8 @@ for (const englishPath of sections) {
         assert.equal(website?.url, canonical, "English homepage site URL");
       }
       const images = (visible.match(/<img\b[^>]*>/g) ?? []).map(attributes);
-      assert(images.some(({ src, alt }) => src === profile.portrait.path && alt === localizedProfile.portrait_alt), `Visible profile image at ${path}`);
+      assert(images.some(({ src, alt }) => src === sharePortrait && alt?.includes(localizedProfile.display_name)), `Suited portrait at ${path}`);
+      assert(images.some(({ src, alt }) => src === profile.portrait.path && alt), `Profile photo in the gallery at ${path}`);
       assert(!images.some(({ src, srcset }) => src?.includes(spriteSheet) || srcset?.includes(spriteSheet)), `Animation sheet in HTML images at ${path}`);
       const pageLinks = new Set((visible.match(/<a\b[^>]*>/g) ?? []).map(attributes).map(({ href }) => href));
       for (const { id } of caseStudies) {
