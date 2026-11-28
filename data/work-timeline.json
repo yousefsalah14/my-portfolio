@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-28",
   "content_language": "en",
   "items": [
     {
@@ -8,7 +8,7 @@
       "role": "Full Stack Developer",
       "start": "2026-08",
       "end": null,
-      "summary": "Part of Publicis Groupe; team contribution to Diriyah and Wadi Safar.",
+      "summary": "Contribute to client website development as part of the delivery team.",
       "id": "digitas-me",
       "kind": "employment",
       "is_current": true,
@@ -17,10 +17,11 @@
         "enhanced-cv",
         "user-confirmations"
       ],
-      "project_ids": [
-        "diriyah",
-        "wadi-safar"
-      ],
+      "project_ids": [],
+      "confidential_project_totals": {
+        "production_projects": 2,
+        "additional_clients": 1
+      },
       "company_url": "https://www.digitas.com/en-ae/",
       "company_description": "Publicis Groupe agency working across digital products, experience design, and marketing technology.",
       "company_logo": {

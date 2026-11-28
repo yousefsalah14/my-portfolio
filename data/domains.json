@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-28",
   "content_language": "en",
   "label": "Domains I have worked in",
   "items": [
@@ -12,17 +12,6 @@
         "stayexpo"
       ],
       "role_note": "Frontend, backend, integrations and deployment contribution on StayExpo.",
-      "commercial_experience": true
-    },
-    {
-      "id": "destinations-and-real-estate",
-      "name": "Destinations and lifestyle",
-      "summary": "Destination websites spanning visitor experiences, hospitality and residences.",
-      "project_ids": [
-        "diriyah",
-        "wadi-safar"
-      ],
-      "role_note": "Website development team contributions through Digitas ME, Publicis Groupe. Exact project technology stacks are not confirmed.",
       "commercial_experience": true
     },
     {

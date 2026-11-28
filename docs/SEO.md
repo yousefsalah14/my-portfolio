@@ -2,7 +2,7 @@
 
 The portfolio uses `https://yousefsalah.com/` as its canonical origin. English is the default at `/`, and Arabic is available at `/ar/`. Each case study has the same slug under `/work/` and `/ar/work/`. Each page provides its own title, description, canonical URL and social preview, with reciprocal `hreflang` entries and English as `x-default`. The homepage identifies Yousef Salah through his full name, employer, location, education and verified GitHub and LinkedIn profiles. The case studies reference the same author. [Google Search Central on localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions) · [ProfilePage structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
 
-Write for the queries that distinguish this portfolio from other people named Yousef Salah. Use the role, employer, location and verified technologies naturally in the profile and case studies. The homepage covers full-stack development in Cairo, and project pages describe the specific product and contribution. [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+Write for the queries that distinguish this portfolio from other people named Yousef Salah. Use the role, employer, location and verified technologies naturally in the profile and case studies. Write a `seo_description` for each featured project in `data/projects.json` and its Arabic counterpart in `data/arabic.json`. Describe Yousef’s contribution using the facts shown in the case study. [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
 ## Preview and approved launch
 
@@ -15,7 +15,7 @@ NEXT_PUBLIC_SITE_URL=https://yousefsalah.com SITE_INDEXABLE=true PORTFOLIO_STATI
 The workflow uses the repository secret `PORTFOLIO_DEPLOY_KEY` and verifies the VPS against the host key in `.github/portfolio-vps-known-hosts`. The VPS installs `scripts/publish-portfolio.py` as `/usr/local/libexec/yousef-portfolio-publish` and restricts the deployment account to that command. It switches the `current` symlink only after validating the export and restores the previous release if live verification fails.
 
 1. Check that the homepage and a case study in both languages return `200`, use their own canonical URLs, and allow indexing in HTML and HTTP headers. Confirm `www.yousefsalah.com` redirects to the canonical origin.
-2. Check that `/robots.txt` advertises `/sitemap.xml` and the sitemap lists every public English and Arabic page with language alternates.
+2. Check that `/robots.txt` advertises `/sitemap.xml` and the sitemap lists each English and Arabic page with language alternates, the profile portrait and project covers.
 3. Submit the sitemap in the verified Google Search Console property. Inspect `/` and `/ar/`, then monitor indexing and impressions for queries such as `Yousef Salah full stack developer`, `Yousef Salah Digitas ME` and `يوسف صلاح مطور ويب`. [Google Search Console guide](https://developers.google.com/search/docs/monitor-debug/search-console-start)
 
 Keep the Google verification file in `public/` so the canonical HTTPS property stays verified across deployments. [Google’s HTML file verification requirements](https://support.google.com/webmasters/answer/9008080#html_verification)

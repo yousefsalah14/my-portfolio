@@ -17,6 +17,8 @@
   --color-ring-stone: #696b5c;
   --color-bubble-border: #ffffff;
   --color-shadow: rgb(0 0 0 / 25%);
+  --shadow-card: 0 1px 2px var(--color-shadow), 0 .5rem 1.125rem -.4375rem var(--color-shadow);
+  --shadow-panel: 0 .125rem .375rem var(--color-shadow), 0 1.25rem 2.5rem -.75rem var(--color-shadow);
   --color-portrait-bg: #1c2827;
   --color-portrait-glow: #32605a;
   --color-portrait-line: #86bdaf39;

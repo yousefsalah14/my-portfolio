@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-28",
   "content_language": "en",
   "items": [
     {
@@ -19,15 +19,15 @@
       "gallery": [
         {
           "path": "/experience/ieee-hsb-award-with-team.webp",
-          "caption": "Yousef holding an award with fellow IEEE Helwan Student Branch members"
+          "caption": "Award photo with IEEE Helwan Student Branch members"
         },
         {
           "path": "/experience/ieee-hsb-award-portrait.webp",
-          "caption": "Yousef with his IEEE Helwan Student Branch award"
+          "caption": "IEEE Helwan Student Branch award portrait"
         },
         {
           "path": "/experience/ieee-hsb-on-stage.webp",
-          "caption": "Yousef on stage with a microphone"
+          "caption": "Speaking on stage with a microphone"
         },
         {
           "path": "/experience/ieee-hsb-group-on-stage.webp",
@@ -35,7 +35,7 @@
         },
         {
           "path": "/experience/ieee-hsb-event-portrait.webp",
-          "caption": "Yousef at an IEEE Helwan Student Branch event"
+          "caption": "IEEE Helwan Student Branch event"
         }
       ],
       "source_ids": [

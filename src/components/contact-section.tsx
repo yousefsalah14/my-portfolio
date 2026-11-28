@@ -33,7 +33,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
 
   return (
     <section id="contact" className={`container ${styles.section}`} aria-labelledby="contact-title" tabIndex={-1}>
-      <div className={styles.panel}>
+      <div className={styles.panel} data-reveal="card">
         <div className={styles.introduction}>
           <p className={styles.eyebrow}>{copy.nav.contact}</p>
           <h2 id="contact-title" className={styles.title}>{copy.contact.title}<span>.</span></h2>

@@ -1,9 +1,9 @@
 import arabic from "@data/arabic.json";
 import categories from "@data/categories.json";
 import skills from "@data/skills.json";
-import { ActionIcon } from "@/components/action-icon";
 import { SectionHeading } from "@/components/section-heading";
 import { SkillIcon } from "@/components/skill-icon";
+import { SkillsDisclosure } from "@/components/skills-disclosure";
 import { labels } from "@/lib/labels";
 import type { Locale } from "@/lib/locale";
 import styles from "@/styles/skills.module.css";
@@ -52,14 +52,9 @@ export function SkillsSection({ locale }: { locale: Locale }) {
           <div className={styles.panel} id="skills-all">
             <SkillGrid items={previewSkills} label={copy.skills.preview} preview />
             {remainingSkills.length > 0 && (
-              <details className={styles.more}>
-                <summary>
-                  <span className={styles.moreLabel}>{copy.skills.showMore}</span>
-                  <span className={styles.lessLabel}>{copy.skills.showLess}</span>
-                  <ActionIcon name="chevron" />
-                </summary>
+              <SkillsDisclosure locale={locale}>
                 <SkillGrid items={remainingSkills} label={copy.skills.more} />
-              </details>
+              </SkillsDisclosure>
             )}
           </div>
         </div>

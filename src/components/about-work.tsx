@@ -186,11 +186,18 @@ function Entries({ entries, locale }: { entries: Entry[]; locale: Locale }) {
 
 const projectById = new Map(projects.items.map((project) => [project.id, project]));
 const sourceById = new Map(sources.items.map((source) => [source.id, source]));
-const productionProjectCount = projects.items.filter((project) => project.production_url || project.previously_in_production).length;
+const confidentialTotals = workTimeline.items.reduce(
+  (totals, { confidential_project_totals: confidential }) => ({
+    projects: totals.projects + (confidential?.production_projects ?? 0),
+    clients: totals.clients + (confidential?.additional_clients ?? 0),
+  }),
+  { projects: 0, clients: 0 },
+);
+const productionProjectCount = projects.items.filter((project) => project.production_url || project.previously_in_production).length + confidentialTotals.projects;
 const clientCount = new Set([
   ...workTimeline.items.filter(({ kind }) => kind === "employment").map(({ company }) => company),
   ...projects.items.flatMap(({ client }) => client ? [client] : []),
-]).size;
+]).size + confidentialTotals.clients;
 
 const arabicWork: Record<string, { summary: string; company_description: string; role?: string }> = arabic.work;
 const arabicActivities: Record<string, { title: string; summary: string }> = arabic.activities;

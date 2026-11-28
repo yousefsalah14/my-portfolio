@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-28",
   "content_language": "en",
   "items": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "user-confirmations",
       "kind": "conversation",
-      "note": "User confirmed Digitas ME / Publicis Groupe from August 2026, end of prior current jobs July 2026, named client work, the WAICY 2025 Competition Team Lead role and the WAICY KSA Summer Program LMS Engineer role."
+      "note": "User confirmed Digitas ME / Publicis Groupe from August 2026, end of prior current jobs July 2026, client website development, the WAICY 2025 Competition Team Lead role and the WAICY KSA Summer Program LMS Engineer role."
     },
     {
       "id": "evaaz-waicy-landing",
@@ -90,12 +90,6 @@
       "kind": "prepared-research",
       "path": "../outputs/Professional-Portfolio-V1/data/projects.json",
       "note": "Prior verified source and production-site research. Unknown values remain empty."
-    },
-    {
-      "id": "diriyah-company-projects",
-      "kind": "official-website",
-      "url": "https://www.wadisafar.com/en/news/diriyah-signs-financing-agreement-with-banque-saudi-fransi",
-      "note": "Diriyah Company identifies Wadi Safar as one of its masterplans within the Diriyah development."
     },
     {
       "id": "repository-research",

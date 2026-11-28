@@ -49,6 +49,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
   background: color-mix(in srgb, var(--color-surface) 70%, var(--color-bg));
+  box-shadow: var(--shadow-card);
 }
 
 .portraitFrame {
@@ -237,6 +238,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
   background: color-mix(in srgb, var(--color-surface) 80%, var(--color-bg));
+  box-shadow: var(--shadow-card);
 }
 
 .entryMeta {
@@ -447,6 +449,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-medium);
   background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 64%), var(--color-surface);
+  box-shadow: var(--shadow-panel);
 }
 
 .workDetailHeader {

@@ -21,7 +21,7 @@ export const featuredCategories = categories.projects.filter(({ id }) => (
   featuredProjects.some((project) => project.category_id === id)
 ));
 
-const arabicProjects: Record<string, Pick<Project, "name" | "category" | "description" | "contribution" | "production_note" | "capabilities"> & {
+const arabicProjects: Record<string, Pick<Project, "name" | "category" | "description" | "seo_description" | "contribution" | "production_note" | "capabilities"> & {
   captions: Record<string, string>;
 }> = arabic.projects;
 

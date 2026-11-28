@@ -247,7 +247,25 @@
   border: 1px solid var(--work-border);
   border-radius: var(--work-radius);
   background: var(--work-surface);
-  box-shadow: 0 .5rem 1.5rem rgb(14 22 20 / 14%);
+  box-shadow: var(--shadow-card);
+}
+
+.projectCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-panel), 0 0 1.25rem color-mix(in srgb, var(--color-accent) 15%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.projectCard:focus-within {
+  border-color: var(--color-accent);
+}
+
+.projectCard:focus-within::after {
+  opacity: 1;
 }
 
 .cardShell,
@@ -435,7 +453,7 @@
   border: 1px solid var(--work-border);
   border-radius: var(--work-radius);
   background: var(--work-surface);
-  box-shadow: 0 .75rem 2rem rgb(14 22 20 / 14%);
+  box-shadow: var(--shadow-panel);
 }
 
 .galleryRail {
@@ -1015,6 +1033,7 @@
     border: 1px solid var(--work-border);
     border-radius: var(--work-radius);
     background: var(--work-surface);
+    box-shadow: var(--shadow-panel);
   }
 
   .spotlightImage + .captionStack {
@@ -1232,19 +1251,42 @@
 }
 
 @media (hover: hover) {
-  .projectCard:hover,
   .railChoice:hover,
   .caseNext a:hover {
     border-color: var(--color-accent);
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .projectCard:hover {
+    border-color: var(--color-accent);
+  }
+
+  .projectCard:hover::after {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .projectCard::after {
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
   .sliderProgress span {
     transition: transform var(--duration-base) var(--ease-out);
   }
 
   .projectRail {
     scroll-behavior: smooth;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projectCard {
+    transition: translate var(--duration-base) var(--ease-out);
+  }
+
+  .projectCard:hover {
+    translate: 0 -.1875rem;
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-28",
   "content_language": "en",
   "items": [
     {
@@ -50,6 +50,18 @@
       "verified": true,
       "attribution_consent": true,
       "approved_at": "2026-11-27"
+    },
+    {
+      "id": "omar-asherf",
+      "quote": "Working with Yousef Salah on our platform was a great experience. He’s reliable, detail-oriented, and brings solid engineering skills to the table. Communication with him was always smooth, and he played a key role in making sure our releases went seamlessly. Highly recommended.",
+      "author_name": "Omar Asherf",
+      "author_role": "Curriculum and Content Leader",
+      "author_company": "Evaaz",
+      "project_ids": [],
+      "source_reference": "Written testimonial and attribution supplied by the portfolio owner for display.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-11-28"
     },
     {
       "id": "dr-tarek",

@@ -39,11 +39,11 @@ export function usePanelEntrance(scope: RefObject<HTMLElement | null>, key: stri
       for (const [index, element] of pieces.entries()) {
         const media = element.dataset.panelPiece === "media";
         const animation = module.animate(element, {
-          opacity: [media ? .38 : .22, 1],
-          transform: [media ? "translateY(10px) scale(.975)" : "translateY(18px)", "none"],
+          opacity: [media ? .52 : .62, 1],
+          transform: [media ? "translateY(6px) scale(.99)" : "translateY(10px)", "none"],
         }, {
-          duration: media ? .52 : .43,
-          delay: Math.min(index, 4) * .055,
+          duration: media ? .42 : .32,
+          delay: Math.min(index, 3) * .04,
           ease: [...motion.ease],
         });
         animations.push(animation);

@@ -68,14 +68,13 @@ const projectTheme: ThemeConfig = {
   },
 };
 
-function ProjectCover({ project, locale, detail = false, thumbnail = false, decorative = false, poster = false, scrollMotion = false }: {
+function ProjectCover({ project, locale, detail = false, thumbnail = false, decorative = false, poster = false }: {
   project: ProjectPreview;
   locale: Locale;
   detail?: boolean;
   thumbnail?: boolean;
   decorative?: boolean;
   poster?: boolean;
-  scrollMotion?: boolean;
 }) {
   if (!project.cover) return null;
 
@@ -93,7 +92,6 @@ function ProjectCover({ project, locale, detail = false, thumbnail = false, deco
   return (
     <span
       className={styles.cover}
-      data-scroll-media={scrollMotion || undefined}
       style={poster && preview !== path ? { backgroundImage: `url("${preview}")` } : undefined}
     >
       {detail && preview !== path ? (
@@ -165,8 +163,8 @@ function ProjectCards({ projects, locale }: { projects: readonly ProjectPreview[
               data-reveal-order={position}
             >
               <article className={styles.cardArticle}>
-                <ProjectCover project={project} locale={locale} scrollMotion />
-                <div className={styles.projectCardBody} data-reveal="copy">
+                <ProjectCover project={project} locale={locale} />
+                <div className={styles.projectCardBody}>
                   <p className={styles.projectType}>{project.category}</p>
                   <h3><bdi>{project.name}</bdi></h3>
                   {(project.company || project.client || project.skills.length > 0) && (
@@ -220,6 +218,7 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
 
     let stopped = false;
     let context: gsap.Context | undefined;
+    const startedAt = performance.now();
     const direction = (index > previous ? 1 : -1) * readingDirection;
 
     function stopWhenHidden() {
@@ -227,7 +226,7 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
     }
 
     void loadGsap().then((engine) => {
-      if (!engine || stopped || !preference.matches || document.hidden) return;
+      if (!engine || stopped || !preference.matches || document.hidden || performance.now() - startedAt > 160) return;
       const bounds = gallery.getBoundingClientRect();
       if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
 
@@ -237,23 +236,20 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
         const caption = gallery.querySelector("[data-gallery-active]");
         const pieces = caption?.querySelectorAll("[data-gallery-text]");
 
-        const transition = engine.gsap.timeline({ defaults: { ease: "power3.out" } });
+        const transition = engine.gsap.timeline({ defaults: { ease: "power2.out" } });
         if (incoming) {
           transition.fromTo(incoming, {
-            xPercent: direction * 22,
-            scale: 1.04,
-            opacity: .2,
-          }, { xPercent: 0, scale: 1, opacity: 1, duration: .52, clearProps: "transform,opacity" }, 0);
+            x: direction * 10,
+            opacity: oldCover ? 0 : .64,
+          }, { x: 0, opacity: 1, duration: .38, clearProps: "transform,opacity" }, 0);
         }
         if (oldCover) {
-          transition.fromTo(oldCover, { xPercent: 0, opacity: 1 }, {
-            xPercent: direction * -13, opacity: 0, duration: .45,
-          }, 0);
+          transition.fromTo(oldCover, { opacity: 1 }, { opacity: 0, duration: .24, clearProps: "opacity" }, .12);
         }
         if (pieces?.length) {
-          transition.fromTo(pieces, { y: 16, opacity: .26 }, {
-            y: 0, opacity: 1, duration: .42, stagger: .05, clearProps: "transform,opacity",
-          }, .06);
+          transition.fromTo(pieces, { y: 8, opacity: .62 }, {
+            y: 0, opacity: 1, duration: .3, stagger: .035, clearProps: "transform,opacity",
+          }, .04);
         }
       }, gallery);
     });

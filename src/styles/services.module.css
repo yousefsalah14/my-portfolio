@@ -18,6 +18,7 @@
   background:
     radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-accent) 11%, transparent), transparent 68%),
     color-mix(in srgb, var(--color-surface) 68%, var(--color-bg));
+  box-shadow: var(--shadow-card);
 }
 
 .intro::before {
@@ -87,7 +88,7 @@
   border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
   border-radius: var(--radius-medium);
   background: linear-gradient(140deg, color-mix(in srgb, var(--color-accent) 7%, var(--color-surface)), var(--color-surface) 68%);
-  box-shadow: inset calc(2px * var(--reading-direction)) 0 var(--color-accent);
+  box-shadow: inset calc(2px * var(--reading-direction)) 0 var(--color-accent), var(--shadow-card);
 }
 
 .summary {
@@ -236,11 +237,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .service[open] :is(.scope, .technology) {
-    animation: service-content-in .43s var(--ease-out) both;
+    animation: service-content-in 340ms var(--ease-out) backwards;
   }
 
   .service[open] .technology {
-    animation-delay: 75ms;
+    animation-delay: 50ms;
   }
 
   .indicator::after {
@@ -257,6 +258,6 @@
 }
 
 @keyframes service-content-in {
-  from { opacity: .28; transform: translateY(.875rem); }
+  from { opacity: .62; transform: translateY(.5rem); }
   to { opacity: 1; transform: none; }
 }

@@ -8,7 +8,6 @@ import { PageOpening } from "@/components/page-opening";
 import { PixelGreeting } from "@/components/pixel-greeting";
 import { PortfolioMotion } from "@/components/portfolio-motion";
 import { ProjectsSection } from "@/components/projects-section";
-import { SearchDescription } from "@/components/search-description";
 import { ServicesSection } from "@/components/services-section";
 import { SiteFrame } from "@/components/site-chrome";
 import { SkillsSection } from "@/components/skills-section";
@@ -29,7 +28,6 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
 
   return (
     <SiteFrame locale={locale}>
-      <SearchDescription description={profile.seo_description} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageJsonLd(locale)) }} />
       <PortfolioMotion />
       <PageOpening locale={locale} />

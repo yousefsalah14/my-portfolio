@@ -1,112 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-28",
   "content_language": "en",
   "items": [
-    {
-      "id": "diriyah",
-      "name": "Diriyah",
-      "category": "Destination website",
-      "company": "Digitas ME",
-      "company_status": "confirmed",
-      "client": "Diriyah Company",
-      "description": "A destination website bringing together heritage experiences, dining, places to visit, and practical visitor information.",
-      "contribution": "I contribute to Diriyah website development as part of the Digitas ME team, a Publicis Groupe company.",
-      "capabilities": [
-        "Arabic visitor experience and destination content",
-        "Place discovery through an interactive map",
-        "Paths to experiences and visit planning"
-      ],
-      "skills": [],
-      "skill_evidence": "Technical stack not confirmed",
-      "production_url": "https://www.diriyah.sa/ar",
-      "production_note": null,
-      "repositories": [],
-      "screenshots": [
-        {
-          "path": "/projects/diriyah-home.jpg",
-          "caption": "Destination homepage",
-          "kind": "production_capture",
-          "captured_at": null,
-          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
-          "source_url": "https://www.diriyah.sa/ar",
-          "visibility": "public"
-        },
-        {
-          "path": "/projects/diriyah-map.jpg",
-          "caption": "Places to visit and interactive map",
-          "kind": "production_capture",
-          "captured_at": null,
-          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
-          "source_url": "https://www.diriyah.sa/ar",
-          "visibility": "public"
-        }
-      ],
-      "tier": "featured",
-      "source_note": "Team project; repository not included.",
-      "outcomes": [],
-      "project_dates": null,
-      "source_ids": [
-        "enhanced-cv",
-        "verified-project-research",
-        "diriyah-company-projects"
-      ],
-      "cover_image": "/projects/diriyah-home.jpg",
-      "preview_image": "/projects/previews/diriyah.webp",
-      "category_id": "destinations"
-    },
-    {
-      "id": "wadi-safar",
-      "name": "Wadi Safar",
-      "category": "Destination and hospitality",
-      "company": "Digitas ME",
-      "company_status": "confirmed",
-      "client": "Diriyah Company",
-      "description": "A destination website presenting residences, hospitality, and lifestyle experiences through an immersive visual journey.",
-      "contribution": "I contributed to the Wadi Safar website through Digitas ME. This project represents my contribution within the delivery team.",
-      "capabilities": [
-        "Destination storytelling and visual content",
-        "Branded residences and hospitality discovery",
-        "Connected pages for exploring the destination"
-      ],
-      "skills": [],
-      "skill_evidence": "Technical stack not confirmed",
-      "production_url": "https://www.wadisafar.com/en",
-      "production_note": null,
-      "repositories": [],
-      "screenshots": [
-        {
-          "path": "/projects/wadi-home.jpg",
-          "caption": "Destination homepage",
-          "kind": "production_capture",
-          "captured_at": null,
-          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
-          "source_url": "https://www.wadisafar.com/en",
-          "visibility": "public"
-        },
-        {
-          "path": "/projects/wadi-residences.jpg",
-          "caption": "Branded residences experience",
-          "kind": "production_capture",
-          "captured_at": null,
-          "capture_note": "Collected earlier in this chat by 2026-11-20; exact capture timestamp not recorded",
-          "source_url": "https://www.wadisafar.com/en",
-          "visibility": "public"
-        }
-      ],
-      "tier": "featured",
-      "source_note": "Public production link added following the request for site links. Team project; repository not included.",
-      "outcomes": [],
-      "project_dates": null,
-      "source_ids": [
-        "enhanced-cv",
-        "verified-project-research",
-        "diriyah-company-projects"
-      ],
-      "cover_image": "/projects/wadi-home.jpg",
-      "preview_image": "/projects/previews/wadi-safar.webp",
-      "category_id": "destinations"
-    },
     {
       "id": "stayexpo",
       "name": "StayExpo",
@@ -115,6 +11,7 @@
       "company_status": "confirmed",
       "client": "StayExpo",
       "description": "A corporate travel platform with hotel discovery, reservation workflows, customer interfaces, and administration tools.",
+      "seo_description": "Yousef Salah built frontend and backend features for StayExpo’s corporate travel platform, integrated third-party APIs, and automated deployments.",
       "contribution": "I developed frontend and backend features, integrated third-party services and APIs, and managed servers and automated deployments.",
       "capabilities": [
         "Hotel and destination discovery",
@@ -181,6 +78,7 @@
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Lokalmarknaden",
       "description": "A marketplace connecting local producers and customers, with product discovery, maps, cart and order workflows.",
+      "seo_description": "Yousef Salah built the frontend and backend of Lokalmarknaden, a multilingual marketplace with separate access for buyers, sellers, and admins.",
       "contribution": "I built the marketplace across the frontend and backend, including multilingual interfaces and access for buyers, sellers, and administrators.",
       "capabilities": [
         "Local product and producer discovery",
@@ -247,6 +145,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "A learning platform for managing education workflows, courses, schools, learner progress, and competition projects.",
+      "seo_description": "Yousef Salah built role-based learning workspaces and reporting for Evaaz LMS, which supports courses, schools, and competition projects.",
       "contribution": "I developed frontend and backend learning workspaces with role-based access, reporting, real-time features, and automated deployments.",
       "capabilities": [
         "Admin, instructor, student, operations, and school supervisor workspaces",
@@ -298,6 +197,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "A bilingual program website with WAICY event information, past results, and registration for families, students, schools, and instructors.",
+      "seo_description": "Yousef Salah developed Evaaz’s bilingual WAICY website with event details, FAQs, and registration for families, students, schools, and instructors.",
       "contribution": "I developed the program website with campaign content, FAQs, registration pathways, and links to the learning platform.",
       "capabilities": [
         "Program content and student project stories",
@@ -369,6 +269,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "An Arabic website introducing Evaaz’s programming, AI, and robotics programs for schools in Saudi Arabia.",
+      "seo_description": "Yousef Salah contributed to Evaaz Academy’s Arabic homepage, which introduces programming, AI, and robotics programs for schools in Saudi Arabia.",
       "contribution": "I contributed to the academy’s main landing page as part of my work on Evaaz’s public websites.",
       "capabilities": [
         "Arabic program information and academy overview",
@@ -415,6 +316,7 @@
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Big Hero Academy",
       "description": "An academy website presenting its programs, student projects, branches, and approach to practical technology education.",
+      "seo_description": "Yousef Salah helped develop Big Hero Academy’s public website, where visitors can explore technology programs, student projects, and branches.",
       "contribution": "I contributed to the academy's public website, which introduces the academy and provides routes to programs, courses, and contact information.",
       "capabilities": [
         "Academy introduction and program storytelling",
@@ -466,6 +368,7 @@
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Big Hero Academy",
       "description": "Learning platform work for Big Hero Academy, presented separately from the academy's marketing website.",
+      "seo_description": "Yousef Salah contributed to Big Hero Academy’s learning platform. See the public course catalog and sign-in screens in the case study.",
       "contribution": "I contributed to the academy's LMS. The previews here show the public course discovery and account access experience.",
       "capabilities": [
         "Course discovery by skill level and age",
@@ -517,6 +420,7 @@
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "NASBiotech",
       "description": "A biotechnology company website helping visitors explore product categories, product information, and company services.",
+      "seo_description": "Yousef Salah helped develop the NASBiotech website, which presents the biotechnology company’s product catalog, services, and contact information.",
       "contribution": "I contributed to the website presenting NASBiotech's company information, product catalog, services, and contact pathways.",
       "capabilities": [
         "Company introduction and service information",
@@ -568,6 +472,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "Bilingual school and branch registration forms, supported by administration tools for managing and exporting records.",
+      "seo_description": "Yousef Salah built bilingual school registration forms for Evaaz and admin tools for searching records, filtering by date, and exporting to Excel.",
       "contribution": "I built the registration flow with input validation and admin tools for search, date filtering, pagination, record management, and Excel exports.",
       "capabilities": [
         "Arabic and English registration interfaces",

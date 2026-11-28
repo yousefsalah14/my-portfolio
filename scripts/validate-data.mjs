@@ -7,6 +7,7 @@ const errors = [];
 const checkedAssets = new Set();
 const fail = (message) => errors.push(message);
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
+const hasArabicText = (value) => isText(value) && /\p{Script=Arabic}/u.test(value);
 
 async function jsonFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -79,6 +80,7 @@ const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activ
 for (const name of required) if (!documents.has(`data/${name}.json`)) fail(`Required data/${name}.json is missing or invalid`);
 const get = (name) => documents.get(`data/${name}.json`);
 const projectItems = get('projects')?.items ?? [];
+const roles = get('work-timeline')?.items ?? [];
 const projectIds = new Set(projectItems.map((item) => item.id));
 const skillIds = new Set((get('skills')?.items ?? []).map((item) => item.id));
 const sourceIds = new Set((get('sources')?.items ?? []).map((item) => item.id));
@@ -127,6 +129,7 @@ for (const [name, document] of documents) checkReferences(document, name);
 for (const project of projectItems) {
   const label = `Project ${project.id}`;
   if (!isText(project.name) || !isText(project.description)) fail(`${label}: name and description are required`);
+  if (project.tier === 'featured' && !isText(project.seo_description)) fail(`${label}.seo_description: English search description required`);
   if (!Object.hasOwn(project, 'production_url')) fail(`${label}: production_url must be explicit (URL or null)`);
   else if (project.production_url !== null && !/^https:\/\//.test(project.production_url)) fail(`${label}: invalid production URL`);
   if (!Array.isArray(project.screenshots)) fail(`${label}: screenshots must be an array, even when empty`);
@@ -138,6 +141,15 @@ for (const project of projectItems) {
     if (!isText(screenshot.path) || !isText(screenshot.caption) || !isText(screenshot.kind)) fail(`${label}: screenshot path, caption and kind required`);
   }
   if (project.cover_image && !project.screenshots?.some((image) => image.path === project.cover_image)) fail(`${label}: cover image is absent from screenshots`);
+}
+
+for (const role of roles) {
+  const totals = role.confidential_project_totals;
+  if (totals !== undefined && ![totals?.production_projects, totals?.additional_clients].every(
+    (count) => Number.isSafeInteger(count) && count >= 0,
+  )) {
+    fail(`Work entry ${role.id}: confidential project and client counts must be nonnegative integers`);
+  }
 }
 
 for (const testimonial of get('testimonials')?.items ?? []) {
@@ -184,7 +196,9 @@ if (!/^\/(?!\/).+/.test(portrait?.path ?? '') || ![portrait?.width, portrait?.he
 if (!isText(get('profile')?.portrait_alt)) fail('profile.portrait_alt: English image description required');
 const arabic = get('arabic');
 if (arabic) {
-  checkTranslatedFields(get('profile'), arabic.profile, ['name', 'display_name', 'headline', 'bio', 'portrait_alt', 'seo_description', 'interests'], 'profile');
+  checkTranslatedFields(get('profile'), arabic.profile, ['name', 'display_name', 'headline', 'bio', 'portrait_alt', 'interests'], 'profile');
+  if (!hasArabicText(arabic.profile?.title)) fail('profile.title: Arabic role required');
+  if (!hasArabicText(arabic.profile?.seo_description)) fail('profile.seo_description: Arabic search description required');
   const greeting = get('portfolio-context')?.design_direction?.character?.greeting?.message;
   checkTranslation(greeting, arabic.profile?.greeting, 'profile.greeting');
   checkTranslatedFields(get('profile')?.location, arabic.profile?.location, ['city', 'country'], 'profile.location');
@@ -198,6 +212,7 @@ if (arabic) {
   for (const project of projectItems.filter(({ tier }) => tier === 'featured')) {
     const translation = arabic.projects?.[project.id];
     checkTranslatedFields(project, translation, ['name', 'category', 'description', 'contribution', 'production_note', 'capabilities'], `projects.${project.id}`);
+    if (!hasArabicText(translation?.seo_description)) fail(`projects.${project.id}.seo_description: Arabic search description required`);
     for (const image of project.screenshots ?? []) {
       checkTranslation(image.caption, translation?.captions?.[image.path], `projects.${project.id} ${image.path}`);
     }
@@ -215,7 +230,6 @@ if (arabic) {
     checkTranslatedFields(item, arabic.services?.items?.[item.id], ['title', 'summary', 'deliverables'], `services.${item.id}`);
   }
 
-  const roles = get('work-timeline')?.items ?? [];
   const activities = get('activity-timeline')?.items ?? [];
   const sourceLabels = new Map((get('sources')?.items ?? []).map(({ id, label }) => [id, label]));
   for (const role of roles) {

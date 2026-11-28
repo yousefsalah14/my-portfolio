@@ -53,19 +53,16 @@ function revealContent(gsap: Gsap, element: HTMLElement, wide: boolean) {
     const image = element.querySelector("img");
     if (!image) return;
 
-    const direction = element.dataset.scrollMedia === "portrait" ? -1 : 1;
     return gsap.fromTo(image, {
-      xPercent: wide ? 8 * direction : 0,
-      yPercent: wide ? 5 : 10,
-      scale: 1.12,
-      opacity: .24,
+      y: wide ? 14 : 8,
+      scale: wide ? 1.06 : 1.025,
+      opacity: .62,
     }, {
-      xPercent: 0,
-      yPercent: 0,
+      y: 0,
       scale: 1,
       opacity: 1,
-      duration: wide ? .85 : .67,
-      ease: "power3.out",
+      duration: wide ? .62 : .44,
+      ease: "power2.out",
       clearProps: clearStyles,
     });
   }
@@ -74,21 +71,19 @@ function revealContent(gsap: Gsap, element: HTMLElement, wide: boolean) {
   const order = Number(element.dataset.revealOrder ?? 0);
   const card = kind === "card";
   const tile = kind === "tile";
-  const distance = wide ? 28 : 18;
+  const distance = wide ? 16 : 9;
 
   return gsap.fromTo(element, {
-    x: wide && card ? (order % 2 === 0 ? 24 : -24) : 0,
-    y: card ? distance * 1.3 : distance,
-    scale: tile ? .92 : 1,
-    opacity: card ? .24 : .28,
+    y: card ? distance * 1.5 : distance,
+    scale: tile ? .97 : 1,
+    opacity: wide ? .52 : .66,
   }, {
-    x: 0,
     y: 0,
     scale: 1,
     opacity: 1,
-    delay: (order % (wide ? 6 : 3)) * .045,
-    duration: wide ? .68 : .54,
-    ease: "power3.out",
+    delay: (order % 3) * (wide ? .065 : .035),
+    duration: wide ? .58 : .42,
+    ease: "power2.out",
     clearProps: clearStyles,
   });
 }
@@ -104,21 +99,23 @@ function registerSectionReveals(gsap: Gsap, ScrollTrigger: ScrollTrigger, sectio
       const entrance = gsap.timeline({
         scrollTrigger: {
           trigger: heading,
-          start: "clamp(top 99%)",
-          end: "clamp(top 67%)",
-          scrub: wide ? .18 : true,
+          start: "clamp(top 98%)",
+          end: wide ? "clamp(top 74%)" : "clamp(top 80%)",
+          scrub: wide ? .14 : true,
         },
       });
 
       entrance
-        .fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power2.out" }, 0)
-        .fromTo(titles, { yPercent: 96, opacity: .12 }, {
+        .fromTo(rule, { scaleX: .2, opacity: .32 }, {
+          scaleX: 1, opacity: 1, duration: .64, ease: "power2.out",
+        }, 0)
+        .fromTo(titles, { yPercent: wide ? 34 : 22, opacity: .56 }, {
           yPercent: 0,
           opacity: 1,
-          duration: .86,
+          duration: .76,
           ease: "power2.out",
-          stagger: .05,
-        }, .08);
+          stagger: .04,
+        }, .06);
     }
     ScrollTrigger.refresh();
   });
@@ -143,6 +140,7 @@ export function PortfolioMotion() {
       const active = new Map<HTMLElement, gsap.core.Animation>();
       const entering = new WeakSet<HTMLElement>();
       const headerHeight = document.querySelector("header")?.offsetHeight ?? 0;
+      const revealMargin = wide.matches ? 40 : 24;
       let stopped = false;
       let sectionMotionStarted = false;
       let sectionContext: gsap.Context | undefined;
@@ -161,14 +159,22 @@ export function PortfolioMotion() {
       }
 
       async function enter(element: HTMLElement) {
+        const requestedAt = performance.now();
         const engine = await loadGsap();
         entering.delete(element);
         if (!engine || stopped || !element.isConnected || !element.matches(revealSelector)) return;
 
         const { top, bottom, height } = element.getBoundingClientRect();
-        if (!height || bottom <= headerHeight || top >= window.innerHeight + 16) return;
+        if (!height || bottom <= headerHeight || top > window.innerHeight + revealMargin) return;
 
         seen.add(element);
+        // Keep already-visible content steady if the animation module was slow to load.
+        const late = performance.now() - requestedAt > 160 && top < window.innerHeight * .72;
+        if (element.contains(document.activeElement) || (late && element !== wordmark)) {
+          viewport.unobserve(element);
+          return;
+        }
+
         const tween = element === wordmark
           ? revealWordmark(engine.gsap, element, wide.matches)
           : element === stats
@@ -195,13 +201,13 @@ export function PortfolioMotion() {
             active.get(element)?.progress(1);
             continue;
           }
-          const threshold = element === stats ? .35 : .04;
+          const threshold = element === stats ? .35 : 0;
           if (entry.intersectionRatio < threshold || seen.has(element) || entering.has(element)) continue;
 
           entering.add(element);
           void enter(element);
         }
-      }, { rootMargin: `-${headerHeight}px 0px 16px`, threshold: [0, .04, .35] });
+      }, { rootMargin: `-${headerHeight}px 0px ${revealMargin}px`, threshold: [0, .35] });
 
       const warmup = new IntersectionObserver((entries, observer) => {
         if (stopped) return;
@@ -248,7 +254,7 @@ export function PortfolioMotion() {
         projectChanges.observe(projects, {
           childList: true,
           subtree: true,
-          attributeFilter: ["data-reveal", "data-scroll-media"],
+          attributeFilter: ["data-reveal"],
         });
       }
 

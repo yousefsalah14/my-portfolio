@@ -4,7 +4,7 @@
   border: 1px solid var(--work-border);
   border-radius: var(--work-radius);
   background: var(--work-surface);
-  box-shadow: 0 .75rem 2rem rgb(14 22 20 / 14%);
+  box-shadow: var(--shadow-panel);
 }
 
 .spotlight {

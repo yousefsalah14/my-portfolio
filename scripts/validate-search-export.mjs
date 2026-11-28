@@ -16,15 +16,21 @@ const [profile, arabic, projects, context] = await Promise.all([
 ]);
 const caseStudies = projects.items.filter(({ tier }) => tier === "featured");
 const portraitUrl = new URL(profile.portrait.path, origin).href;
+const shareImage = "/opengraph-image.png";
 const { sharePortrait, greeting: { spriteSheet } } = context.design_direction.character;
-const sections = ["/", ...caseStudies.map(({ id }) => `/work/${id}/`)];
 const titles = new Set();
 const descriptions = new Set();
 const expectedSitemap = new Map();
+const expectedAssets = new Set(["/favicon.ico", profile.portrait.path, spriteSheet, shareImage]);
+const escapedCharacters = { "&amp;": "&", "&quot;": '"', "&#x27;": "'", "&lt;": "<", "&gt;": ">" };
+
+function decodeHtml(value) {
+  return value.replace(/&(?:amp|quot|#x27|lt|gt);/g, (entity) => escapedCharacters[entity]);
+}
 
 function attributes(tag) {
   return Object.fromEntries([...tag.matchAll(/\s+([\w:-]+)="([^"]*)"/g)]
-    .map(([, name, value]) => [name.toLowerCase(), value]));
+    .map(([, name, value]) => [name.toLowerCase(), decodeHtml(value)]));
 }
 
 function alternates(html, tags) {
@@ -33,17 +39,26 @@ function alternates(html, tags) {
     .map(({ hreflang, href }) => [hreflang, href]));
 }
 
-for (const englishPath of sections) {
+for (const project of [null, ...caseStudies]) {
+  const englishPath = project ? `/work/${project.id}/` : "/";
   const languagePaths = { en: englishPath, ar: `/ar${englishPath}` };
   const languages = { en: origin + languagePaths.en, ar: origin + languagePaths.ar, "x-default": origin + englishPath };
+  const cover = project?.screenshots.find(({ path }) => path === project.cover_image) ?? project?.screenshots[0];
+  const coverUrl = cover ? new URL(cover.path, origin).href : undefined;
+  const sitemapImages = project ? (coverUrl ? [coverUrl] : []) : [portraitUrl];
+  if (cover) expectedAssets.add(cover.path);
 
   for (const [locale, path] of Object.entries(languagePaths)) {
     const canonical = languages[locale];
-    expectedSitemap.set(canonical, languages);
+    const localizedProfile = locale === "ar" ? arabic.profile : profile;
+    const localizedProject = project && (locale === "ar" ? arabic.projects[project.id] : project);
+    assert(!project || localizedProject, `Missing case-study translation at ${path}`);
+    const expectedDescription = (localizedProject ?? localizedProfile).seo_description;
+    expectedSitemap.set(canonical, { languages, images: sitemapImages });
     const html = await readFile(resolve(out, `.${path}index.html`), "utf8");
     const document = attributes(html.match(/<html\b[^>]*>/)?.[0] ?? "");
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? "";
-    const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
+    const title = decodeHtml(head.match(/<title>([^<]+)<\/title>/)?.[1] ?? "");
     const metaTags = (head.match(/<meta\b[^>]*>/g) ?? []).map(attributes);
     const metadata = Object.fromEntries(metaTags.map(({ name, property, content }) => [name ?? property, content]));
     const links = (head.match(/<link\b[^>]*>/g) ?? []).map(attributes);
@@ -56,38 +71,50 @@ for (const englishPath of sections) {
     assert.deepEqual(alternates(head, (source) => source.match(/<link\b[^>]*>/g) ?? []), languages, `Language links at ${path}`);
     assert.equal(metadata.robots, indexable ? "index, follow" : "noindex, nofollow", `Indexing at ${path}`);
     assert.equal(metadata["og:url"], canonical, `Social URL at ${path}`);
+    assert.equal(metadata["og:locale"], locale === "ar" ? "ar_EG" : "en_US", `Open Graph locale at ${path}`);
+    assert.equal(metadata["og:locale:alternate"], locale === "ar" ? "en_US" : "ar_EG", `Open Graph alternate locale at ${path}`);
     assert(title && !titles.has(title), `Missing or duplicate page title at ${path}`);
     assert(metadata.description && !descriptions.has(metadata.description), `Missing or duplicate description at ${path}`);
     assert.deepEqual(metaTags.filter(({ name }) => name === "description").map(({ content }) => content),
-      [metadata["og:description"]], `Expected one search description matching the Open Graph description at ${path}`);
-    assert.equal(metadata["twitter:description"], metadata.description, `Twitter description at ${path}`);
+      [expectedDescription], `Expected one localized search description at ${path}`);
+    for (const prefix of ["og", "twitter"]) {
+      assert.equal(metadata[`${prefix}:title`], title, `${prefix} title at ${path}`);
+      assert.equal(metadata[`${prefix}:description`], expectedDescription, `${prefix} description at ${path}`);
+    }
     titles.add(title);
     descriptions.add(metadata.description);
 
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1] ?? "null")?.["@graph"];
     assert(Array.isArray(graph), `Missing structured data at ${path}`);
+    const page = graph.find((item) => item["@type"] === (project ? "WebPage" : "ProfilePage"));
+    assert.equal(page?.url, canonical, `Page URL in structured data at ${path}`);
+    assert.equal(page?.inLanguage, locale, `Page language in structured data at ${path}`);
+    assert.equal(page?.description, expectedDescription, `Description in structured data at ${path}`);
     const personId = `${origin}/#person`;
-    if (englishPath === "/") {
-      const profilePage = graph.find((item) => item["@type"] === "ProfilePage");
-      const person = profilePage?.mainEntity;
+    if (!project) {
+      const person = page?.mainEntity;
       const visible = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
-      const localizedProfile = locale === "ar" ? arabic.profile : profile;
       assert(title.startsWith(`${localizedProfile.display_name} | `), `Homepage title name at ${path}`);
+      assert(title.includes(localizedProfile.title), `Role missing from homepage title at ${path}`);
       assert(title.includes(profile.current_company.name), `Employer missing from homepage title at ${path}`);
       assert(metadata.description.includes(localizedProfile.display_name), `Homepage description name at ${path}`);
       assert(visible.includes(localizedProfile.name), `Full name missing from the homepage biography at ${path}`);
       assert.equal(person?.["@id"], personId, `Profile identity at ${path}`);
       assert.equal(person?.name, profile.display_name, `Profile name at ${path}`);
+      assert.equal(person?.jobTitle, localizedProfile.title, `Profile role at ${path}`);
       assert.equal(person?.worksFor?.name, profile.current_company.name, `Employer in structured data at ${path}`);
       assert.deepEqual(person?.sameAs, [profile.contacts.github, profile.contacts.linkedin], `Profile links at ${path}`);
-      assert.equal(profilePage?.primaryImageOfPage, portraitUrl, `Primary image at ${path}`);
+      assert.equal(page?.primaryImageOfPage?.url, portraitUrl, `Primary image at ${path}`);
       assert.equal(person?.image, portraitUrl, `Profile image in structured data at ${path}`);
       assert.equal(metadata["og:image"], portraitUrl, `Preferred preview image at ${path}`);
       assert.equal(metadata["og:site_name"], profile.display_name, `Open Graph site name at ${path}`);
+      assert.equal(metadata["twitter:image"], new URL(shareImage, origin).href, `Wide preview image at ${path}`);
+      assert(metadata["twitter:image:alt"]?.includes(localizedProfile.display_name), `Wide preview image alt at ${path}`);
       if (locale === "en") {
         const website = graph.find((item) => item["@type"] === "WebSite");
         assert.equal(website?.name, profile.display_name, "English homepage site name");
         assert.equal(website?.url, canonical, "English homepage site URL");
+        assert(website?.alternateName.includes(arabic.profile.display_name), "Arabic alias for the site name");
       }
       const images = (visible.match(/<img\b[^>]*>/g) ?? []).map(attributes);
       assert(images.some(({ src, alt }) => src === sharePortrait && alt?.includes(localizedProfile.display_name)), `Suited portrait at ${path}`);
@@ -98,10 +125,19 @@ for (const englishPath of sections) {
         assert(pageLinks.has(`${path}work/${id}/`), `Case-study link missing from homepage at ${path}`);
       }
     } else {
-      const study = graph.find((item) => item["@type"] === "WebPage");
       const breadcrumbs = graph.find((item) => item["@type"] === "BreadcrumbList");
-      assert.equal(study?.author?.["@id"], personId, `Case-study author at ${path}`);
+      assert(title.includes(localizedProject.name) && title.includes(localizedProject.category) && title.endsWith(localizedProfile.display_name),
+        `Localized case-study title at ${path}`);
+      assert.equal(page?.author?.["@id"], personId, `Case-study author at ${path}`);
       assert.equal(breadcrumbs?.itemListElement?.at(-1)?.item, canonical, `Case-study breadcrumb at ${path}`);
+      if (cover) {
+        const caption = locale === "ar" ? localizedProject.captions[cover.path] : cover.caption;
+        assert.equal(page?.primaryImageOfPage?.url, coverUrl, `Case-study primary image at ${path}`);
+        for (const prefix of ["og", "twitter"]) {
+          assert.equal(metadata[`${prefix}:image`], coverUrl, `${prefix} case-study image at ${path}`);
+          assert.equal(metadata[`${prefix}:image:alt`], caption, `${prefix} case-study image alt at ${path}`);
+        }
+      }
     }
   }
 }
@@ -119,12 +155,12 @@ const entries = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
 assert.equal(entries.length, indexable ? expectedSitemap.size : 0, "Sitemap URL count");
 for (const entry of entries) {
   const url = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
-  assert(expectedSitemap.has(url), `Unexpected or duplicate sitemap URL ${url}`);
-  assert.deepEqual(alternates(entry, (source) => source.match(/<xhtml:link\b[^>]*>/g) ?? []), expectedSitemap.get(url), `Sitemap languages for ${url}`);
+  const expected = expectedSitemap.get(url);
+  assert(expected, `Unexpected or duplicate sitemap URL ${url}`);
+  assert.deepEqual(alternates(entry, (source) => source.match(/<xhtml:link\b[^>]*>/g) ?? []), expected.languages, `Sitemap languages for ${url}`);
   const images = [...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([, image]) => image);
-  const isHomepage = url === `${origin}/` || url === `${origin}/ar/`;
-  assert.deepEqual(images, isHomepage ? [portraitUrl] : [], `Sitemap images for ${url}`);
+  assert.deepEqual(images, expected.images, `Sitemap images for ${url}`);
   expectedSitemap.delete(url);
 }
-await Promise.all([access(resolve(out, "favicon.ico")), access(resolve(out, `.${profile.portrait.path}`)), access(resolve(out, `.${spriteSheet}`))]);
+await Promise.all([...expectedAssets].map((path) => access(resolve(out, `.${path}`))));
 console.log(`Search checks passed for ${titles.size} static pages and ${entries.length} sitemap URLs.`);
