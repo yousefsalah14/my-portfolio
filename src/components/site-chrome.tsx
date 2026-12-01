@@ -7,6 +7,7 @@ import { MobileNavigation } from "@/components/mobile-navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { labels } from "@/lib/labels";
 import { portfolioPath, type Locale } from "@/lib/locale";
+import { portfolioProfile } from "@/lib/portfolio-profile";
 import { visibleTestimonials } from "@/lib/portfolio-testimonials";
 import styles from "@/styles/portfolio.module.css";
 
@@ -77,7 +78,7 @@ function SiteFooter({ locale }: { locale: Locale }) {
       <div className={`container ${styles.footerInner}`}>
         <div className={styles.footerIdentity}>
           <Brand locale={locale} />
-          <p><bdi lang="en">{profile.title}</bdi></p>
+          <p><bdi>{portfolioProfile(locale).localTitle}</bdi></p>
         </div>
         <nav className={styles.footerNav} aria-label={copy.footerNav}>
           {navigation(locale).filter(({ id }) => id !== "contact").map(({ id, label, href }) => (

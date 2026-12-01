@@ -158,7 +158,10 @@ for (const testimonial of get('testimonials')?.items ?? []) {
     fail(`${label}: verification, permission and attribution evidence are required`);
   }
 
-  const { video, quote } = testimonial;
+  const { video, quote, original_language: originalLanguage } = testimonial;
+  if (originalLanguage !== undefined && (video || !['en', 'ar'].includes(originalLanguage))) {
+    fail(`${label}: original_language must be en or ar for a written testimonial`);
+  }
   if (video) {
     if (quote !== null || !/^\/(?!\/).+\.mp4$/.test(video.path) || !/^\/(?!\/).+/.test(video.poster)) {
       fail(`${label}: video requires a local MP4 and poster with a null quote`);
@@ -233,10 +236,10 @@ if (arabic) {
   const activities = get('activity-timeline')?.items ?? [];
   const sourceLabels = new Map((get('sources')?.items ?? []).map(({ id, label }) => [id, label]));
   for (const role of roles) {
-    checkTranslatedFields(role, arabic.work?.[role.id], ['summary', 'company_description'], `work.${role.id}`);
+    checkTranslatedFields(role, arabic.work?.[role.id], ['role', 'summary', 'company_description'], `work.${role.id}`);
     for (const program of role.programs ?? []) {
       const translation = arabic.programs?.[program.id];
-      checkTranslation(program.features, translation?.features, `programs.${program.id}.features`);
+      checkTranslatedFields(program, translation, ['role', 'features'], `programs.${program.id}`);
       checkTranslation(program.highlights.map(({ text }) => text), translation?.highlights, `programs.${program.id}.highlights`);
       for (const id of new Set(program.highlights.flatMap(({ source_ids }) => source_ids))) {
         checkTranslation(sourceLabels.get(id), arabic.source_labels?.[id], `source_labels.${id}`);
@@ -256,7 +259,11 @@ if (arabic) {
   }
   for (const testimonial of get('testimonials')?.items ?? []) {
     const source = { role: testimonial.author_role, quote: testimonial.quote };
-    checkTranslatedFields(source, arabic.testimonials?.[testimonial.id], ['role', 'quote'], `testimonials.${testimonial.id}`);
+    const translation = arabic.testimonials?.[testimonial.id];
+    checkTranslatedFields(source, translation, ['role', 'quote'], `testimonials.${testimonial.id}`);
+    if (translation?.name !== undefined && !hasArabicText(translation.name)) {
+      fail(`testimonials.${testimonial.id}.name: Arabic display name required`);
+    }
   }
 }
 

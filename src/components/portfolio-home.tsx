@@ -45,7 +45,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
             </h1>
 
             <div className={styles.intro}>
-              <p className={styles.role}><bdi lang="en">{profile.title}</bdi></p>
+              <p className={styles.role}><bdi>{profile.localTitle}</bdi></p>
               <p className={styles.headline}>{profile.headline}</p>
             </div>
 

@@ -125,7 +125,7 @@ function EntryContent({ entry, locale, showHeadingLogo = false }: { entry: Entry
           {entry.programs.map((program) => (
             <section className={styles.program} key={program.id}>
               <h4><bdi lang="en">{program.name}</bdi></h4>
-              <p className={styles.programRole}><bdi lang="en">{program.role}</bdi></p>
+              <p className={styles.programRole}><bdi lang={locale}>{program.role}</bdi></p>
               {program.features.length > 0 && (
                 <ul className={styles.programFeatures}>
                   {program.features.map((feature) => <li key={feature}>{feature}</li>)}
@@ -199,10 +199,10 @@ const clientCount = new Set([
   ...projects.items.flatMap(({ client }) => client ? [client] : []),
 ]).size + confidentialTotals.clients;
 
-const arabicWork: Record<string, { summary: string; company_description: string; role?: string }> = arabic.work;
+const arabicWork: Record<string, { summary: string; company_description: string; role: string }> = arabic.work;
 const arabicActivities: Record<string, { title: string; summary: string }> = arabic.activities;
 const arabicEducation: Record<string, Pick<(typeof education.items)[number], "institution" | "degree" | "faculty" | "grade">> = arabic.education;
-const arabicPrograms: Record<string, { features: string[]; highlights: string[] }> = arabic.programs;
+const arabicPrograms: Record<string, { role: string; features: string[]; highlights: string[] }> = arabic.programs;
 const arabicCaptions: Record<string, string> = arabic.experience_captions;
 const arabicSourceLabels: Record<string, string> = arabic.source_labels;
 
@@ -219,6 +219,7 @@ function localizedProgram(program: Program): Program {
   const copy = arabicPrograms[program.id];
   return copy ? {
     ...program,
+    role: copy.role,
     features: copy.features,
     highlights: program.highlights.map((item, index) => ({ ...item, text: copy.highlights[index] ?? item.text })),
   } : program;

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-01",
   "content_language": "en",
   "items": [
     {
@@ -26,6 +26,19 @@
       "verified": true,
       "attribution_consent": true,
       "approved_at": "2026-11-27"
+    },
+    {
+      "id": "ziad-tarek",
+      "quote": "Working with Yousef on the design and development of our website was an excellent experience from start to finish. He brought professionalism, creativity, and close attention to detail at every stage.\n\nThe site looks modern and inviting, with well-organized content and an intuitive user experience. It runs smoothly, and the quality of the implementation shows in the details.\n\nWhat impressed me most was how he turned our ideas and requirements into a polished website that captures the project’s identity.\n\nI highly recommend Yousef to anyone looking for a creative, professional designer with a clear commitment to quality.",
+      "original_language": "ar",
+      "author_name": "Ziad Tarek",
+      "author_role": null,
+      "author_company": "Lokalmarknaden",
+      "project_ids": ["lokalmarknaden"],
+      "source_reference": "Arabic testimonial and project attribution supplied by the portfolio owner for display.",
+      "verified": true,
+      "attribution_consent": true,
+      "approved_at": "2026-12-01"
     },
     {
       "id": "menna-abuelkhair",
@@ -138,7 +151,8 @@
   },
   "item_contract": {
     "id": "Stable unique identifier",
-    "quote": "Approved testimonial text or null for a video testimonial",
+    "quote": "Approved testimonial in English or null for a video testimonial",
+    "original_language": "Original language of a written testimonial, defaults to en",
     "video": "Optional local video and poster paths, dimensions, duration in seconds and captions",
     "author_name": "Confirmed display name",
     "author_role": "Confirmed role or null",

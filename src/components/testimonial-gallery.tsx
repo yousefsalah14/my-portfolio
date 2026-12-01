@@ -153,7 +153,7 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
               <blockquote className={styles.quote} data-panel-piece>
                 {active.quote.split("\n\n").map((paragraph, position) => <p key={`${active.id}-${position}`}>{paragraph}</p>)}
               </blockquote>
-              {locale === "ar" && <p className={styles.translation} data-panel-piece>{copy.translated}</p>}
+              {active.originalLanguage !== locale && <p className={styles.translation} data-panel-piece>{copy.translated}</p>}
             </>
           )}
         </div>
