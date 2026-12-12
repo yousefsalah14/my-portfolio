@@ -5,6 +5,7 @@ import { driveCopy } from "./route";
 import styles from "./drive.module.css";
 
 const paths = {
+  flag: "M5 21V4m0 1c5-6 9 4 15-1v10c-6 5-10-5-15 1m5-12v10m5-8v10M5 10c5-6 9 4 15-1",
   trophy: "M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 3v5m-4 2h8",
   brake: "M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M4 5Q-2 12 4 19M20 5Q26 12 20 19M12 8v5m0 3v.1",
   race: "m3 13 9-8 9 8m-18 6 9-8 9 8",
@@ -43,8 +44,8 @@ const keys: Record<string, Control> = {
   KeyA: "left",
   ArrowRight: "right",
   KeyD: "right",
-  ArrowUp: "race",
-  KeyW: "race",
+  ArrowUp: "accelerate",
+  KeyW: "accelerate",
   ArrowDown: "brake",
   KeyS: "brake",
   Space: "brake",
@@ -54,14 +55,25 @@ type Props = {
   locale: Locale;
   engine: RefObject<Driver | null>;
   enabled: boolean;
-  racing: boolean;
+  driving: boolean;
+  startRace: boolean;
   muted: boolean;
   map: () => void;
   garage: () => void;
   stop: () => void;
 };
 
-export function DriveControls({ locale, engine, enabled, racing, muted, map, garage, stop }: Props) {
+export function DriveControls({
+  locale,
+  engine,
+  enabled,
+  driving,
+  startRace,
+  muted,
+  map,
+  garage,
+  stop,
+}: Props) {
   const copy = driveCopy[locale];
   useEffect(() => {
     if (!enabled) return;
@@ -92,20 +104,27 @@ export function DriveControls({ locale, engine, enabled, racing, muted, map, gar
   }, [enabled, engine, map, garage, stop]);
 
   function button(control: Control, shortcut?: string) {
+    const pedal = control === "accelerate";
+    const kind = pedal ? "race" : control;
+    const label = pedal && startRace ? copy.start : copy[control];
+    const steeringKeys =
+      control === "left" ? "ArrowLeft A" : control === "right" ? "ArrowRight D" : undefined;
     const release = () => engine.current?.release(control);
     return (
       <button
         disabled={!enabled}
-        className={styles[control]}
-        aria-label={copy[control]}
-        aria-pressed={control === "race" ? racing : undefined}
+        className={styles[kind]}
+        aria-label={label}
+        aria-keyshortcuts={steeringKeys}
+        title={steeringKeys && label + " (" + (control === "left" ? "← / A" : "→ / D") + ")"}
+        aria-pressed={pedal ? driving : undefined}
         onPointerDown={(event: PointerEvent<HTMLButtonElement>) => {
           if (event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           engine.current?.press(control);
         }}
         onPointerUp={() => {
-          if (control === "race") engine.current?.activateAudio();
+          if (pedal) engine.current?.activateAudio();
           release();
         }}
         onPointerCancel={release}
@@ -118,10 +137,10 @@ export function DriveControls({ locale, engine, enabled, racing, muted, map, gar
           }
         }}
       >
-        <Icon kind={control} />
+        <Icon kind={kind} />
         {shortcut && (
           <>
-            {copy[control]} <kbd>{shortcut}</kbd>
+            {label} <kbd>{shortcut}</kbd>
           </>
         )}
       </button>
@@ -152,7 +171,7 @@ export function DriveControls({ locale, engine, enabled, racing, muted, map, gar
       </div>
       <div className={styles.pedals}>
         {button("brake", "↓")}
-        {button("race", "↑")}
+        {button("accelerate", "↑")}
       </div>
     </div>
   );

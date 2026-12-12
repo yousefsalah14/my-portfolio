@@ -17,7 +17,7 @@ import {
 import { Geometry, center, ink, ivory, mint, teal } from "./geometry";
 import { landmarks } from "./landmarks";
 import { createBillboards } from "./billboards";
-import type { TrafficRow } from "./traffic";
+import type { RoadRow } from "./traffic";
 import {
   barrier,
   roadEdge,
@@ -243,6 +243,15 @@ export function createScene(
   const scene = new Scene();
   const camera = new PerspectiveCamera(53, 1, 0.3, 176);
   const paint = new MeshBasicMaterial({ vertexColors: true, side: DoubleSide });
+  const gridLines = new Geometry();
+  for (const lane of [-1, 0, 1]) {
+    const x = lane * laneWidth;
+    const color = lane ? ivory : teal;
+    gridLines.box(x, 0.018, 2.8, 3.35, 0.01, 0.18, color);
+    for (const side of [-1, 1]) gridLines.box(x + side * 1.6, 0.018, 1.97, 0.14, 0.01, 1.5, color);
+  }
+  const grid = gridLines.mesh(paint);
+  scene.add(grid);
   const panel = new PlaneGeometry(1, 1);
   const background = sky();
   scene.background = background;
@@ -251,6 +260,7 @@ export function createScene(
   const sheets: CanvasTexture[] = [];
   const groups: Group[] = [];
   const tokens: Mesh[] = [];
+  let lastGate: { station: Mesh; finish: Mesh; beam: Mesh } | undefined;
   const materials = new Set([paint]);
   const font = getComputedStyle(canvas).fontFamily;
   const badges = new Map<string, MeshBasicMaterial>();
@@ -344,10 +354,17 @@ export function createScene(
       g.box(center(gate) + side * (barrier + 0.1), 0, gate + 0.3, 0.38, 4.85, 0.46, ink);
       g.box(center(gate) + side * (barrier + 0.1), 0, gate, 0.67, 1.4, 0.82, teal);
     }
-    sign(group, center(gate), 6.28, gate, 16.2, 3.2, stop.title, "", false, i);
-    g.box(center(gate), 4.58, gate + 0.34, 2 * barrier + 0.54, 0.65, 0.42, ink);
+    const station = sign(group, center(gate), 6.28, gate, 16.2, 3.2, stop.title, "", false, i);
+    // Clear the final gantry once the camera follows the player through it.
+    const beam = i === stops.length - 1 ? new Geometry() : g;
+    beam.box(center(gate), 4.58, gate + 0.34, 2 * barrier + 0.54, 0.65, 0.42, ink);
     for (let n = 0; n < 38; n++)
-      g.box(center(gate) + (n - 18.5) * 0.6, 4.62, gate, 0.6, 0.2, 0.3, n % 2 ? teal : ink);
+      beam.box(center(gate) + (n - 18.5) * 0.6, 4.62, gate, 0.6, 0.2, 0.3, n % 2 ? teal : ink);
+    if (beam !== g) {
+      const finish = sign(group, center(gate), 6.28, gate, 16.2, 3.2, copy.finish, "", false, i);
+      lastGate = { station, finish, beam: beam.mesh(paint) };
+      group.add(lastGate.beam);
+    }
     // Stagger the ads so a pair never blocks the same sight line on a bend.
     billboardDistances.forEach((at, n) => {
       const skill = n % 2 === 1;
@@ -445,14 +462,14 @@ export function createScene(
   type TrafficModel = ReturnType<typeof active.copyForTraffic>;
   const pool = new Map<Vehicle, TrafficModel[]>();
 
-  function drawTraffic(rows: TrafficRow[], distance: number) {
+  function drawTraffic(rows: RoadRow[], distance: number) {
     for (const fleet of pool.values()) for (const car of fleet) car.root.visible = false;
     for (const row of rows) {
       if (row.gap < -7 || row.gap > 126) continue;
       const at = distance + row.gap;
       const x = center(at);
       const yaw = -Math.atan((center(at + 3) - center(at - 3)) / 6);
-      for (const { vehicle, offset } of row.cars) {
+      for (const { vehicle, offset, turn = 0 } of row.cars) {
         let fleet = pool.get(vehicle);
         if (!fleet) {
           fleet = [];
@@ -470,7 +487,7 @@ export function createScene(
         }
         rival.root.visible = true;
         rival.root.position.set(x + offset, 0, -at);
-        rival.root.rotation.y = yaw;
+        rival.root.rotation.y = yaw + turn;
         rival.roll(at);
       }
     }
@@ -515,6 +532,7 @@ export function createScene(
   }
   let width = 0,
     height = 0,
+    raceBack = 0,
     quality = 1;
   function resize(force = false) {
     if (!force && width === canvas.clientWidth && height === canvas.clientHeight) return false;
@@ -527,6 +545,8 @@ export function createScene(
     renderer.setSize(Math.round(width * scale), Math.round(height * scale), false);
     camera.aspect = aspect;
     camera.fov = Math.min(85, Math.max(51, 45 + 14 / aspect));
+    // Frame the three starting lanes, even on narrow portrait screens.
+    raceBack = Math.max(12.6, 1.7 + 6 / (aspect * Math.tan((camera.fov * Math.PI) / 360)));
     camera.updateProjectionMatrix();
     const fit = Math.min(1, aspect / 2);
     background.repeat.set(fit, 1);
@@ -553,11 +573,13 @@ export function createScene(
       picked: Set<number>,
       speed: number,
       boost: number,
-      traffic: TrafficRow[],
+      traffic: RoadRow[],
+      racing: boolean,
     ) {
       if (!width || !height) return;
       const x = center(s),
         slope = (center(s + 5) - center(s - 5)) * 0.1;
+      grid.visible = racing && s < 20;
       car.position.set(x + offset, 0, -s);
       car.rotation.y = -Math.atan(slope) - lean * 0.21;
       active.drive(s, lean, speed, braking);
@@ -566,8 +588,9 @@ export function createScene(
       trails.visible = boost > 0;
       trails.scale.z = Math.min(1, boost * 4) * (1.35 + 0.23 * Math.sin(s * 1.4));
       const tall = vehicleId === "microbus" || vehicleId === "tuktuk";
-      const back = (camera.aspect < 0.7 ? 12.9 : 11.2) + speed * 0.044 + (tall ? 0.95 : 0);
-      const cameraHeight = tall ? 6 : 4.95;
+      const exploreBack = camera.aspect < 0.7 ? 12.9 : 11.2;
+      const back = (racing ? raceBack : exploreBack) + speed * 0.044 + (tall ? 0.95 : 0);
+      const cameraHeight = (tall ? 6 : 4.95) + (racing ? 1 : 0);
       const follow = camera.aspect < 0.7 ? 1.1 : 0.83;
       camera.position.set(x - back * slope + offset * follow, cameraHeight, -s + back);
       camera.lookAt(
@@ -590,6 +613,11 @@ export function createScene(
           token.visible = remaining > -1 && remaining < 112 && (wrap > 0 || !picked.has(item.id));
           if (token.visible) token.position.y = 1.45 + Math.sin(remaining * 0.2) * 0.12;
         }
+      }
+      if (lastGate) {
+        lastGate.station.visible = !racing;
+        lastGate.finish.visible = racing && s <= length - leg + gateOffset;
+        lastGate.beam.visible = !racing || lastGate.finish.visible;
       }
       prepareNext(Math.floor(s / leg) + 1);
       renderer.render(scene, camera);

@@ -223,7 +223,7 @@ export function landmarks(g: Geometry, id: string, start: number) {
     for (let i = 0; i < 7; i++) building(g, -21 - (i % 3) * 7, at(50 + i * 12), 8 + i * 2, 0x795973);
     for (let j = 0; j < 3; j++)
       for (let i = 0; i < 38; i++) {
-        const s = start + leg - 21 + j * 0.6,
+        const s = start + leg + (j - 1) * 0.6,
           x = center(s) - 11.1 + i * 0.6;
         box(x, 0.016, s, 0.6, 0.01, 0.6, (i + j) % 2 ? ink : ivory);
       }

@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { portfolioPath, type Locale } from "@/lib/locale";
-import { driveCopy, numberLabel, pickupsPerLeg, vehicles, type Vehicle, type Stop } from "./route";
+import { driveCopy, leg, numberLabel, pickupsPerLeg, vehicles, type Vehicle, type Stop } from "./route";
+import { RaceLine, RacePanel } from "./race-panel";
+import type { RaceStatus, Standing } from "./race";
 import { points, type Reward } from "./traffic";
 import { CircuitMap } from "./circuit-map";
 import { ChallengeList, useChallenges } from "./challenges";
@@ -21,7 +23,7 @@ type Props = {
 const bestScoreKey = "yousef-drive-best";
 
 type Mode = "loading" | "ready" | "static" | "failed";
-type Panel = "map" | "station" | "garage" | null;
+type Panel = "map" | "station" | "garage" | "race" | null;
 
 export function Drive({ locale, name, avatar, stops, projects, contacts }: Props) {
   const copy = driveCopy[locale];
@@ -32,7 +34,7 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
   const fractionRef = useRef(0);
   const progress = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const swipe = useRef<{ id: number; x: number; y: number } | null>(null);
+  const swipe = useRef<{ id: number; x: number; time: number; moved: boolean } | null>(null);
   const [vehicle, setVehicle] = useState<Vehicle>("racer");
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -49,13 +51,17 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
   const challenges = useChallenges(locale, stops);
   const report = challenges.report;
   const [current, setCurrent] = useState(0);
-  const [racing, setRacing] = useState(false);
+  const [driving, setDriving] = useState(false);
+  const [race, setRace] = useState<RaceStatus | null>(null);
+  const [order, setOrder] = useState<Standing[]>([]);
+  const grid = race?.phase === "grid";
   const [project, setProject] = useState(0);
   const [collected, setCollected] = useState(0);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
   const [crashScore, setCrashScore] = useState<number | null>(null);
   const [bonus, setBonus] = useState<Reward>();
+  const [multiplier, setMultiplier] = useState(1);
   const [parked, setParked] = useState(false);
   const stop = stops[current];
   const work = projects[project];
@@ -100,6 +106,7 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
       if (disposed) return;
       engine.current?.dispose();
       engine.current = null;
+      setRace(null);
       setMode("failed");
       setPanel("map");
     }
@@ -122,12 +129,23 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
             if (speed.current) speed.current.textContent = String(value);
           },
           driving(active) {
-            setRacing(active);
+            setDriving(active);
             if (active) setCrashScore(null);
           },
-          score(total, reason) {
+          race: setRace,
+          standings(entries) {
+            setOrder(entries);
+            setPanel("race");
+          },
+          direction(turning, hint) {
+            if (!dashboard.current) return;
+            dashboard.current.dataset.steer = turning;
+            dashboard.current.dataset.hint = hint;
+          },
+          score(total, reason, factor = 1) {
             setScore(total);
             setBonus(reason);
+            setMultiplier(factor);
             if (!total) setCrashScore(null);
           },
           crash(total) {
@@ -175,6 +193,10 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
       engine.current?.dispose();
       engine.current = null;
       setOverride(false);
+      setRace(null);
+      setDriving(false);
+      setBoosted(false);
+      if (speed.current) speed.current.textContent = "0";
       setMode("static");
       setPanel("map");
     }
@@ -225,9 +247,22 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     }
   }, [panel, current, showGoals]);
 
+  function changeMode(competition: boolean) {
+    swipe.current = null;
+    setBonus(undefined);
+    setPanel(null);
+    engine.current?.setRace(competition);
+    dashboard.current?.focus({ preventScroll: true });
+  }
   function openGarage() {
-    drivingBeforeGarage.current = racing;
+    if (race && !grid) return;
+    drivingBeforeGarage.current = driving;
     setPanel("garage");
+  }
+  function openMenu() {
+    if (!race) setPanel("map");
+    else if (grid) openGarage();
+    else engine.current?.pause();
   }
   function switchCar(id: Vehicle) {
     engine.current?.vehicle(id);
@@ -240,6 +275,7 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     closePanel();
   }
   function stopHere() {
+    if (race) return;
     resumeHere.current = true;
     setParked(true);
     setDismissed(true);
@@ -251,7 +287,7 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     resumeHere.current = false;
     setParked(false);
     setPanel(null);
-    if (start) engine.current?.race();
+    if (start) engine.current?.cruise();
   }
   function park(i: number) {
     resumeHere.current = false;
@@ -268,30 +304,42 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     setParked(false);
     setCurrent(index);
     setPanel(null);
-    if (start) engine.current?.race();
+    if (start) engine.current?.cruise();
   }
   function closePanel() {
     if (!ready) {
       if (panel === "station") setPanel("map");
       else window.location.assign(home);
+    } else if (panel === "race") {
+      if (race?.phase === "finished") return changeMode(true);
+      setPanel(null);
+      engine.current?.resumeRace();
     } else if (panel === "station") {
       leaveStation(false);
     } else if (panel === "garage") {
       setPanel(null);
-      if (drivingBeforeGarage.current) engine.current?.race();
+      if (drivingBeforeGarage.current) engine.current?.cruise();
     } else setPanel(parked ? "station" : null);
   }
   function steerSwipe(event: PointerEvent<HTMLCanvasElement>) {
     const start = swipe.current;
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
-    const range = Math.min(110, event.currentTarget.clientWidth * 0.2);
-    engine.current?.steer(Math.abs(dx) > 7 ? dx / range : 0);
+    if (!start.moved && Math.abs(dx) < 8) return;
+    start.moved = true;
+    const lanePixels = Math.min(96, event.currentTarget.clientWidth * 0.14);
+    engine.current?.steer(dx / lanePixels);
   }
-  function releaseSwipe() {
-    if (!swipe.current) return;
+  function releaseSwipe(event: PointerEvent<HTMLCanvasElement>) {
+    const start = swipe.current;
+    if (!start || start.id !== event.pointerId) return;
+    if (event.type === "pointerup") steerSwipe(event);
+    const flick =
+      event.type === "pointerup" &&
+      event.timeStamp - start.time < 260 &&
+      Math.abs(event.clientX - start.x) >= 18;
     swipe.current = null;
-    engine.current?.steer(0);
+    if (start.moved) engine.current?.endDrag(flick);
   }
   const exit = (
     <a
@@ -311,9 +359,9 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
         ref={canvas}
         aria-hidden="true"
         onPointerDown={(event) => {
-          if (!event.isPrimary) return;
+          if (!event.isPrimary || event.button !== 0) return;
           event.currentTarget.setPointerCapture(event.pointerId);
-          swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+          swipe.current = { id: event.pointerId, x: event.clientX, time: event.timeStamp, moved: false };
         }}
         onPointerMove={steerSwipe}
         onPointerUp={releaseSwipe}
@@ -340,39 +388,47 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
         >
           <Icon kind={muted ? "silent" : "sound"} />
         </button>
-        <button
-          className={styles.garageButton}
-          onClick={openGarage}
-          disabled={!ready}
-          title={copy.garage + " (G)"}
-          aria-label={copy.garage}
-        >
-          <Icon kind="garage" /> <span>{copy.garage}</span>
-        </button>
-        <button
-          onClick={() => setPanel("map")}
-          aria-label={copy.map}
-          title={copy.map + " (M)"}
-          className={styles.mapButton}
-        >
-          <Icon kind="map" />
-          <span>{copy.map}</span>
-        </button>
+        {!race && (
+          <>
+            <button
+              className={styles.garageButton}
+              onClick={openGarage}
+              disabled={!ready}
+              title={copy.garage + " (G)"}
+              aria-label={copy.garage}
+            >
+              <Icon kind="garage" /> <span>{copy.garage}</span>
+            </button>
+            <button
+              onClick={openMenu}
+              aria-label={copy.map}
+              title={copy.map + " (M)"}
+              className={styles.mapButton}
+            >
+              <Icon kind="map" />
+              <span>{copy.map}</span>
+            </button>
+          </>
+        )}
         {exit}
       </header>
       <div className={styles.status}>
-        <div className={styles.scoreline}>
-          <div>
-            <span dir="ltr">
-              {numberLabel(current + 1)} / {numberLabel(stops.length)}
-            </span>{" "}
-            {stop.title} <span className={styles.place}>· {stop.place}</span>
+        {race ? (
+          <RaceLine race={race} locale={locale} length={stops.length * leg} />
+        ) : (
+          <div className={styles.scoreline}>
+            <div>
+              <span dir="ltr">
+                {numberLabel(current + 1)} / {numberLabel(stops.length)}
+              </span>{" "}
+              {stop.title} <span className={styles.place}>· {stop.place}</span>
+            </div>
+            <b className={styles.score} title={copy.best + " " + best}>
+              <Icon kind="trophy" /> <span className="sr-only">{copy.score}</span>
+              <bdi dir="ltr">{score}</bdi>
+            </b>
           </div>
-          <b className={styles.score} title={copy.best + " " + best}>
-            <Icon kind="trophy" /> <span className="sr-only">{copy.score}</span>
-            <bdi dir="ltr">{score}</bdi>
-          </b>
-        </div>
+        )}
         <div className={styles.progress} ref={progress}>
           {stops.map((s, i) => (
             <i data-active={i < current} key={s.id}>
@@ -380,12 +436,26 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
             </i>
           ))}
         </div>
-        {challenges.notice && !audioBlocked && crashScore === null && !panel && (
+        <div role="group" aria-label={copy.mode} className={styles.modes}>
+          <button disabled={!ready} aria-pressed={!race} onClick={() => race && changeMode(false)}>
+            <Icon kind="map" /> {copy.exploreMode}
+          </button>
+          <button disabled={!ready} aria-pressed={!!race} onClick={() => !race && changeMode(true)}>
+            <Icon kind="flag" /> {copy.raceMode}
+          </button>
+        </div>
+        {grid && <p className={styles.raceTip}>{copy.raceTip}</p>}
+        {race?.draft && !panel && (
+          <div className={styles.draft} role="status" data-state={race.draft}>
+            <Icon kind="race" /> {copy.draft[race.draft]}
+          </div>
+        )}
+        {!race && challenges.notice && !audioBlocked && crashScore === null && !panel && (
           <div className={styles.earned} role="status">
             <Icon kind="trophy" /> {challenges.notice} ✓
           </div>
         )}
-        {crashScore !== null && !panel && (
+        {!race && crashScore !== null && !panel && (
           <div className={styles.crash} role="status">
             <strong>{copy.crash}</strong>
             <div>
@@ -395,6 +465,11 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
           </div>
         )}
       </div>
+      {race && !grid && !panel && (race.lights > 0 || race.seconds === 0) && (
+        <div className={styles.countdown} role="status" data-go={!race.lights}>
+          {race.lights || copy.go}
+        </div>
+      )}
       {audioBlocked && !muted && !panel && ready && (
         <button className={styles.retryAudio} onClick={() => engine.current?.retryAudio()}>
           <Icon kind="sound" /> {copy.retryAudio}
@@ -412,9 +487,11 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
           <Icon kind="star" /> {collected} / {stops.length * pickupsPerLeg}
         </span>
       </div>
-      {!panel && crashScore === null && bonus && (
+      {!race && !panel && crashScore === null && bonus && (
         <span className={styles.reward} key={score} role="status">
-          <Icon kind="race" /> {copy.rewards[bonus]} <b dir="ltr">+{points[bonus]}</b>
+          <Icon kind="race" /> {copy.rewards[bonus]}
+          {multiplier > 1 && <bdi dir="ltr">×{multiplier}</bdi>}
+          <b dir="ltr">+{points[bonus] * multiplier}</b>
         </span>
       )}
       {mode === "loading" && (
@@ -426,13 +503,19 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
         locale={locale}
         engine={engine}
         enabled={ready && !panel}
-        racing={racing}
+        driving={driving}
+        startRace={grid}
         muted={muted}
         garage={openGarage}
-        map={() => setPanel("map")}
+        map={openMenu}
         stop={stopHere}
       />
-      {!showSidePanel ? (
+      {race ? (
+        <button className={styles.explore} onClick={openMenu} aria-haspopup="dialog">
+          <Icon kind={grid ? "garage" : "pause"} />
+          {grid ? copy.garage : copy.pause}
+        </button>
+      ) : !showSidePanel ? (
         <button
           className={`${styles.explore} ${styles.stationAction}`}
           disabled={!ready}
@@ -513,7 +596,16 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
             </button>
           )}
         </header>
-        {panel === "garage" ? (
+        {panel === "race" && race ? (
+          <RacePanel
+            locale={locale}
+            race={race}
+            vehicle={vehicle}
+            order={order}
+            resume={closePanel}
+            changeMode={changeMode}
+          />
+        ) : panel === "garage" ? (
           <>
             <h2 id="drive-heading" tabIndex={-1}>
               {copy.choose}

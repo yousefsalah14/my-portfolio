@@ -1,10 +1,10 @@
-import { barrier, laneWidth, type Vehicle } from "./route";
+import { barrier, laneWidth, outerLane, type Vehicle } from "./route";
 
 export const points = { pickup: 100, pass: 50, near: 150, weave: 350, gate: 250 };
 export type Reward = keyof typeof points;
 
 // Slightly inset from mirrors, wings and bumpers to make close passes forgiving.
-const sizes: Record<Vehicle, { halfWidth: number; halfLength: number }> = {
+export const sizes: Record<Vehicle, { halfWidth: number; halfLength: number }> = {
   racer: { halfWidth: 1.27, halfLength: 2.07 },
   porsche: { halfWidth: 1.08, halfLength: 2.15 },
   lamborghini: { halfWidth: 1.1, halfLength: 2.17 },
@@ -13,10 +13,11 @@ const sizes: Record<Vehicle, { halfWidth: number; halfLength: number }> = {
   microbus: { halfWidth: 1, halfLength: 2.34 },
 };
 
-type Rival = { vehicle: Vehicle; offset: number };
-export type TrafficRow = {
+export type RoadRow = {
   gap: number;
-  cars: Rival[];
+  cars: { vehicle: Vehicle; offset: number; turn?: number }[];
+};
+type TrafficRow = RoadRow & {
   clearance: number;
   passed: boolean;
 };
@@ -69,6 +70,25 @@ export function createTraffic() {
   }
   reset();
 
+  // Highlight the nearest gap in the next group. Never steer for the player.
+  function hint(speed: number, offset: number, vehicle: Vehicle) {
+    if (!speed) return "";
+    const row = rows.find((item) => !item.passed);
+    if (!row || row.gap < 0 || row.gap > 5 + Math.max(6, speed - 9) * 1.65) return "";
+    const blocked = (x: number) =>
+      row.cars.some(
+        (car) => Math.abs(x - car.offset) < sizes[vehicle].halfWidth + sizes[car.vehicle].halfWidth,
+      );
+    if (!blocked(offset)) return "";
+    let gap: number | undefined;
+    for (let lane = -outerLane; lane <= outerLane; lane++) {
+      const x = lane * laneWidth;
+      if (blocked(x)) continue;
+      if (gap === undefined || Math.abs(x - offset) <= Math.abs(gap - offset)) gap = x;
+    }
+    return gap === undefined ? "" : gap < offset ? "left" : "right";
+  }
+
   function step(dt: number, advance: number, offset: number, vehicle: Vehicle): Reward | "crash" | undefined {
     const player = sizes[vehicle];
     if (Math.abs(offset) + player.halfWidth >= barrier) return "crash";
@@ -111,5 +131,5 @@ export function createTraffic() {
     fill();
     return reward;
   }
-  return { rows, step, reset };
+  return { rows, step, reset, hint };
 }
