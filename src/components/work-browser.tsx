@@ -23,7 +23,8 @@ export function WorkBrowser({ roles, locale }: { roles: Role[]; locale: Locale }
   const activeRole = roles[activeIndex];
   const employerIndex = useRef<HTMLOListElement>(null);
   const roleDetails = useRef<HTMLElement>(null);
-  usePanelEntrance(roleDetails, activeRole?.id);
+  const marker = useRef<HTMLSpanElement>(null);
+  usePanelEntrance(roleDetails, activeRole?.id, .22, marker);
 
   if (!activeRole) return null;
 
@@ -55,6 +56,7 @@ export function WorkBrowser({ roles, locale }: { roles: Role[]; locale: Locale }
               aria-controls="work-role-details"
               onClick={() => selectRole(index)}
             >
+              <span className={styles.employerMarker} ref={activeRole.id === id ? marker : undefined} aria-hidden="true" />
               {logo && <Image className={styles.companyLogo} src={logo} alt="" width={40} height={40} loading="lazy" unoptimized />}
               <span className={styles.employerText}>
                 <strong><bdi>{company}</bdi></strong>

@@ -1,5 +1,6 @@
 /** Content exports only. Import individual files to keep client bundles small. */
 export { default as profile } from "./profile.json";
+export { default as roles } from "./roles.json";
 export { default as cv } from "./cv.json";
 export { default as projects } from "./projects.json";
 export { default as skills } from "./skills.json";

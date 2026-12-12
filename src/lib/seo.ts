@@ -8,6 +8,7 @@ import { site } from "@/config/site";
 import { labels } from "@/lib/labels";
 import { locales, portfolioPath, type Locale } from "@/lib/locale";
 import { portfolioProfile } from "@/lib/portfolio-profile";
+import { portfolioRoles } from "@/lib/portfolio-roles";
 import { projectCover, type Project } from "@/lib/portfolio-work";
 
 export const shareImage = { url: "/opengraph-image.png", type: "image/png", width: 1200, height: 630 };
@@ -20,8 +21,6 @@ const arabicEducation: Record<string, { institution: string }> = arabic.educatio
 export const baseMetadata: Metadata = {
   metadataBase: site.url,
   icons: { icon: { url: "/favicon.png", sizes: "128x128", type: "image/png" } },
-  authors: [{ name: site.name, url: profile.contacts.github }],
-  creator: site.name,
   robots: site.indexable
     ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } }
     : { index: false, follow: false },
@@ -36,8 +35,10 @@ export function languageAlternates(slug?: string) {
 const socialLocales = { en: "en_US", ar: "ar_EG" };
 
 function profileTitle(locale: Locale, person: ReturnType<typeof portfolioProfile>) {
-  const at = locale === "ar" ? "في" : "at";
-  return `${person.localName} | ${person.localTitle} ${at} ${person.current_company.name}`;
+  const { localName, localTitle, current_company, location } = person;
+  return locale === "ar"
+    ? `${localName} | ${localTitle} في ${current_company.name}، ${location.city}`
+    : `${localName} | ${localTitle} at ${current_company.name}, ${location.city}`;
 }
 
 export function portfolioMetadata(locale: Locale, project?: Project): Metadata {
@@ -63,6 +64,8 @@ export function portfolioMetadata(locale: Locale, project?: Project): Metadata {
   return {
     title,
     description,
+    authors: [{ name: person.localName, url: languageAlternates()[locale] }],
+    creator: person.localName,
     alternates: { canonical: url, languages },
     openGraph: {
       type: "website",
@@ -82,11 +85,12 @@ export function homepageJsonLd(locale: Locale) {
   const person = portfolioProfile(locale);
   const arabicPerson = portfolioProfile("ar");
   const url = languageAlternates()[locale];
+  const roles = portfolioRoles(locale);
 
   return {
     "@context": "https://schema.org",
     "@graph": [
-      ...(locale === "en" ? [{
+      {
         "@type": "WebSite",
         "@id": websiteId,
         url: site.url.href,
@@ -94,7 +98,7 @@ export function homepageJsonLd(locale: Locale) {
         alternateName: [`${site.name} Portfolio`, arabicPerson.localName, site.url.hostname],
         inLanguage: locales,
         publisher: { "@id": personId },
-      }] : []),
+      },
       {
         "@type": "ProfilePage",
         "@id": `${url}#profile`,
@@ -105,6 +109,19 @@ export function homepageJsonLd(locale: Locale) {
         dateModified: profile.updated_at,
         primaryImageOfPage: { "@type": "ImageObject", url: profilePortraitUrl, caption: person.portrait_alt },
         isPartOf: { "@id": websiteId },
+        hasPart: {
+          "@type": "WebPageElement",
+          "@id": `${url}#roles`,
+          name: roles.heading,
+          inLanguage: locale,
+          mainEntity: {
+            "@type": "ItemList",
+            name: roles.heading,
+            itemListElement: roles.groups.flatMap(({ items }) => items).map(({ title }, index) => ({
+              "@type": "ListItem", position: index + 1, name: title,
+            })),
+          },
+        },
         mainEntity: {
           "@type": "Person",
           "@id": personId,
@@ -114,6 +131,7 @@ export function homepageJsonLd(locale: Locale) {
           url: site.url.href,
           image: profilePortraitUrl,
           jobTitle: person.localTitle,
+          knowsLanguage: person.languages.map(({ name }) => name),
           sameAs: [profile.contacts.github, profile.contacts.linkedin],
           homeLocation: {
             "@type": "City",
@@ -139,6 +157,8 @@ export function homepageJsonLd(locale: Locale) {
 
 export function caseStudyJsonLd(locale: Locale, project: Project) {
   const url = languageAlternates(project.id)[locale];
+  const home = languageAlternates()[locale];
+  const author = portfolioProfile(locale);
   const breadcrumbsId = `${url}#breadcrumbs`;
   const cover = projectCover(project);
 
@@ -156,14 +176,15 @@ export function caseStudyJsonLd(locale: Locale, project: Project) {
           primaryImageOfPage: { "@type": "ImageObject", url: new URL(cover.path, site.url).href, caption: cover.caption },
         } : {}),
         isPartOf: { "@id": websiteId },
-        author: { "@type": "Person", "@id": personId, name: site.name, url: site.url.href },
+        author: { "@type": "Person", "@id": personId, name: author.localName, url: home },
+        ...(project.skills.length ? { mentions: project.skills.map((name) => ({ "@type": "Thing", name })) } : {}),
         breadcrumb: { "@id": breadcrumbsId },
       },
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbsId,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: labels[locale].nav.projects, item: `${languageAlternates()[locale]}#projects` },
+          { "@type": "ListItem", position: 1, name: labels[locale].nav.projects, item: `${home}#projects` },
           { "@type": "ListItem", position: 2, name: project.name, item: url },
         ],
       },

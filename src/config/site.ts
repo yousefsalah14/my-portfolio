@@ -1,7 +1,7 @@
 import profile from "@data/profile.json";
 
 const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const url = new URL(configuredUrl || "https://yousefsalah.com");
+const url = new URL(configuredUrl || profile.contacts.portfolio);
 
 if (url.protocol !== "https:" || url.href !== `${url.origin}/`) {
   throw new Error("NEXT_PUBLIC_SITE_URL must be the canonical HTTPS origin.");

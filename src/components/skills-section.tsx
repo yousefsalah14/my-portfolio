@@ -20,9 +20,9 @@ const groups = categories.skills.map(({ id, label }) => ({
 
 function SkillGrid({ items, label, preview = false }: { items: typeof skills.items; label: string; preview?: boolean }) {
   return (
-    <ul className={styles.list} aria-label={label} role="list">
-      {items.map(({ id, name, icon }, index) => (
-        <li className={styles.skill} key={id} data-reveal={preview ? "tile" : undefined} data-reveal-order={preview ? index : undefined}>
+    <ul className={styles.list} data-reveal={preview ? "copy" : undefined} aria-label={label} role="list">
+      {items.map(({ id, name, icon }) => (
+        <li className={styles.skill} key={id}>
           <SkillIcon id={id} icon={icon?.path ?? null} size={84} />
           <span lang="en" dir="ltr">{name}</span>
         </li>

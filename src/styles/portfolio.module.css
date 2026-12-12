@@ -1,8 +1,7 @@
 .site {
   --header-height: 4.25rem;
-  --opening-count-duration: 700ms;
-  --opening-hold: 800ms;
-  --opening-exit: 200ms;
+  --drive-size: clamp(3rem, 5vw, 3.75rem);
+  --drive-inset: clamp(.75rem, 1.2vw, 1.5rem);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -140,11 +139,14 @@
   display: grid;
 }
 
-.navLink {
-  color: var(--color-muted);
+.header .navLink[aria-current="location"] {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: .45em;
 }
 
 .navLink {
+  color: var(--color-muted);
   min-inline-size: 2.75rem;
 }
 
@@ -167,6 +169,8 @@
   inset-block-start: calc(100% - .2rem);
   inset-inline-end: 0;
   width: min(16rem, 100%);
+  max-block-size: calc(100dvh - var(--header-height));
+  overflow-y: auto;
   display: grid;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
@@ -211,32 +215,25 @@
 }
 
 .circuit::before {
-  --ring-size: clamp(30rem, 73vw, 72rem);
+  --ring-size: clamp(32rem, 57vw, 59rem);
   top: var(--ring-center);
-  inset-inline-end: -9rem;
   width: var(--ring-size);
   aspect-ratio: 1;
   transform: translateY(-50%);
-  border: 1px dashed var(--color-ring-teal);
   border-radius: 50%;
-  background: radial-gradient(circle,
-    transparent 27%, var(--color-ring-stone) 27.1% 27.3%, transparent 27.4% 31%,
-    var(--color-ring-teal) 31.1% 31.6%, transparent 31.7% 36.8%,
-    var(--color-ring-copper) 37% 37.2%, transparent 37.3% 41.7%,
-    var(--color-ring-teal) 41.8% 42.3%, transparent 42.4% 46.2%,
-    var(--color-ring-stone) 46.3% 46.5%, transparent 46.6% 50.8%,
-    var(--color-ring-teal) 51% 51.25%, transparent 51.4% 59.1%,
-    var(--color-ring-stone) 59.2% 59.5%, transparent 59.6% 64.3%,
-    var(--color-ring-teal) 64.4% 64.7%, transparent 64.8%);
-  mask-image: conic-gradient(from 16deg, transparent 16deg, #000 29deg 118deg, transparent 124deg 139deg, #000 145deg 310deg, transparent 325deg);
-  opacity: .4;
+  background:
+    radial-gradient(circle at 19% 49%, var(--color-accent-hover) 2px, transparent 3px),
+    radial-gradient(circle at 77% 20%, var(--color-accent-hover) 2px, transparent 3px),
+    radial-gradient(circle at 27% 69%, var(--color-accent-hover) 1px, transparent 2px),
+    repeating-radial-gradient(circle, transparent 0 11%, var(--color-portrait-line) 11% calc(11% + 1px), transparent calc(11% + 1px) 12%);
+  opacity: .68;
 }
 
 .circuit::after {
   inset: 0;
   background: radial-gradient(circle at 1px 1px, var(--color-ring-stone) 1px, transparent 1.25px) 0 0 / 11px 11px;
   mask-image: radial-gradient(ellipse at calc(50% + 19% * var(--reading-direction)) 51%, #000 8%, transparent 79%);
-  opacity: .34;
+  opacity: .19;
 }
 
 .hero {
@@ -252,18 +249,30 @@
 
 .title {
   grid-area: title;
+  position: relative;
   margin: 0;
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
-  font: 900 clamp(3.25rem, 14.5vw, 6rem) / .9 var(--font-wordmark);
-  letter-spacing: -.011em;
+  font: 900 20.4cqw / .89 var(--font-wordmark);
+  letter-spacing: -.003em;
   text-wrap: balance;
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  width: 6%;
+  height: 2px;
+  background: var(--color-accent);
 }
 
 .titleText {
   display: block;
   overflow: clip;
-  margin-block: -.12em;
+  margin: -.12em 0;
+  font: inherit;
   padding-block: .12em;
   text-align: var(--inline-start-edge);
 }
@@ -325,12 +334,6 @@
   margin: 0;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
 .details dt {
   color: var(--color-muted);
 }
@@ -341,15 +344,12 @@
 }
 
 .cvLink,
-.whatsappLink,
-.downloadLink {
+.actions :where(a) {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  justify-content: center;
   gap: var(--space-2);
-  padding: .35rem clamp(.6rem, 1.35vw, .875rem);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-small);
   font-weight: 650;
   line-height: 1.3;
   text-decoration: none;
@@ -357,42 +357,182 @@
 
 .cvLink {
   display: none;
-  justify-content: center;
+  min-height: 2.75rem;
+  padding: .35rem clamp(.6rem, 1.35vw, .875rem);
+  border-color: color-mix(in srgb, var(--color-accent) 64%, var(--color-border));
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg));
   white-space: nowrap;
 }
 
-.whatsappLink,
-.downloadLink {
-  flex: 1 1 0;
-  min-width: max-content;
-  justify-content: space-between;
+.actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: .625rem;
 }
 
-.whatsappLink {
-  border-color: var(--color-accent);
-  color: var(--color-on-accent);
-  background: var(--color-accent);
+.actions :where(a) {
+  min-height: 3.125rem;
+  padding: .625rem var(--space-2);
+  border-radius: .5rem;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
-.cvLink,
-.downloadLink {
-  border-color: color-mix(in srgb, var(--color-accent) 64%, var(--color-border));
-  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg));
-  color: var(--color-text);
+.actions .actionIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 2;
 }
 
 .cvLink .actionIcon,
-.downloadLink .actionIcon {
+.actions .actionIcon {
   color: var(--color-accent-hover);
 }
 
-.whatsappLink:focus-visible {
+.projectsLink,
+.driveAction {
+  grid-column: 1 / -1;
+}
+
+.projectsLink {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.projectsLink .actionIcon {
+  color: inherit;
+}
+
+@container (width < 23rem) {
+  .actions:lang(ar) {
+    grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+  }
+
+  .actions a:lang(ar) {
+    padding-inline: .25rem;
+    gap: .25rem;
+  }
+}
+
+@container (width < 18rem) {
+  .actions,
+  .actions:lang(ar) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.driveAction {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--color-ring-teal);
+  background: var(--color-track);
+}
+
+.driveCar {
+  display: flex;
+  flex: none;
+  width: 2.125rem;
+  color: var(--color-accent-hover);
+}
+
+.driveCar svg {
+  width: 100%;
+  height: auto;
+}
+
+@container (width >= 26rem) {
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+}
+
+@container (28rem <= width < 30rem) {
+  .actions a {
+    padding-inline: .25rem;
+    gap: .25rem;
+  }
+}
+
+@container (width >= 28rem) {
+  .actions {
+    max-inline-size: 34rem;
+  }
+
+  .actions:has(.whatsappLink) {
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .projectsLink {
+    grid-column: auto;
+  }
+}
+
+.driveLink {
+  position: fixed;
+  z-index: 3;
+  right: calc(var(--drive-inset) + env(safe-area-inset-right));
+  bottom: calc(var(--drive-inset) + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: var(--drive-size);
+  height: var(--drive-size);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent-hover);
+  background: var(--color-inset);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 15%, transparent), var(--shadow-card);
+}
+
+.driveLink .driveCar {
+  width: 74%;
+}
+
+.driveLink:is(:focus-visible, :hover) {
+  border-color: var(--color-accent-hover);
+  background: var(--color-track);
+}
+
+/* Reserve the corner for Drive even on the right-to-left homepage. */
+@media (width < 70rem) {
+  .headerInner:has(.driveLink) {
+    padding-right: calc(var(--drive-size) + var(--space-2));
+  }
+
+  .driveLink {
+    right: var(--gutter);
+    top: calc((var(--header-height) - var(--drive-size)) / 2);
+    bottom: auto;
+  }
+
+  .headerInner:has(.driveLink) .brand {
+    white-space: normal;
+    line-height: 1.15;
+  }
+}
+
+@media (width >= 70rem) {
+  .site:has(.driveLink) .footerBottom {
+    padding-right: calc(var(--drive-size) + var(--drive-inset) + env(safe-area-inset-right));
+  }
+}
+
+.projectsLink:focus-visible {
   background: var(--color-accent-hover);
 }
 
 .cvLink:focus-visible,
-.downloadLink:focus-visible {
+.actions a:focus-visible {
   border-color: var(--color-accent-hover);
+}
+
+.actions a:active,
+.driveLink:active {
+  opacity: .8;
 }
 
 .greeting {
@@ -414,7 +554,7 @@
   z-index: 2;
   justify-self: end;
   width: 100%;
-  max-width: 15rem;
+  max-width: 11rem;
   margin: clamp(1.9rem, 10cqw, 4.4rem) 0 0;
 }
 
@@ -426,9 +566,9 @@
   min-height: 2.75rem;
   padding: .625rem;
   border: 1px solid var(--color-bubble-border);
-  border-radius: var(--radius-small);
-  background: #fff;
-  color: #282828;
+  border-radius: .5rem;
+  background: var(--color-inset);
+  color: var(--color-text);
   font-size: var(--text-body);
   line-height: 1.38;
   list-style: none;
@@ -453,23 +593,13 @@
   transform: rotate(calc(45deg * var(--reading-direction)));
 }
 
-.greetingWord {
-  display: inline-block;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
 .bubblePrompt {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: .25rem;
-  color: #065e54;
+  color: var(--color-accent-hover);
   font-weight: 650;
-}
-
-.greetingGuide[open] .bubbleMessage {
-  display: none;
 }
 
 .greetingGuide[open] .bubblePrompt svg {
@@ -566,8 +696,12 @@
   position: absolute;
   top: 0;
   left: 0;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+}
+
+.spriteTexture img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .greetLabel {
@@ -645,12 +779,12 @@
     background: var(--color-surface-raised);
   }
 
-  .whatsappLink:hover {
+  .projectsLink:hover {
     background: var(--color-accent-hover);
   }
 
   .cvLink:hover,
-  .downloadLink:hover {
+  .actions a:not(.projectsLink):hover {
     border-color: var(--color-accent-hover);
     background: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg));
   }
@@ -670,11 +804,11 @@
   }
 
   .greeting {
-    --character-width: clamp(15.75rem, 42vw, 19rem);
+    --character-width: clamp(13.75rem, 44vw, 17rem);
     --character-center: calc(50% + 23% * var(--reading-direction));
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 0;
-    min-height: 21rem;
+    min-height: 20.5rem;
     padding-block: var(--space-3) var(--space-2);
     border: 1px solid color-mix(in srgb, var(--color-ring-teal) 65%, var(--color-border));
     border-radius: var(--radius-medium);
@@ -691,21 +825,21 @@
       repeating-radial-gradient(circle at var(--character-center) 50%, transparent 0 28px, var(--color-ring-teal) 29px 30px, transparent 31px 39px),
       radial-gradient(circle at 1px 1px, var(--color-ring-stone) 1px, transparent 1.2px) 0 0 / 11px 11px;
     mask-image: radial-gradient(ellipse at var(--character-center) 50%, #000 12%, transparent 76%);
-    opacity: .44;
+    opacity: .29;
     pointer-events: none;
   }
 
   .greetingGuide {
     grid-area: 1 / 1;
-    width: calc(100% - var(--space-4));
-    margin-block-start: var(--space-1);
+    width: min(9.5rem, 100% - .375rem);
+    margin-block-start: var(--space-2);
     margin-inline-start: var(--space-4);
     justify-self: start;
   }
 
   .characterButton {
     grid-area: 1 / 2;
-    width: min(120%, var(--character-width));
+    width: min(108%, var(--character-width));
     align-self: end;
     outline-offset: -4px;
   }
@@ -735,12 +869,6 @@
   .actions {
     grid-area: actions;
   }
-
-  .whatsappLink,
-  .downloadLink {
-    min-height: 3.125rem;
-    border-radius: var(--radius-small);
-  }
 }
 
 @media (min-width: 43rem) {
@@ -749,8 +877,7 @@
   }
 
   .title {
-    font-size: clamp(5rem, 19.75cqw, 18rem);
-    line-height: .77;
+    line-height: .82;
     overflow-wrap: anywhere;
   }
 
@@ -773,27 +900,32 @@
   }
 
   .info {
+    container-type: inline-size;
     align-self: start;
-    margin-block-start: var(--space-3);
+    gap: clamp(1rem, 3.5vh, 2.25rem);
+    margin-block-start: clamp(1rem, 3vh, 2rem);
+  }
+
+  .details {
     max-width: 25rem;
   }
 
   .greeting {
-    --character-width: clamp(13rem, 41svh, 24rem);
+    --character-width: clamp(13rem, 39svh, 23rem);
     align-self: end;
-    margin-inline-end: calc(-1 * min(var(--gutter) - var(--space-2), 3.75rem));
+    margin-inline-end: min(2vw, 2rem);
   }
 
   .greetingGuide {
-    margin-inline-end: -1rem;
+    margin-inline-end: -2rem;
   }
 
   .circuit {
-    --ring-center: 41%;
+    --ring-center: 35%;
   }
 
   .circuit::before {
-    inset-inline-end: calc((100% - min(100% - var(--gutter) * 2, var(--content-max))) / 2 + 8rem - var(--ring-size) / 2);
+    inset-inline-end: calc((100% - min(100% - var(--gutter) * 2, var(--content-max))) / 2 + min(15vw, 14rem) - var(--ring-size) / 2);
   }
 
   .footer {
@@ -833,7 +965,7 @@
   }
 
   .characterButton {
-    width: min(126%, var(--character-width));
+    width: min(117%, var(--character-width));
   }
 
   .greetingGuide {
@@ -841,7 +973,12 @@
   }
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 70rem) {
+  .info {
+    grid-column: 1 / -1;
+    width: min(58%, 49rem);
+  }
+
   .headerNav {
     display: flex;
     flex-wrap: wrap;
@@ -864,6 +1001,11 @@
 }
 
 @media (width < 25rem) {
+  .bubble {
+    padding-inline: .4375rem;
+    letter-spacing: -.01em;
+  }
+
   .headerInner {
     column-gap: .375rem;
   }
@@ -883,47 +1025,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero {
-    --hero-entrance: calc(var(--opening-hold) + 110ms);
+  .actions .actionIcon {
+    transition: transform var(--duration-base) var(--ease-out);
   }
 
-  .role,
-  .headline,
-  .details,
-  .actions {
-    animation: heroCopyIn 440ms var(--ease-out) calc(var(--hero-entrance) + var(--entrance-lag, 40ms)) backwards;
+  .projectsLink:is(:hover, :focus-visible) .actionIcon,
+  .downloadLink:is(:hover, :focus-visible) .actionIcon {
+    transform: translateY(2px);
   }
 
-  .headline {
-    --entrance-lag: 90ms;
+  .whatsappLink:is(:hover, :focus-visible) .actionIcon {
+    transform: rotate(-10deg);
   }
 
-  .details {
-    --entrance-lag: 135ms;
-  }
-
-  .actions {
-    --entrance-lag: 175ms;
-  }
-
-  .bubbleMessage[data-visible="true"] .greetingWord {
-    animation: greetingWordIn 220ms var(--ease-out) both;
-  }
-
-  .greeting[data-paused="true"] .greetingWord {
-    animation-play-state: paused;
-  }
-
-  .greeting[data-entering="true"] .animatedSprite {
-    transform: translateX(27%);
-  }
-
-  .greeting[data-entering="true"] .restSprite,
   .greeting[data-animated="true"] .restSprite {
     visibility: hidden;
   }
 
-  .greeting[data-entering="true"] .animatedSprite,
   .greeting[data-animated="true"] .animatedSprite {
     visibility: visible;
   }
@@ -943,17 +1061,7 @@
   }
 }
 
-@keyframes heroCopyIn {
-  from { opacity: .72; transform: translateY(.5rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes pageProgress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-
-@keyframes greetingWordIn {
-  from { opacity: 0; transform: translateY(.18em); }
-  to { opacity: 1; transform: translateY(0); }
 }

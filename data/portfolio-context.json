@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-12",
   "content_language": "en",
   "project": "Yousef Salah professional portfolio",
   "status": "homepage-preview",
@@ -14,12 +14,14 @@
       "Mobile-first hero, header and footer",
       "Opening count, staggered hero entrance and animated pixel-character greeting",
       "About & Work section with an employer picker, education and volunteering",
+      "Roles in software engineering, teaching and competition leadership",
       "Evaaz program roles and sourced results, education and volunteering icons, and the Elsewedy gallery popup",
       "Services and a filterable project grid with a gallery view and shareable case studies",
       "Skills section with large transparent logos and a brief fade on scroll",
       "Testimonials gallery below Skills with a featured video, attributed quotes and an author picker",
-      "GSAP hero, scroll-linked headings, text and card reveals, and count-up statistics. Framer Motion panel and preview changes.",
-      "Contact section with featured email and WhatsApp links, profile links, and a suited pixel portrait"
+      "GSAP wordmark, gallery transitions, one-time section and media reveals, and count-up statistics. Framer Motion panel changes.",
+      "Contact section with featured email and WhatsApp links, profile links, and a suited pixel portrait",
+      "Optional Yousef Portfolio Map on dedicated English and Arabic drive routes with Three.js and localized station introductions"
     ],
     "do_not_implement_now": [
       "Other portfolio content sections",
@@ -29,6 +31,7 @@
   },
   "navigation": [
     { "id": "about", "label": "About & Work", "title": "About & Work", "upcoming": false },
+    { "id": "roles", "label": "Roles", "title": "Roles I Can Take On", "upcoming": false },
     { "id": "services", "label": "Services", "title": "Services", "upcoming": false },
     { "id": "projects", "label": "Projects", "title": "Projects", "upcoming": false },
     { "id": "skills", "label": "Skills", "title": "Skills", "upcoming": false },
@@ -40,7 +43,7 @@
       "name": "Hon Tran v2",
       "url": "https://www.hontran.dev/v2",
       "applies_to": "homepage",
-      "intent": "Use a short introduction, compact technical metadata and a quiet technical backdrop. Center the brief opening count and let the animated Yousef Salah wordmark close the hero at every width. On phones, frame the character and profile details together above the contact buttons."
+      "intent": "Use a short introduction, compact technical metadata and a quiet technical backdrop. Show a brief non-blocking full-screen opening count and let the animated Yousef Salah wordmark close the hero at every width. On phones, frame the character and profile details together above the contact buttons."
     },
     "secondary_reference": {
       "name": "Aristide Benoist",
@@ -67,10 +70,13 @@
       "asset": "/images/character/yousef-pixel-4x6.png",
       "avatar": "/images/character/yousef-suit-avatar.webp",
       "sharePortrait": "/images/character/yousef-suit-share.png",
+      "compactPortrait": "/images/character/yousef-suit-448.webp",
       "contact": "/images/character/yousef-contact-suit.webp",
       "greeting": {
         "image": "/images/character/yousef-pixel-4x6-hq.webp",
-        "message": "Hi, I’m Yousef Salah, a full-stack developer.",
+        "compactImage": "/images/character/yousef-pixel-4x6-320.webp",
+        "message": "Hi, I’m Yousef!",
+        "waveSheet": "/images/character/yousef-wave.webp",
         "spriteSheet": "/images/character/yousef-greeting-sprites-hq.webp"
       },
       "aspect_ratio": "4:6",
@@ -103,6 +109,11 @@
         "activity-timeline.json",
         "projects.json"
       ]
+    },
+    {
+      "id": "roles",
+      "purpose": "Show prospective roles with concrete examples from engineering and education, separate from employment history.",
+      "data_files": ["roles.json", "arabic.json"]
     },
     {
       "id": "services",

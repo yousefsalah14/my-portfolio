@@ -77,7 +77,7 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
   const titleId = useId();
   const active = items[index];
   const copy = labels[locale].testimonials;
-  usePanelEntrance(preview, active.id);
+  usePanelEntrance(preview, active.id, .2);
 
   function selectTestimonial(next: number) {
     setIndex(next);
@@ -94,7 +94,7 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
   return (
     <div className={styles.gallery} data-reveal="copy">
       {items.length > 1 && (
-        <div className={styles.picker}>
+        <div className={styles.picker} data-motion-controls>
           <div className={styles.toolbar}>
             <p className={styles.position} role="status">
               {copy.position(index + 1, items.length)}<span className="sr-only">, {active.name}</span>
@@ -144,16 +144,16 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
             <span>“</span>
           </div>
         )}
-        <div className={styles.spotlightBody}>
-          {active.company && <p className={styles.company} data-panel-piece><bdi>{active.company}</bdi></p>}
-          <h3 id={titleId} data-panel-piece><bdi>{active.name}</bdi></h3>
-          {active.role && <p className={styles.role} data-panel-piece><bdi>{active.role}</bdi></p>}
+        <div className={styles.spotlightBody} data-panel-piece>
+          {active.company && <p className={styles.company}><bdi>{active.company}</bdi></p>}
+          <h3 id={titleId}><bdi>{active.name}</bdi></h3>
+          {active.role && <p className={styles.role}><bdi>{active.role}</bdi></p>}
           {active.quote && (
             <>
-              <blockquote className={styles.quote} data-panel-piece>
+              <blockquote className={styles.quote}>
                 {active.quote.split("\n\n").map((paragraph, position) => <p key={`${active.id}-${position}`}>{paragraph}</p>)}
               </blockquote>
-              {active.originalLanguage !== locale && <p className={styles.translation} data-panel-piece>{copy.translated}</p>}
+              {active.originalLanguage !== locale && <p className={styles.translation}>{copy.translated}</p>}
             </>
           )}
         </div>

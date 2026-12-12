@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-12",
   "content_language": "en",
   "person": {
     "name": "Yousef Salah Yousef",
@@ -14,24 +14,26 @@
       "email_url": "mailto:yousefsalah1242003@gmail.com",
       "phone": "+20 120 150 1922",
       "phone_url": "tel:+201201501922",
+      "portfolio": "https://yousefsalah.com/",
       "github": "https://github.com/yousefsalah14",
       "linkedin": "https://www.linkedin.com/in/yousef-salah12"
     }
   },
-  "summary": "Full Stack Developer building web applications, business dashboards, and REST APIs for travel, education, and e-commerce. Experienced in React and Next.js interfaces, Node.js, NestJS and Express backends, authentication, SQL and NoSQL data, real-time features, integrations, and production deployment.",
+  "summary": "Full Stack Developer with 2+ years of experience building React and Next.js applications and Node.js APIs in TypeScript. Built tools for Evaaz instructors to track student progress, integrated third-party APIs at StayExpo and led Evaaz’s WAICY 2025 competition team.",
   "files": {
     "pdf": "/documents/Yousef-Salah-CV.pdf",
-    "source_pdf": "data/cv/Yousef-Salah-Enhanced-CV.pdf",
-    "editable": "data/cv/Yousef-Salah-Enhanced-CV.docx",
-    "extracted_text": "data/cv/source-text.txt"
+    "source_pdf": "data/cv/Yousef-Salah-CV.pdf",
+    "editable": "data/cv/Yousef-Salah-CV.docx",
+    "extracted_text": "data/cv/Yousef-Salah-CV.txt"
   },
   "work_ids": [
     "digitas-me",
-    "stayexpo",
     "shift-up-solutions",
-    "armstrong",
+    "stayexpo",
     "evaaz",
-    "ischool"
+    "armstrong",
+    "ischool",
+    "elsewedy-electric-internship"
   ],
   "education_ids": [
     "helwan-bsc"
@@ -49,16 +51,13 @@
     "evaaz-lms",
     "evaaz-waicy",
     "bighero-landing",
-    "bighero-lms",
-    "evaaz-form",
-    "nasbiotech"
+    "bighero-lms"
   ],
   "skill_ids": [
     "javascript",
     "typescript",
+    "python",
     "sql",
-    "html5",
-    "css3",
     "react",
     "next-js",
     "tailwind-css",
@@ -87,12 +86,14 @@
     "database-indexing",
     "stripe",
     "cloudinary",
-    "input-validation",
-    "excel-exports",
+    "adobe-experience-manager",
+    "sitecore-content-hub-one",
     "git",
     "docker",
     "github-actions",
     "gitlab-ci-cd",
+    "linux",
+    "vps",
     "server-management",
     "jest",
     "playwright",
@@ -111,6 +112,14 @@
   ],
   "source_ids": [
     "enhanced-cv",
-    "user-confirmations"
+    "user-confirmations",
+    "user-confirmed-skills",
+    "elsewedy-internship-post",
+    "ieee-hsb-season-recap",
+    "verified-project-research",
+    "evaaz-waicy-2025-recap",
+    "waicy-2025-ksa-winners",
+    "waicy-2025-saudi-results",
+    "waicy-ican"
   ]
 }

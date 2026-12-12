@@ -3,11 +3,13 @@ import context from "@data/portfolio-context.json";
 import social from "@data/social-links.json";
 import { AboutWork } from "@/components/about-work";
 import { ActionIcon } from "@/components/action-icon";
+import { DriveLink } from "@/components/drive-link";
 import { NewTabLink } from "@/components/new-tab-link";
 import { PageOpening } from "@/components/page-opening";
 import { PixelGreeting } from "@/components/pixel-greeting";
 import { PortfolioMotion } from "@/components/portfolio-motion";
 import { ProjectsSection } from "@/components/projects-section";
+import { RolesSection } from "@/components/roles-section";
 import { ServicesSection } from "@/components/services-section";
 import { SiteFrame } from "@/components/site-chrome";
 import { SkillsSection } from "@/components/skills-section";
@@ -28,6 +30,8 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
 
   return (
     <SiteFrame locale={locale}>
+      <link rel="preload" as="image" href={greeting.compactImage} media="(width < 43rem)" fetchPriority="high" />
+      <link rel="preload" as="image" href={greeting.image} media="(width >= 43rem)" fetchPriority="high" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageJsonLd(locale)) }} />
       <PortfolioMotion />
       <PageOpening locale={locale} />
@@ -36,13 +40,13 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
         <div className={styles.heroFrame}>
           <div className={styles.circuit} aria-hidden="true" />
           <section className={`container ${styles.hero}`} id="hero" aria-labelledby="hero-title" tabIndex={-1}>
-            <h1 className={styles.title} id="hero-title">
-              <span className={styles.titleText} lang="en" dir="ltr" data-hero-wordmark>
+            <div className={styles.title}>
+              <h1 id="hero-title" className={styles.titleText} lang="en" dir="ltr" data-hero-wordmark>
                 {profile.display_name.split(" ").map((word, index) => (
                   <Fragment key={word}>{index > 0 && " "}<span>{word}</span></Fragment>
                 ))}
-              </span>
-            </h1>
+              </h1>
+            </div>
 
             <div className={styles.intro}>
               <p className={styles.role}><bdi>{profile.localTitle}</bdi></p>
@@ -69,19 +73,24 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
                 </div>
               </dl>
               <div className={styles.actions}>
-                {whatsapp && (
-                  <NewTabLink locale={locale} className={styles.whatsappLink} href={whatsapp.url} aria-label={copy.home.whatsapp}>
-                    <bdi lang="en">{whatsapp.label}</bdi> <ActionIcon name="external" />
-                  </NewTabLink>
-                )}
+                <a className={styles.projectsLink} href="#projects">
+                  {copy.home.viewProjects} <ActionIcon name="down" />
+                </a>
                 <a className={styles.downloadLink} href={profile.cv.pdf} download>
                   {copy.downloadCv} <ActionIcon name="download" />
                 </a>
+                {whatsapp && (
+                  <NewTabLink locale={locale} className={styles.whatsappLink} href={whatsapp.url} aria-label={copy.home.whatsapp}>
+                    <bdi lang="en">{whatsapp.label}</bdi> <ActionIcon name="whatsapp" />
+                  </NewTabLink>
+                )}
+                <DriveLink locale={locale} variant="hero" />
               </div>
             </div>
           </section>
         </div>
         <AboutWork locale={locale} />
+        <RolesSection locale={locale} />
         <ServicesSection locale={locale} />
         <ProjectsSection locale={locale} />
         <SkillsSection locale={locale} />

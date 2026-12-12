@@ -2,16 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ActionIcon } from "@/components/action-icon";
+import { pageOpeningFinished } from "@/lib/client-motion";
 import { labels } from "@/lib/labels";
 import type { Locale } from "@/lib/locale";
 import styles from "@/styles/portfolio.module.css";
 
-const wordDelayMs = 145;
-const greetingDurationMs = 5000;
 const columns = 4;
-const rows = 3;
 const standing = 8;
 const liftingHand = 9;
 const handIn = 10;
@@ -20,53 +18,33 @@ const handOut = 11;
 type Pose = readonly [time: number, frame: number, x: number];
 
 const approach: readonly Pose[] = [
-  [0, standing, 27],
-  [105, 0, 24],
-  [210, 1, 18],
-  [325, 2, 16],
-  [430, 3, 13],
-  [520, 4, 11],
-  [635, 5, 6],
-  [750, 6, 3],
-  [840, 7, 1],
-  [950, standing, 0],
-  [1100, liftingHand, 0],
-  [1200, handIn, 0],
+  [0, standing, 14], [65, 0, 13], [130, 1, 11], [195, 2, 9],
+  [260, 3, 7], [325, 4, 5], [390, 5, 3], [455, 6, 2],
+  [520, 7, 1], [585, standing, 0], [660, liftingHand, 0], [730, handIn, 0],
 ];
 
+const raiseHand: readonly Pose[] = [[0, standing, 0], [75, liftingHand, 0], [155, handIn, 0]];
 const wave: readonly Pose[] = [
-  [0, handIn, 0],
-  [110, handOut, 0],
-  [225, handIn, 0],
-  [340, handOut, 0],
-  [480, handIn, 0],
-  [610, handOut, 0],
-  [760, handIn, 0],
+  [0, handIn, 0], [110, handOut, 0], [225, handIn, 0], [340, handOut, 0], [470, handIn, 0],
 ];
-
-function framePosition(frame: number) {
-  return `translate(${-(frame % columns) * 100 / columns}%, ${-Math.floor(frame / columns) * 100 / rows}%)`;
-}
 
 type Greeting = {
   image: string;
+  compactImage: string;
   message: string;
   spriteSheet: string;
+  waveSheet: string;
   projectHref: string;
   cvHref: string;
   locale: Locale;
 };
 
-export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref, locale }: Greeting) {
+export function PixelGreeting({ image, compactImage, message, spriteSheet, waveSheet, projectHref, cvHref, locale }: Greeting) {
   const copy = labels[locale];
   const character = useRef<HTMLDivElement>(null);
   const figure = useRef<HTMLSpanElement>(null);
   const texture = useRef<HTMLSpanElement>(null);
   const [replays, setReplays] = useState(0);
-  const [greetingVisible, setGreetingVisible] = useState(false);
-  const words = locale === "ar"
-    ? message.match(/[A-Za-z]+(?: +[A-Za-z]+)*[.!?]?|\S+/g) ?? []
-    : message.trim().split(/\s+/);
 
   useEffect(() => {
     if (!character.current || !figure.current || !texture.current) return;
@@ -76,51 +54,49 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const canAnimate = typeof sprite.animate === "function" && typeof HTMLImageElement.prototype.decode === "function";
-    const opening = replays === 0 && !preference.matches
-      ? document.querySelector("[data-page-opening]")?.getAnimations?.()[0]
-      : undefined;
-    let openingDone = !opening;
+    // The last row alone contains every pose needed for the phone greeting.
+    const compact = window.matchMedia("(width < 43rem)").matches;
+    const sheetUrl = compact ? waveSheet : spriteSheet;
+    const rows = compact ? 1 : 3;
+    atlas.style.height = `${rows * 100}%`;
     let inView = !("IntersectionObserver" in window);
     let playing = false;
     let disposed = false;
-    let dismissTimer = 0;
     let animations: Animation[] = [];
-    let textureReady: Promise<boolean> | undefined;
 
     function prepareTexture() {
-      if (textureReady) return textureReady;
-
-      const backgroundImage = `url("${spriteSheet}")`;
-      if (atlas.style.backgroundImage === backgroundImage) return Promise.resolve(true);
+      const cached = atlas.firstElementChild as HTMLImageElement | null;
+      if (cached?.getAttribute("src") === sheetUrl) return Promise.resolve(true);
 
       const sheet = new window.Image();
+      sheet.alt = "";
       sheet.fetchPriority = "low";
-      sheet.src = spriteSheet;
-      textureReady = sheet.decode().then(() => {
-        if (disposed) return false;
-        atlas.style.backgroundImage = backgroundImage;
+      sheet.src = sheetUrl;
+      return sheet.decode().then(() => {
+        if (disposed || preference.matches) return false;
+        // Reuse the decoded resource, including on replay and with caching disabled.
+        atlas.replaceChildren(sheet);
         return true;
       }, () => false);
-      return textureReady;
     }
 
     function clearMotion() {
       for (const animation of animations) animation.cancel();
       animations = [];
       delete region.dataset.animated;
-      delete region.dataset.entering;
     }
 
     function revealGreeting() {
-      if (disposed) return;
-      window.clearTimeout(dismissTimer);
-      setGreetingVisible(true);
-      dismissTimer = window.setTimeout(() => setGreetingVisible(false), greetingDurationMs);
+      const bubble = region.querySelector("summary");
+      if (!bubble || disposed || preference.matches || document.hidden || !inView || bubble.matches(":focus")) return;
+      animations.push(bubble.animate(
+        [{ opacity: .55, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }],
+        { duration: 170, easing: "ease-out" },
+      ));
     }
 
     function setPaused() {
       const hidden = !inView || document.hidden;
-      region.dataset.paused = String(hidden);
       for (const animation of animations) {
         if (hidden) animation.pause();
         else if (animation.playState === "paused") animation.play();
@@ -138,33 +114,33 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
       }));
       const frames = poses.map(([time, frame]) => ({
         offset: time / duration,
-        transform: framePosition(frame),
+        transform: `translate(${-(frame % columns) * 100 / columns}%, ${compact ? 0 : -Math.floor(frame / columns) * 100 / rows}%)`,
         easing: "steps(1, end)",
       }));
 
       animations = [sprite.animate(positions, options), atlas.animate(frames, options)];
       region.dataset.animated = "true";
-      delete region.dataset.entering;
       setPaused();
       await Promise.all(animations.map((animation) => animation.finished));
     }
 
     async function play() {
-      if (!canAnimate || preference.matches) return revealGreeting();
+      if (!canAnimate || preference.matches) return;
       const ready = await prepareTexture();
+      if (replays === 0) await pageOpeningFinished();
       if (disposed || preference.matches) return;
-      if (!ready) return revealGreeting();
+      if (!ready) return;
 
       try {
-        await playPoses(approach);
+        await playPoses(compact ? raiseHand : approach);
         if (disposed || preference.matches) return;
+        const waving = playPoses(wave);
         revealGreeting();
-        await playPoses(wave);
+        await waving;
         if (!disposed) clearMotion();
       } catch {
         if (disposed || preference.matches) return;
         clearMotion();
-        revealGreeting();
       }
     }
 
@@ -173,17 +149,6 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
       setPaused();
       if (!inView || document.hidden || playing) return;
 
-      if (!openingDone) {
-        if (canAnimate && !preference.matches) {
-          void prepareTexture().then((ready) => {
-            if (ready && !disposed && !openingDone && !preference.matches) {
-              region.dataset.entering = "true";
-            }
-          });
-        }
-        return;
-      }
-
       playing = true;
       void play();
     }
@@ -191,8 +156,7 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
     function motionChanged() {
       if (!preference.matches) return;
       clearMotion();
-      if (playing) revealGreeting();
-      else update();
+      playing = true;
     }
 
     const observer = "IntersectionObserver" in window
@@ -207,23 +171,14 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
     document.addEventListener("visibilitychange", update);
     update();
 
-    if (opening) {
-      const finishOpening = () => {
-        openingDone = true;
-        update();
-      };
-      void opening.finished.then(finishOpening, finishOpening);
-    }
-
     return () => {
       disposed = true;
       clearMotion();
       observer?.disconnect();
       preference.removeEventListener("change", motionChanged);
       document.removeEventListener("visibilitychange", update);
-      window.clearTimeout(dismissTimer);
     };
-  }, [replays, spriteSheet]);
+  }, [replays, spriteSheet, waveSheet]);
 
   return (
     <div ref={character} className={styles.greeting} data-greeting data-greeted={replays > 0}>
@@ -237,15 +192,7 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
         }}
       >
         <summary className={styles.bubble}>
-          <span key={replays} className={styles.bubbleMessage} data-visible={greetingVisible} aria-hidden="true">
-            {greetingVisible ? words.map((word, index) => (
-              <Fragment key={index}>
-                <bdi className={styles.greetingWord} style={{ animationDelay: `${index * wordDelayMs}ms` }}>
-                  {word}
-                </bdi>{" "}
-              </Fragment>
-            )) : copy.home.hello}
-          </span>
+          <span>{message}</span>
           <span className={styles.bubblePrompt}>{copy.home.explore} <ActionIcon name="chevron" size={16} /></span>
         </summary>
         <ul className={styles.guideChoices} aria-label={copy.home.shortcuts} role="list">
@@ -262,36 +209,33 @@ export function PixelGreeting({ image, message, spriteSheet, projectHref, cvHref
         type="button"
         className={styles.characterButton}
         aria-label={copy.home.sayHelloLabel}
-        onClick={() => {
-          setGreetingVisible(false);
-          setReplays((count) => count + 1);
-        }}
+        onClick={() => setReplays((count) => count + 1)}
       >
         <span className={styles.sprite} aria-hidden="true">
-          <Image
-            className={styles.restSprite}
-            src={image}
-            alt=""
-            width={768}
-            height={1152}
-            loading="eager"
-            fetchPriority="high"
-            unoptimized
-          />
+          <picture>
+            <source media="(width < 43rem)" srcSet={compactImage} />
+            <Image
+              className={styles.restSprite}
+              src={image}
+              alt=""
+              width={768}
+              height={1152}
+              loading="eager"
+              fetchPriority="high"
+              unoptimized
+            />
+          </picture>
           <span ref={figure} className={styles.animatedSprite}>
             {/* The sheet is requested when the character enters the viewport. */}
             <span
               ref={texture}
               className={styles.spriteTexture}
-              style={{ width: `${columns * 100}%`, height: `${rows * 100}%`, transform: framePosition(standing) }}
+              style={{ width: `${columns * 100}%` }}
             />
           </span>
         </span>
         <span className={styles.greetLabel}>{copy.home.sayHello} <ActionIcon name="replay" /></span>
       </button>
-      <span className="sr-only" role="status">
-        {greetingVisible && message}
-      </span>
     </div>
   );
 }

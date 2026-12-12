@@ -2,8 +2,11 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .screen {
+    --opening-count-duration: 700ms;
+    --opening-hold: calc(var(--opening-count-duration) + 100ms);
+    --opening-exit: 200ms;
     position: fixed;
     z-index: 10;
     inset: 0;

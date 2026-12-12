@@ -76,7 +76,7 @@ for (const file of files) {
     await walk(document, name);
   } catch (error) { fail(`${name}: ${error.message}`); }
 }
-const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context', 'arabic'];
+const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context', 'arabic', 'roles'];
 for (const name of required) if (!documents.has(`data/${name}.json`)) fail(`Required data/${name}.json is missing or invalid`);
 const get = (name) => documents.get(`data/${name}.json`);
 const projectItems = get('projects')?.items ?? [];
@@ -107,7 +107,7 @@ function checkReferences(value, label) {
       if (['project_ids', 'selected_project_ids'].includes(key) && Array.isArray(child)) {
         child.forEach((id) => { if (!projectIds.has(id)) fail(`${label}.${key}: unknown project ${id}`); });
       }
-      if (key === 'preview_skill_ids' && Array.isArray(child)) {
+      if (['preview_skill_ids', 'skill_ids'].includes(key) && Array.isArray(child)) {
         child.forEach((id) => { if (!skillIds.has(id)) fail(`${label}.${key}: unknown skill ${id}`); });
       }
       if (key === 'source_ids' && Array.isArray(child)) {
@@ -179,6 +179,11 @@ for (const testimonial of get('testimonials')?.items ?? []) {
 for (const section of get('portfolio-context')?.planned_sections ?? []) {
   for (const file of section.data_files ?? []) if (!documents.has(`data/${file}`)) fail(`Context section ${section.id}: missing ${file}`);
 }
+for (const { id } of get('portfolio-context')?.navigation ?? []) {
+  if (!isText(get('drive')?.en?.[id]) || !hasArabicText(get('drive')?.ar?.[id])) {
+    fail(`Drive station ${id} needs a character introduction in both languages`);
+  }
+}
 
 function checkTranslation(source, translated, label) {
   const valid = Array.isArray(source)
@@ -192,6 +197,16 @@ function checkTranslatedFields(source, translation, fields, label) {
 }
 
 if (!isText(get('profile')?.seo_description)) fail('profile.seo_description: English description required');
+const profile = get('profile');
+const cv = get('cv');
+if (cv && profile) {
+  if (!isText(profile.contacts?.portfolio) || cv.person?.contacts?.portfolio !== profile.contacts.portfolio) {
+    fail('CV and profile must use the same portfolio URL');
+  }
+  if (profile.cv?.pdf !== cv.files?.pdf || profile.cv?.editable_source !== cv.files?.editable) {
+    fail('CV and profile document paths must match');
+  }
+}
 const portrait = get('profile')?.portrait;
 if (!/^\/(?!\/).+/.test(portrait?.path ?? '') || ![portrait?.width, portrait?.height].every((value) => Number.isInteger(value) && value > 0)) {
   fail('profile.portrait: a local image with positive dimensions is required');
@@ -231,6 +246,28 @@ if (arabic) {
   checkTranslatedFields(services, arabic.services, ['label', 'intro'], 'services');
   for (const item of services?.items ?? []) {
     checkTranslatedFields(item, arabic.services?.items?.[item.id], ['title', 'summary', 'deliverables'], `services.${item.id}`);
+  }
+
+  const opportunities = get('roles');
+  const translated = arabic.roles;
+  for (const key of ['heading', 'contact']) {
+    if (!isText(opportunities?.[key]) || !hasArabicText(translated?.[key])) fail(`roles.${key}: English and Arabic text required`);
+  }
+  const roleIds = new Set();
+  if (!opportunities?.groups?.length) fail('roles: missing groups');
+  for (const group of opportunities?.groups ?? []) {
+    if (!isText(group.label) || !hasArabicText(translated?.groups?.[group.id]) || !group.items?.length) {
+      fail(`roles.${group.id}: group needs translated labels and at least one role`);
+    }
+    for (const item of group.items ?? []) {
+      if (roleIds.has(item.id)) fail(`roles: duplicate role ${item.id}`);
+      roleIds.add(item.id);
+      for (const key of ['title', 'summary']) {
+        if (!isText(item[key]) || !hasArabicText(translated?.items?.[item.id]?.[key])) {
+          fail(`roles.${item.id}.${key}: English and Arabic text required`);
+        }
+      }
+    }
   }
 
   const activities = get('activity-timeline')?.items ?? [];

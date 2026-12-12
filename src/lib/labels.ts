@@ -3,6 +3,7 @@ import type { Locale } from "@/lib/locale";
 const english = {
   nav: {
     about: "About & Work",
+    roles: "Roles",
     services: "Services",
     projects: "Projects",
     skills: "Skills",
@@ -29,7 +30,9 @@ const english = {
     currentlyAt: "Currently at",
     whatsapp: "Contact Yousef on WhatsApp",
     loading: "Loading",
-    hello: "Hi!",
+    viewProjects: "View projects",
+    drive: "Drive my portfolio",
+    interactive: "Interactive portfolio",
     explore: "Explore",
     shortcuts: "Portfolio shortcuts",
     showProject: "Show me a project",
@@ -150,6 +153,7 @@ export const labels = {
   ar: {
     nav: {
       about: "نبذة وخبرات",
+      roles: "الأدوار",
       services: "الخدمات",
       projects: "المشاريع",
       skills: "المهارات",
@@ -172,11 +176,13 @@ export const labels = {
     liveSite: "زيارة الموقع",
     contribution: "مساهمتي في المشروع",
     home: {
+      drive: "جولة بالسيارة",
+      interactive: "المعرض التفاعلي",
       basedIn: "أقيم في",
       currentlyAt: "أعمل حاليًا لدى",
       whatsapp: "تواصل مع يوسف عبر WhatsApp",
       loading: "جارٍ التحميل",
-      hello: "أهلًا!",
+      viewProjects: "عرض المشاريع",
       explore: "استكشف",
       shortcuts: "اختصارات الموقع",
       showProject: "استكشف أحد مشاريعي",

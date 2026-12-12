@@ -1,35 +1,32 @@
 "use client";
 
 import { useEffect } from "react";
-import { loadFramerMotion, loadGsap, loadGsapScroll, motionPreference } from "@/lib/client-motion";
+import { motion } from "@/config/motion";
+import { loadFramerMotion, loadGsap, motionPreference, pageOpeningFinished } from "@/lib/client-motion";
 
 type Gsap = typeof import("gsap").gsap;
-type ScrollTrigger = typeof import("gsap/ScrollTrigger").ScrollTrigger;
 
 const wideQuery = "(min-width: 56rem)";
 const clearStyles = "transform,opacity";
-const revealSelector = '[data-reveal]:not([data-reveal="heading"]), [data-scroll-media], [data-count-group], [data-hero-wordmark]';
+const revealSelector = '[data-reveal]:not([data-reveal="heading"]), [data-scroll-media], [data-count-group], [data-hero-wordmark], [data-scroll-heading], [data-section-rule]';
 
 function revealWordmark(gsap: Gsap, element: HTMLElement, wide: boolean) {
-  const opening = document.querySelector<HTMLElement>("[data-page-opening]");
-  const animation = opening?.getAnimations()[0];
-  const end = Number(animation?.effect?.getComputedTiming().endTime ?? 0);
-  const time = Number(animation?.currentTime ?? end);
-  const openingVisible = opening && Number(getComputedStyle(opening).opacity) > .1;
-
-  return gsap.fromTo(element.querySelectorAll(":scope > span"), { yPercent: 105, opacity: .12 }, {
-    yPercent: 0,
+  return gsap.fromTo(element.querySelectorAll(":scope > span"), { y: wide ? 22 : 9, opacity: .6 }, {
+    y: 0,
     opacity: 1,
-    delay: openingVisible ? Math.max(0, end - time - 205) / 1000 : 0,
-    duration: wide ? .74 : .63,
-    stagger: .09,
+    duration: .46,
+    stagger: .055,
     ease: "power3.out",
     clearProps: clearStyles,
   });
 }
 
 function countStats(gsap: Gsap, group: HTMLElement, wide: boolean) {
-  const timeline = gsap.timeline({ defaults: { duration: wide ? .95 : .78, ease: "power2.out" } });
+  const stagger = wide ? .075 : .045;
+  const timeline = gsap.timeline();
+  timeline.fromTo(group.children, { y: wide ? 14 : 7, opacity: .64 }, {
+    y: 0, opacity: 1, duration: wide ? .42 : .3, stagger, ease: "power3.out", clearProps: clearStyles,
+  });
 
   for (const [index, number] of Array.from(group.querySelectorAll("[data-count-to]")).entries()) {
     const text = number.firstChild as Text;
@@ -38,30 +35,46 @@ function countStats(gsap: Gsap, group: HTMLElement, wide: boolean) {
     text.data = "0";
     timeline.to(counter, {
       value: finalValue,
+      duration: wide ? .68 : .5,
+      ease: "power1.out",
       onUpdate() {
         const rounded = String(Math.round(counter.value));
         if (text.data !== rounded) text.data = rounded;
       },
-    }, index * .085);
+    }, index * stagger);
   }
 
   return timeline;
 }
 
 function revealContent(gsap: Gsap, element: HTMLElement, wide: boolean) {
+  if (element.hasAttribute("data-section-rule")) {
+    return gsap.fromTo(element, { scaleX: .12, opacity: .55 }, {
+      scaleX: 1, opacity: 1, duration: .26, ease: "power2.out", clearProps: clearStyles,
+    });
+  }
+
+  if (element.hasAttribute("data-scroll-heading")) {
+    const words = element.querySelectorAll('[data-reveal="heading"]');
+    return gsap.fromTo(words, { yPercent: wide ? 42 : 30, opacity: .62 }, {
+      yPercent: 0, opacity: 1, duration: wide ? .48 : .36, stagger: wide ? .04 : .03,
+      ease: "power3.out", clearProps: clearStyles,
+    });
+  }
+
   if (element.hasAttribute("data-scroll-media")) {
     const image = element.querySelector("img");
     if (!image) return;
 
     return gsap.fromTo(image, {
-      y: wide ? 14 : 8,
-      scale: wide ? 1.06 : 1.025,
+      y: wide ? 10 : 5,
+      scale: wide ? 1.035 : 1,
       opacity: .62,
     }, {
       y: 0,
       scale: 1,
       opacity: 1,
-      duration: wide ? .62 : .44,
+      duration: wide ? .48 : .32,
       ease: "power2.out",
       clearProps: clearStyles,
     });
@@ -69,56 +82,68 @@ function revealContent(gsap: Gsap, element: HTMLElement, wide: boolean) {
 
   const kind = element.dataset.reveal;
   const order = Number(element.dataset.revealOrder ?? 0);
+  if (kind === "role") {
+    const [icon, description] = element.children;
+    const row = gsap.timeline({
+      delay: Math.min(order, 3) * (wide ? .045 : .025),
+      defaults: { duration: wide ? .4 : .28, clearProps: clearStyles },
+    });
+    row.fromTo(icon, { scale: .68, opacity: .45 }, {
+      scale: 1, opacity: 1, ease: "back.out(1.4)",
+    });
+    row.fromTo(description, { y: wide ? 12 : 6, opacity: .58 }, {
+      y: 0, opacity: 1, ease: "power3.out",
+    }, .04);
+    return row;
+  }
+
   const card = kind === "card";
-  const tile = kind === "tile";
-  const distance = wide ? 16 : 9;
+  const distance = wide ? 10 : 5;
 
   return gsap.fromTo(element, {
     y: card ? distance * 1.5 : distance,
-    scale: tile ? .97 : 1,
-    opacity: wide ? .52 : .66,
+    opacity: wide ? .68 : .78,
   }, {
     y: 0,
-    scale: 1,
     opacity: 1,
-    delay: (order % 3) * (wide ? .065 : .035),
-    duration: wide ? .58 : .42,
+    delay: (order % 3) * (wide ? .045 : .025),
+    duration: wide ? .38 : .26,
     ease: "power2.out",
     clearProps: clearStyles,
   });
 }
 
-function registerSectionReveals(gsap: Gsap, ScrollTrigger: ScrollTrigger, sections: HTMLElement[], wide: boolean) {
-  return gsap.context(() => {
-    for (const section of sections) {
-      const heading = section.querySelector<HTMLElement>("[data-scroll-heading]");
-      const titles = section.querySelectorAll('[data-reveal="heading"]');
-      const rule = section.querySelector("[data-section-rule]");
-      if (!heading || !rule) continue;
-
-      const entrance = gsap.timeline({
-        scrollTrigger: {
-          trigger: heading,
-          start: "clamp(top 98%)",
-          end: wide ? "clamp(top 74%)" : "clamp(top 80%)",
-          scrub: wide ? .14 : true,
-        },
+// A shallow band under the header tracks the current section without a scroll listener.
+function trackNavigation() {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('header nav a[href*="#"]'));
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-section]"));
+  let tracker: IntersectionObserver;
+  function observe() {
+    tracker?.disconnect();
+    const visible = new Set<Element>();
+    const bottom = Math.max(0, window.innerHeight * .65);
+    tracker = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      let current = "";
+      for (const section of sections) {
+        if (visible.has(section)) current = "#" + section.id;
+      }
+      links.forEach((link) => {
+        if (link.hash === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
-
-      entrance
-        .fromTo(rule, { scaleX: .2, opacity: .32 }, {
-          scaleX: 1, opacity: 1, duration: .64, ease: "power2.out",
-        }, 0)
-        .fromTo(titles, { yPercent: wide ? 34 : 22, opacity: .56 }, {
-          yPercent: 0,
-          opacity: 1,
-          duration: .76,
-          ease: "power2.out",
-          stagger: .04,
-        }, .06);
-    }
-    ScrollTrigger.refresh();
-  });
+    }, { rootMargin: `-76px 0px -${bottom}px` });
+    for (const section of sections) tracker.observe(section);
+  }
+  observe();
+  window.addEventListener("resize", observe);
+  return () => {
+    tracker.disconnect();
+    window.removeEventListener("resize", observe);
+  };
 }
 
 export function PortfolioMotion() {
@@ -128,49 +153,45 @@ export function PortfolioMotion() {
 
     const preference = window.matchMedia(motionPreference);
     const wide = window.matchMedia(wideQuery);
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-section]"));
+    const stopNavigation = trackNavigation();
     const controls = document.querySelectorAll("[data-motion-controls]");
     const projects = home.querySelector("#project-results");
     const wordmark = home.querySelector<HTMLElement>("[data-hero-wordmark]");
     const stats = home.querySelector<HTMLElement>("[data-count-group]");
     const seen = new WeakSet<HTMLElement>();
+    // On slow connections the title is already visible when hydration finishes.
+    // Skip its late entrance before it can request GSAP or schedule a warmup.
+    if (wordmark && window.scrollY === 0 && performance.now() > 700 &&
+      wordmark.getBoundingClientRect().top < window.innerHeight && !pageOpeningFinished()) {
+      seen.add(wordmark);
+    }
     let dispose: (() => void) | undefined;
 
     function observePage() {
       const active = new Map<HTMLElement, gsap.core.Animation>();
       const entering = new WeakSet<HTMLElement>();
       const headerHeight = document.querySelector("header")?.offsetHeight ?? 0;
-      const revealMargin = wide.matches ? 40 : 24;
       let stopped = false;
-      let sectionMotionStarted = false;
-      let sectionContext: gsap.Context | undefined;
-      let resize: ResizeObserver | undefined;
-
-      async function setupSections() {
-        const engine = await loadGsapScroll();
-        if (!engine || stopped) return;
-
-        const { gsap, ScrollTrigger } = engine;
-        sectionContext = registerSectionReveals(gsap, ScrollTrigger, sections, wide.matches);
-        if ("ResizeObserver" in window) {
-          resize = new ResizeObserver(() => ScrollTrigger.refresh(true));
-          resize.observe(home!);
-        }
-      }
 
       async function enter(element: HTMLElement) {
+        const engineReady = loadGsap();
+        const opening = element === wordmark && pageOpeningFinished();
+        if (opening) await opening;
         const requestedAt = performance.now();
-        const engine = await loadGsap();
+        const engine = await engineReady;
         entering.delete(element);
         if (!engine || stopped || !element.isConnected || !element.matches(revealSelector)) return;
 
         const { top, bottom, height } = element.getBoundingClientRect();
-        if (!height || bottom <= headerHeight || top > window.innerHeight + revealMargin) return;
+        if (!height || bottom <= headerHeight || top > window.innerHeight) return;
 
         seen.add(element);
         // Keep already-visible content steady if the animation module was slow to load.
-        const late = performance.now() - requestedAt > 160 && top < window.innerHeight * .72;
-        if (element.contains(document.activeElement) || (late && element !== wordmark)) {
+        const late = top < window.innerHeight && (
+          performance.now() - requestedAt > 160 ||
+          (element === wordmark && !opening && window.scrollY === 0 && performance.now() > 700)
+        );
+        if (element.contains(document.activeElement) || late) {
           viewport.unobserve(element);
           return;
         }
@@ -198,16 +219,19 @@ export function PortfolioMotion() {
         for (const entry of entries) {
           const element = entry.target as HTMLElement;
           if (!entry.isIntersecting) {
-            active.get(element)?.progress(1);
+            // A small initial translation can put a just-entered card back below the fold.
+            if (entry.boundingClientRect.bottom <= headerHeight || entry.boundingClientRect.top > window.innerHeight + motion.reveal.distancePx) {
+              active.get(element)?.progress(1);
+            }
             continue;
           }
-          const threshold = element === stats ? .35 : 0;
+          const threshold = element === stats ? .1 : 0;
           if (entry.intersectionRatio < threshold || seen.has(element) || entering.has(element)) continue;
 
           entering.add(element);
           void enter(element);
         }
-      }, { rootMargin: `-${headerHeight}px 0px ${revealMargin}px`, threshold: [0, .35] });
+      }, { rootMargin: `-${headerHeight}px 0px 0px`, threshold: [0, .1] });
 
       const warmup = new IntersectionObserver((entries, observer) => {
         if (stopped) return;
@@ -216,11 +240,6 @@ export function PortfolioMotion() {
           observer.unobserve(target);
           if (target.hasAttribute("data-motion-controls")) {
             void loadFramerMotion();
-          } else if (target.hasAttribute("data-scroll-section")) {
-            if (sectionMotionStarted) continue;
-            sectionMotionStarted = true;
-            for (const section of sections) observer.unobserve(section);
-            void setupSections();
           } else {
             void loadGsap();
           }
@@ -230,7 +249,7 @@ export function PortfolioMotion() {
       for (const target of document.querySelectorAll<HTMLElement>(revealSelector)) {
         if (seen.has(target)) continue;
         const rect = target.getBoundingClientRect();
-        if (target !== stats && target !== wordmark && rect.height > 0 && rect.top < window.innerHeight * .72) {
+        if (target !== stats && target !== wordmark && rect.height > 0 && rect.top < window.innerHeight) {
           seen.add(target);
         } else {
           viewport.observe(target);
@@ -258,7 +277,6 @@ export function PortfolioMotion() {
         });
       }
 
-      for (const section of sections) warmup.observe(section);
       for (const control of controls) warmup.observe(control);
       if (wordmark && !seen.has(wordmark)) warmup.observe(wordmark);
 
@@ -267,8 +285,6 @@ export function PortfolioMotion() {
         viewport.disconnect();
         warmup.disconnect();
         projectChanges?.disconnect();
-        resize?.disconnect();
-        sectionContext?.revert();
         for (const tween of active.values()) tween.progress(1).kill();
       };
     }
@@ -282,6 +298,7 @@ export function PortfolioMotion() {
     preference.addEventListener("change", update);
     document.addEventListener("visibilitychange", update);
     return () => {
+      stopNavigation();
       preference.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
       dispose?.();

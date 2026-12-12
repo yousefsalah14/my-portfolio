@@ -12,7 +12,8 @@ export function AboutTabs({ tabs, locale }: { tabs: Tab[]; locale: Locale }) {
   const defaultTab = tabs[0].id;
   const [activeTab, setActiveTab] = useState(defaultTab);
   const activePanel = useRef<HTMLDivElement>(null);
-  usePanelEntrance(activePanel, activeTab);
+  const underline = useRef<HTMLSpanElement>(null);
+  usePanelEntrance(activePanel, activeTab, .22, underline);
 
   useEffect(() => {
     function openExperience() {
@@ -65,6 +66,7 @@ export function AboutTabs({ tabs, locale }: { tabs: Tab[]; locale: Locale }) {
                 <span className={styles.shortLabel} aria-hidden="true">{shortLabel}</span>
               </>
             ) : label}
+            <span className={styles.tabMarker} ref={id === activeTab ? underline : undefined} aria-hidden="true" />
           </button>
         ))}
       </div>

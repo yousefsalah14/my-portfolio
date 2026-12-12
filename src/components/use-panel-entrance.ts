@@ -1,15 +1,41 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
 import { motion } from "@/config/motion";
 import { loadFramerMotion, motionPreference } from "@/lib/client-motion";
 
-export function usePanelEntrance(scope: RefObject<HTMLElement | null>, key: string | undefined) {
-  const previous = useRef(key);
+type ElementRef = RefObject<HTMLElement | null>;
 
-  useEffect(() => {
+// Measure both markers in the current layout, including after a resize or a change in reading direction.
+function moveMarker(origin: HTMLElement, destination: HTMLElement) {
+  const from = origin.getBoundingClientRect();
+  const to = destination.getBoundingClientRect();
+  if (!from.width || !to.width) return;
+
+  const dx = from.left - to.left + (from.width - to.width) / 2;
+  const dy = from.top - to.top;
+  const vertical = Math.abs(dy) > Math.abs(dx);
+  const animation = destination.animate([
+    { transform: `translate(${dx}px, ${dy}px) scaleX(${from.width / to.width})` },
+    { transform: "none" },
+  ], { duration: motion.duration.base * 1000, easing: `cubic-bezier(${motion.ease})` });
+
+  return {
+    animation,
+    entrance: vertical ? `translateY(${-Math.sign(dy) * 9}px)` : `translateX(${-Math.sign(dx) * 9}px)`,
+  };
+}
+
+export function usePanelEntrance(scope: ElementRef, key: string | undefined, duration = .18, marker?: ElementRef) {
+  const previous = useRef(key);
+  const previousMarker = useRef<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
     const changed = previous.current !== key;
     previous.current = key;
+    const origin = previousMarker.current;
+    const destination = marker?.current ?? null;
+    previousMarker.current = destination;
     const panel = scope.current;
     if (!changed || !panel || !Element.prototype.animate) return;
 
@@ -19,9 +45,11 @@ export function usePanelEntrance(scope: RefObject<HTMLElement | null>, key: stri
     const startedAt = performance.now();
     const animations: ReturnType<typeof import("framer-motion/dom/mini").animate>[] = [];
     let disposed = false;
+    const slide = origin && destination ? moveMarker(origin, destination) : undefined;
 
     function stop() {
-      for (const animation of animations) animation.complete();
+      slide?.animation.cancel();
+      for (const animation of animations) animation.cancel();
     }
 
     function stopIfHidden() {
@@ -29,7 +57,7 @@ export function usePanelEntrance(scope: RefObject<HTMLElement | null>, key: stri
     }
 
     void loadFramerMotion().then((module) => {
-      if (!module || disposed || !preference.matches || document.hidden || performance.now() - startedAt > 160) return;
+      if (!module || disposed || !preference.matches || document.hidden || performance.now() - startedAt > 80) return;
 
       const pieces = Array.from(panel.querySelectorAll<HTMLElement>("[data-panel-piece]")).filter((element) => {
         const { top, bottom, height } = element.getBoundingClientRect();
@@ -37,13 +65,12 @@ export function usePanelEntrance(scope: RefObject<HTMLElement | null>, key: stri
       });
 
       for (const [index, element] of pieces.entries()) {
-        const media = element.dataset.panelPiece === "media";
         const animation = module.animate(element, {
-          opacity: [media ? .52 : .62, 1],
-          transform: [media ? "translateY(6px) scale(.99)" : "translateY(10px)", "none"],
+          opacity: [.52, 1],
+          transform: [slide?.entrance ?? "translateY(4px)", "none"],
         }, {
-          duration: media ? .42 : .32,
-          delay: Math.min(index, 3) * .04,
+          duration,
+          delay: marker ? Math.min(index, 3) * .022 : 0,
           ease: [...motion.ease],
         });
         animations.push(animation);
@@ -62,5 +89,5 @@ export function usePanelEntrance(scope: RefObject<HTMLElement | null>, key: stri
       document.removeEventListener("visibilitychange", stopIfHidden);
       stop();
     };
-  }, [key, scope]);
+  }, [key, scope, duration, marker]);
 }

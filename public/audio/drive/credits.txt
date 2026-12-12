@@ -1,0 +1,58 @@
+Yousef Portfolio Map • Sound credits
+
+The rev and motor loop for each vehicle come from the same recording.
+The horns and the taxi, microbus and tuk-tuk engines are stand-ins.
+See the recording details below for each source vehicle.
+Clips were excerpted, mixed to mono, filtered, levelled, faded and transcoded.
+Motor loops are crossfaded and their playback rate varies with driving speed.
+
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+CC0 1.0    https://creativecommons.org/publicdomain/zero/1.0/
+
+RACER
+CC0 1.0 • Rev and motor
+Ignition Starting and Engine Rev on a Vintage Race Car — timothyd4y
+https://freesound.org/people/timothyd4y/sounds/472610/
+CC0 1.0 • Horn
+Car Honk — qubodup
+https://freesound.org/people/qubodup/sounds/185479/
+
+PORSCHE
+CC BY 3.0 • Rev and motor
+Porsche 911 Turbo - engine and exhaust sound — Adam Coats (YouTube, BbTQIazxGaQ)
+https://commons.wikimedia.org/wiki/File:Porsche_911_Turbo_-_engine_and_exhaust_sound_(YouTube_BbTQIazxGaQ).opus
+CC0 1.0 • Horn
+honk2.mp3 — genel (Honda Element)
+https://freesound.org/people/genel/sounds/178402/
+
+LAMBORGHINI
+CC BY 3.0 • Rev and motor
+Lamborghini Aventador SV - engine and exhaust sound — Chester Ng (YouTube, rhVwG9PpGgQ)
+https://commons.wikimedia.org/wiki/File:Lamborghini_Aventador_SV_-_engine_and_exhaust_sound_(YouTube_rhVwG9PpGgQ).opus
+CC0 1.0 • Horn
+car_horn-2x.mp3 — zerolagtime (Honda Civic)
+https://freesound.org/people/zerolagtime/sounds/66586/
+
+TAXI
+CC0 1.0 • Rev and motor
+Car Go Fast! — Beetlemuse (parking lot rev)
+https://freesound.org/people/Beetlemuse/sounds/678961/
+CC0 1.0 • Horn
+Car horn, short passage with road traffic — felix.blume
+https://freesound.org/people/felix.blume/sounds/684521/
+
+TUKTUK
+CC0 1.0 • Rev and motor
+Thailand tuk tuk motorcycle taxi on board engine driving various stop start from exhaust left side on mic right side off mic.flac — kyles
+https://freesound.org/people/kyles/sounds/177754/
+CC0 1.0 • Horn
+BEEP BEEP.mp3 — Anzbot (Indian traffic)
+https://freesound.org/people/Anzbot/sounds/563346/
+
+MICROBUS
+CC0 1.0 • Rev and motor
+4WD Engine & Rev.wav — Alex Fitzwater / needle media 2017 (Alex_hears_things, Toyota Hilux diesel)
+https://freesound.org/people/Alex_hears_things/sounds/379914/
+CC0 1.0 • Horn
+Car Horn — 15HPanska_Ruttner_Jan
+https://commons.wikimedia.org/wiki/File:Car_Horn.wav

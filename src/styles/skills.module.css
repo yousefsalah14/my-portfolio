@@ -198,20 +198,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .radio:checked ~ .panel .skill:not([data-reveal]):nth-child(-n + 6) {
-    animation: skill-tile-in 320ms var(--ease-out) backwards;
-  }
-
-  .radio:checked ~ .panel .skill:not([data-reveal]):nth-child(3n + 2) {
-    animation-delay: 35ms;
-  }
-
-  .radio:checked ~ .panel .skill:not([data-reveal]):nth-child(3n) {
-    animation-delay: 70ms;
+  .radio:checked ~ .panel .list {
+    animation: skill-list-in 150ms var(--ease-out);
   }
 }
 
-@keyframes skill-tile-in {
-  from { opacity: .66; transform: translateY(.4375rem) scale(.98); }
-  to { opacity: 1; transform: none; }
+@keyframes skill-list-in {
+  from { opacity: .55; }
+  to { opacity: 1; }
 }

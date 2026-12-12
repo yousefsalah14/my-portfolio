@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-12",
   "content_language": "en",
   "items": [
     {
@@ -11,7 +11,7 @@
       "company_status": "confirmed",
       "client": "StayExpo",
       "description": "A corporate travel platform with hotel discovery, reservation workflows, customer interfaces, and administration tools.",
-      "seo_description": "Yousef Salah built frontend and backend features for StayExpo’s corporate travel platform, integrated third-party APIs, and automated deployments.",
+      "seo_description": "Yousef Salah developed React and Express.js features for StayExpo’s corporate travel platform, integrated third-party APIs and automated deployments.",
       "contribution": "I developed frontend and backend features, integrated third-party services and APIs, and managed servers and automated deployments.",
       "capabilities": [
         "Hotel and destination discovery",
@@ -78,7 +78,7 @@
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Lokalmarknaden",
       "description": "A marketplace connecting local producers and customers, with product discovery, maps, cart and order workflows.",
-      "seo_description": "Yousef Salah built the frontend and backend of Lokalmarknaden, a multilingual marketplace with separate access for buyers, sellers, and admins.",
+      "seo_description": "Yousef Salah built Lokalmarknaden with Next.js and NestJS, giving buyers, sellers and admins separate access to a Swedish and English marketplace.",
       "contribution": "I built the marketplace across the frontend and backend, including multilingual interfaces and access for buyers, sellers, and administrators.",
       "capabilities": [
         "Local product and producer discovery",
@@ -145,7 +145,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "A learning platform for managing education workflows, courses, schools, learner progress, and competition projects.",
-      "seo_description": "Yousef Salah built role-based learning workspaces and reporting for Evaaz LMS, which supports courses, schools, and competition projects.",
+      "seo_description": "Yousef Salah used React and NestJS to build Evaaz LMS workspaces for students, instructors and admins to manage courses and track learner progress.",
       "contribution": "I developed frontend and backend learning workspaces with role-based access, reporting, real-time features, and automated deployments.",
       "capabilities": [
         "Admin, instructor, student, operations, and school supervisor workspaces",
@@ -197,7 +197,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "A bilingual program website with WAICY event information, past results, and registration for families, students, schools, and instructors.",
-      "seo_description": "Yousef Salah developed Evaaz’s bilingual WAICY website with event details, FAQs, and registration for families, students, schools, and instructors.",
+      "seo_description": "Yousef Salah built the Arabic and English WAICY website for Evaaz in Next.js, with event details, FAQs and registration paths for schools and families.",
       "contribution": "I developed the program website with campaign content, FAQs, registration pathways, and links to the learning platform.",
       "capabilities": [
         "Program content and student project stories",
@@ -472,7 +472,7 @@
       "company_status": "confirmed",
       "client": "Evaaz",
       "description": "Bilingual school and branch registration forms, supported by administration tools for managing and exporting records.",
-      "seo_description": "Yousef Salah built bilingual school registration forms for Evaaz and admin tools for searching records, filtering by date, and exporting to Excel.",
+      "seo_description": "Yousef Salah built Arabic and English school registration forms in React for Evaaz, with tools for staff to search, filter and export records to Excel.",
       "contribution": "I built the registration flow with input validation and admin tools for search, date filtering, pagination, record management, and Excel exports.",
       "capabilities": [
         "Arabic and English registration interfaces",

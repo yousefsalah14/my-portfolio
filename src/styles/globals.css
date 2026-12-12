@@ -19,8 +19,8 @@ img, video { height: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  html:has([data-portfolio-home]):has(:is(#projects, #skills, #testimonials, #contact):target) { scroll-behavior: auto; }
+  html:has([data-portfolio-home]):has(:is(#roles, #projects, #skills, #testimonials, #contact):target) { scroll-behavior: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

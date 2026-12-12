@@ -71,7 +71,7 @@ function ProjectLinks({ projectIds = [], locale }: { projectIds?: string[]; loca
   if (!relatedProjects.length) return null;
 
   return (
-    <ul className={styles.projects} aria-label={labels[locale].about.projects} role="list">
+    <ul className={styles.projects} aria-label={labels[locale].about.projects} role="list" data-panel-piece>
       {relatedProjects.map(({ id, name, production_url, tier }) => (
         <li key={id}>
           {tier === "featured"
@@ -118,7 +118,7 @@ function EntryContent({ entry, locale, showHeadingLogo = false }: { entry: Entry
           )}
         </dl>
       ) : entry.summary && <p className={styles.summary} data-panel-piece>{entry.summary}</p>}
-      {entry.grade && <p className={styles.grade}>{entry.grade}</p>}
+      {entry.grade && <p className={styles.grade} data-panel-piece>{entry.grade}</p>}
       <ProjectLinks locale={locale} projectIds={entry.projectIds} />
       {!!entry.programs?.length && (
         <div className={styles.programs}>
@@ -170,7 +170,7 @@ function Entries({ entries, locale }: { entries: Entry[]; locale: Locale }) {
       {entries.map((entry) => (
         <li key={entry.id} className={styles.entry}>
           <article className={styles.card}>
-            <div className={styles.entryMeta}>
+            <div className={styles.entryMeta} data-panel-piece>
               <span><DateRange {...entry} locale={locale} /></span>
               {entry.companyLogo && (
                 <Image className={styles.entryLogo} src={entry.companyLogo} alt="" width={56} height={56} loading="lazy" unoptimized />
@@ -339,15 +339,18 @@ export function AboutWork({ locale }: { locale: Locale }) {
         </div>
         <div className={styles.profileAside}>
           <div className={styles.portraitFrame} data-scroll-media="portrait">
-            <Image
-              className={styles.profilePortrait}
-              src={context.design_direction.character.sharePortrait}
-              alt={copy.portrait}
-              width={640}
-              height={640}
-              loading="lazy"
-              unoptimized
-            />
+            <picture>
+              <source media="(width < 56rem)" srcSet={context.design_direction.character.compactPortrait}/>
+              <Image
+                className={styles.profilePortrait}
+                src={context.design_direction.character.sharePortrait}
+                alt={copy.portrait}
+                width={640}
+                height={640}
+                loading="lazy"
+                unoptimized
+              />
+            </picture>
           </div>
           <details className={styles.mobileProfile}>
             <summary>{copy.interestsAndLanguages} <ActionIcon name="chevron" /></summary>
@@ -356,15 +359,15 @@ export function AboutWork({ locale }: { locale: Locale }) {
         </div>
       </div>
       <dl className={styles.stats} data-count-group>
-        <div data-reveal="tile">
+        <div>
           <dt>{copy.productionProjects}</dt>
           <StatValue value={productionProjectCount} />
         </div>
-        <div data-reveal="tile">
+        <div>
           <dt>{copy.experience}</dt>
           <StatValue value={profile.minimum_years_of_experience} suffix="+" />
         </div>
-        <div data-reveal="tile">
+        <div>
           <dt>{copy.clients}</dt>
           <StatValue value={clientCount} />
         </div>

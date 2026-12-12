@@ -900,6 +900,26 @@
       ]
     },
     {
+      "id": "adobe-experience-manager",
+      "name": "Adobe Experience Manager (AEM)",
+      "category": "integrations",
+      "source": ["user", "cv"],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": ["user-confirmed-skills"]
+    },
+    {
+      "id": "sitecore-content-hub-one",
+      "name": "Sitecore Content Hub ONE (CH1)",
+      "category": "integrations",
+      "source": ["user", "cv"],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": ["user-confirmed-skills"]
+    },
+    {
       "id": "git",
       "name": "Git",
       "category": "delivery",
@@ -1012,6 +1032,16 @@
       "source_ids": [
         "user-confirmed-skills"
       ]
+    },
+    {
+      "id": "vps",
+      "name": "VPS",
+      "category": "delivery",
+      "source": ["user", "cv"],
+      "icon": null,
+      "proficiency_score": null,
+      "project_ids": [],
+      "source_ids": ["user-confirmed-skills"]
     },
     {
       "id": "vite",

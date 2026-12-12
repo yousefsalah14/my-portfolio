@@ -25,12 +25,18 @@
       "Hand tilted outward"
     ]
   },
+  "phone": {
+    "media": "(width < 43rem)",
+    "staticAsset": "/images/character/yousef-pixel-4x6-320.webp",
+    "waveSheet": "/images/character/yousef-wave.webp",
+    "source": "Bottom row of the greeting sheet, scaled to 1152 × 432 with four frames.",
+    "durationMs": 625
+  },
   "sequence": {
-    "trigger": "When the opening count has cleared and the character is in view. Say hello repeats the sequence.",
-    "walk": "A two-step approach with opposite arm swings, followed by a planted pause and a lifted hand.",
-    "wave": "The wrist moves while the original face, neck and planted feet stay fixed. The bubble starts with Hi.",
-    "durationMs": 1960,
-    "greetingDisplayMs": 5000,
+    "trigger": "When the character is in view and the sprite has decoded. Say hello repeats the sequence.",
+    "walk": "On wider screens, a two-step approach with opposite arm swings, followed by a planted pause and a lifted hand.",
+    "wave": "The wrist moves while the original face, neck and planted feet stay fixed. The short greeting remains visible throughout.",
+    "durationMs": 1200,
     "playback": "Runs once per activation. Pauses outside the viewport or when the document is hidden."
   },
   "sound": {

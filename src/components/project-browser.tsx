@@ -1,72 +1,18 @@
 "use client";
 
-import { Button, Card, ConfigProvider, Segmented, Select, theme, type ThemeConfig } from "antd";
-import arEG from "antd/locale/ar_EG";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { ActionIcon } from "@/components/action-icon";
 import { SkillList } from "@/components/skill-list";
 import { loadGsap, motionPreference } from "@/lib/client-motion";
 import { labels } from "@/lib/labels";
-import { localeDirection, type Locale } from "@/lib/locale";
+import { NewTabLink } from "@/components/new-tab-link";
+import type { Locale } from "@/lib/locale";
 import type { ProjectPreview } from "@/lib/portfolio-work";
 import styles from "@/styles/work-showcase.module.css";
 
 type Category = { id: string; label: string };
 type View = "grid" | "gallery";
-
-const projectTheme: ThemeConfig = {
-  algorithm: (seed) => ({
-    ...theme.defaultAlgorithm(seed),
-    colorPrimary: "var(--color-accent)",
-    colorLink: "var(--color-accent-hover)",
-  }),
-  token: {
-    colorPrimaryHover: "var(--color-accent-hover)",
-    colorPrimaryActive: "var(--color-accent)",
-    colorLinkHover: "var(--color-text)",
-    colorLinkActive: "var(--color-accent-hover)",
-    colorText: "var(--color-text)",
-    colorTextTertiary: "var(--color-muted)",
-    colorTextQuaternary: "var(--color-muted)",
-    colorBgContainer: "var(--color-surface)",
-    colorBgElevated: "var(--color-surface-raised)",
-    colorBorder: "var(--color-border)",
-    controlHeight: 44,
-    controlHeightLG: 48,
-    controlOutline: "var(--color-accent)",
-    fontFamily: "var(--font-sans)",
-    fontSize: 16,
-    borderRadius: 10,
-  },
-  components: {
-    Button: {
-      defaultShadow: "none",
-      primaryShadow: "none",
-      primaryColor: "var(--color-on-accent)",
-      fontWeight: 650,
-    },
-    Card: { bodyPadding: 0 },
-    Segmented: {
-      trackBg: "var(--work-inset)",
-      trackPadding: 3,
-      itemColor: "var(--color-muted)",
-      itemHoverBg: "var(--color-track)",
-      itemHoverColor: "var(--color-text)",
-      itemSelectedBg: "var(--color-accent)",
-      itemSelectedColor: "var(--color-on-accent)",
-    },
-    Select: {
-      colorBgContainer: "var(--work-surface)",
-      colorBorder: "var(--work-border)",
-      optionHeight: 44,
-      optionActiveBg: "var(--color-track)",
-      optionSelectedBg: "var(--color-track)",
-      optionSelectedColor: "var(--color-accent-hover)",
-      controlItemBgActiveHover: "color-mix(in srgb, var(--color-accent) 18%, var(--color-surface-raised))",
-    },
-  },
-};
 
 function ProjectCover({ project, locale, detail = false, thumbnail = false, decorative = false, poster = false }: {
   project: ProjectPreview;
@@ -109,31 +55,31 @@ function ProjectActions({ project, locale, inCard = false }: { project: ProjectP
   const copy = labels[locale];
   return (
     <div className={styles.projectActions}>
-      <Button
-        type="primary"
+      <NewTabLink
+        locale={locale}
         className={inCard ? `${styles.projectCaseLink} ${styles.cardLink}` : styles.projectCaseLink}
         href={project.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${copy.projects.caseStudyLabel(project.name)} (${copy.newTab})`}
-        icon={<ActionIcon name="external" />}
-        iconPlacement="end"
+        aria-label={copy.projects.caseStudyLabel(project.name)}
       >
-        {copy.projects.caseStudy}
-      </Button>
+        {copy.projects.caseStudy} <ActionIcon name="external" />
+      </NewTabLink>
       {project.productionUrl && (
-        <Button
-          type="link"
+        <NewTabLink
+          locale={locale}
           className={styles.projectSiteLink}
           href={project.productionUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${copy.projects.liveSiteLabel(project.name)} (${copy.newTab})`}
-          icon={<ActionIcon name="external" />}
-          iconPlacement="end"
+          aria-label={copy.projects.liveSiteLabel(project.name)}
         >
-          {copy.liveSite}
-        </Button>
+          {copy.liveSite} <ActionIcon name="external" />
+        </NewTabLink>
+      )}
+      {!inCard && project.skills.length > 0 && (
+        <details className={styles.galleryStack}>
+          <summary>{copy.projects.stack} <ActionIcon name="chevron" /></summary>
+          <div className={styles.galleryStackPanel}>
+            <SkillList locale={locale} skills={project.skills} />
+          </div>
+        </details>
       )}
     </div>
   );
@@ -143,7 +89,7 @@ function ProjectContribution({ contribution, locale }: { contribution: ProjectPr
   if (!contribution) return null;
 
   return (
-    <dl className={styles.projectFacts}>
+    <dl className={styles.projectFacts} data-gallery-text>
       <dt>{labels[locale].contribution}</dt>
       <dd>{contribution}</dd>
     </dl>
@@ -155,32 +101,25 @@ function ProjectCards({ projects, locale }: { projects: readonly ProjectPreview[
     <div className={styles.projectCards} data-view="grid">
       <ul className={styles.projectGrid} role="list">
         {projects.map((project, position) => (
-          <li key={project.id}>
-            <Card
-              className={styles.projectCard}
-              classNames={{ body: styles.cardShell }}
-              data-reveal="card"
-              data-reveal-order={position}
-            >
-              <article className={styles.cardArticle}>
-                <ProjectCover project={project} locale={locale} />
-                <div className={styles.projectCardBody}>
-                  <p className={styles.projectType}>{project.category}</p>
-                  <h3><bdi>{project.name}</bdi></h3>
-                  {(project.company || project.client || project.skills.length > 0) && (
-                    <div className={styles.projectMeta}>
-                      {(project.company || project.client) && (
-                        <p className={styles.affiliation}><bdi>{project.company ?? project.client}</bdi></p>
-                      )}
-                      <SkillList locale={locale} skills={project.skills} variant="icons" />
-                    </div>
-                  )}
-                  <p className={styles.projectDescription}>{project.description}</p>
-                  <ProjectContribution locale={locale} contribution={project.contribution} />
-                  <ProjectActions locale={locale} project={project} inCard />
-                </div>
-              </article>
-            </Card>
+          <li key={project.id} className={styles.projectCard} data-reveal="card" data-reveal-order={position}>
+            <article className={styles.cardArticle}>
+              <ProjectCover project={project} locale={locale} />
+              <div className={styles.projectCardBody}>
+                <p className={styles.projectType}>{project.category}</p>
+                <h3><bdi>{project.name}</bdi></h3>
+                {(project.company || project.client || project.skills.length > 0) && (
+                  <div className={styles.projectMeta}>
+                    {(project.company || project.client) && (
+                      <p className={styles.affiliation}><bdi>{project.company ?? project.client}</bdi></p>
+                    )}
+                    <SkillList locale={locale} skills={project.skills} variant="icons" />
+                  </div>
+                )}
+                <p className={styles.projectDescription}>{project.description}</p>
+                <ProjectContribution locale={locale} contribution={project.contribution} />
+                <ProjectActions locale={locale} project={project} inCard />
+              </div>
+            </article>
           </li>
         ))}
       </ul>
@@ -236,20 +175,21 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
         const caption = gallery.querySelector("[data-gallery-active]");
         const pieces = caption?.querySelectorAll("[data-gallery-text]");
 
+        const slide = window.matchMedia("(min-width: 43rem)").matches ? direction * 6 : 0;
         const transition = engine.gsap.timeline({ defaults: { ease: "power2.out" } });
         if (incoming) {
           transition.fromTo(incoming, {
-            x: direction * 10,
+            x: slide,
             opacity: oldCover ? 0 : .64,
-          }, { x: 0, opacity: 1, duration: .38, clearProps: "transform,opacity" }, 0);
+          }, { x: 0, opacity: 1, duration: .28, clearProps: "transform,opacity" }, 0);
         }
         if (oldCover) {
-          transition.fromTo(oldCover, { opacity: 1 }, { opacity: 0, duration: .24, clearProps: "opacity" }, .12);
+          transition.fromTo(oldCover, { opacity: 1 }, { opacity: 0, duration: .12, clearProps: "opacity" }, .16);
         }
         if (pieces?.length) {
-          transition.fromTo(pieces, { y: 8, opacity: .62 }, {
-            y: 0, opacity: 1, duration: .3, stagger: .035, clearProps: "transform,opacity",
-          }, .04);
+          transition.fromTo(pieces, { y: 4, opacity: .48 }, {
+            y: 0, opacity: 1, duration: .19, clearProps: "transform,opacity",
+          }, .06);
         }
       }, gallery);
     });
@@ -285,7 +225,7 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
   }
 
   return (
-    <Card ref={stage} className={styles.gallery} data-view="gallery" data-reveal="card">
+    <div ref={stage} className={styles.gallery} data-view="gallery" data-reveal="card">
       <div className={styles.spotlight}>
         {projects.length > 1 && (
           <div className={styles.galleryRail}>
@@ -299,14 +239,20 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
               </div>
               <a className={styles.gallerySkip} href="#skills" aria-label={copy.projects.continueToSkills}>{copy.nav.skills} <ActionIcon name="chevron" /></a>
               <div className={styles.sliderButtons}>
-                <Button size="large" icon={<ActionIcon name="left" />} onClick={() => selectProject(index - 1)} disabled={index === 0} aria-label={copy.projects.previous} aria-controls="project-preview" />
-                <Button size="large" type="primary" icon={<ActionIcon name="right" />} onClick={() => selectProject(index + 1)} disabled={index === projects.length - 1} aria-label={copy.projects.next} aria-controls="project-preview" />
+                <button type="button" onClick={() => selectProject(index - 1)} disabled={index === 0} aria-label={copy.projects.previous} aria-controls="project-preview">
+                  <ActionIcon name="left" />
+                </button>
+                <button type="button" onClick={() => selectProject(index + 1)} disabled={index === projects.length - 1} aria-label={copy.projects.next} aria-controls="project-preview">
+                  <ActionIcon name="right" />
+                </button>
               </div>
             </div>
             <ul className={styles.projectRail} ref={rail} aria-label={copy.projects.previews} role="list">
               {projects.map((project, position) => (
                 <li key={project.id}>
-                  <Button
+                  <button
+                    type="button"
+                    aria-label={project.name}
                     className={styles.railChoice}
                     aria-pressed={position === index}
                     aria-controls="project-preview"
@@ -314,7 +260,7 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
                   >
                     <ProjectCover locale={locale} project={project} thumbnail />
                     <span className={styles.railName}><bdi>{project.name}</bdi></span>
-                  </Button>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -357,28 +303,18 @@ function Gallery({ projects, locale }: { projects: readonly ProjectPreview[]; lo
               >
                 <p className={styles.projectType} data-gallery-text>{project.category}</p>
                 <h3 id={current ? "project-preview-title" : undefined} data-gallery-text><bdi>{project.name}</bdi></h3>
-                {(project.company || project.client || project.skills.length > 0) && (
-                  <div className={styles.galleryMeta} data-gallery-text>
-                    {(project.company || project.client) && (
-                      <p className={styles.affiliation}><bdi>{project.company ?? project.client}</bdi></p>
-                    )}
-                    {project.skills.length > 0 && (
-                      <details className={styles.galleryStack} open={current ? undefined : false}>
-                        <summary>{copy.projects.stack} <ActionIcon name="chevron" /></summary>
-                        <div className={styles.galleryStackPanel}><SkillList locale={locale} skills={project.skills} /></div>
-                      </details>
-                    )}
-                  </div>
+                <ProjectActions key={current ? "active" : "inactive"} locale={locale} project={project} />
+                {(project.company ?? project.client) && (project.company ?? project.client) !== project.name && (
+                  <p className={styles.affiliation} data-gallery-text><bdi>{project.company ?? project.client}</bdi></p>
                 )}
                 <p className={styles.projectDescription} data-gallery-text>{project.description}</p>
                 <ProjectContribution locale={locale} contribution={project.contribution} />
-                <ProjectActions locale={locale} project={project} />
               </div>
             );
           })}
         </article>
       </div>
-    </Card>
+    </div>
   );
 }
 
@@ -404,47 +340,40 @@ export function ProjectBrowser({ projects, categories, locale }: {
   ];
 
   return (
-    <ConfigProvider direction={localeDirection(locale)} locale={locale === "ar" ? arEG : undefined} theme={projectTheme} wave={{ disabled: true }}>
+    <>
       <div
         className={styles.projectToolbar}
         data-filtered={category !== "all" || undefined}
         data-gallery-navigation={hasGalleryNavigation || undefined}
-        data-motion-controls
       >
-        <Select<string>
-          className={styles.filter}
-          classNames={{ popup: { root: styles.categoryPopup } }}
-          styles={{ content: { opacity: 1 } }}
-          aria-label={copy.categories}
-          suffix={<ActionIcon name="chevron" className={styles.categoryArrow} />}
-          getPopupContainer={(trigger) => trigger.parentElement ?? trigger}
-          transitionName=""
-          value={category}
-          onChange={setCategory}
-          options={[
-            { value: "all", label: copy.allCategories },
-            ...categories.map(({ id, label }) => ({ value: id, label })),
-          ]}
-          popupMatchSelectWidth={304}
-          virtual={false}
-          listHeight={352}
-        />
+        <div className={styles.filter}>
+          <select aria-label={copy.categories} value={category} onChange={(event) => setCategory(event.target.value)}>
+            <option value="all">{copy.allCategories}</option>
+            {categories.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+          </select>
+          <ActionIcon name="chevron" className={styles.categoryArrow} />
+        </div>
         <p className={styles.projectCount} role="status">{copy.count(visibleProjects.length)}</p>
-        <Segmented<View>
-          className={styles.viewSwitch}
-          classNames={{ item: styles.viewOption }}
-          aria-label={copy.view}
-          aria-controls="project-results"
-          options={projectViews}
-          value={view}
-          onChange={setView}
-        />
+        <div role="group" className={styles.viewSwitch} aria-label={copy.view}>
+          {projectViews.map(({ label, value }) => (
+            <button
+              type="button"
+              key={value}
+              className={styles.viewOption}
+              aria-pressed={view === value}
+              aria-controls="project-results"
+              onClick={() => setView(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
       <div className={styles.projectResults} id="project-results">
         {view === "gallery"
           ? <Gallery locale={locale} projects={visibleProjects} key={category} />
           : <ProjectCards locale={locale} projects={visibleProjects} key={category} />}
       </div>
-    </ConfigProvider>
+    </>
   );
 }

@@ -8,20 +8,22 @@ if (process.env.PORTFOLIO_STATIC_EXPORT !== "1") process.exit(0);
 const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.trim();
 const indexable = process.env.SITE_INDEXABLE === "true";
 assert(!indexable || configuredOrigin, "The indexable export needs an explicit canonical origin");
-const origin = new URL(configuredOrigin || "https://yousefsalah.com").origin;
 const out = resolve("out");
 const readData = async (file) => JSON.parse(await readFile(resolve("data", file), "utf8"));
-const [profile, arabic, projects, context] = await Promise.all([
+const [profile, arabic, projects, context, roles] = await Promise.all([
   readData("profile.json"), readData("arabic.json"), readData("projects.json"), readData("portfolio-context.json"),
+  readData("roles.json"),
 ]);
+const origin = new URL(configuredOrigin || profile.contacts.portfolio).origin;
+if (indexable) assert.equal(`${origin}/`, profile.contacts.portfolio, "Published origin must match the CV portfolio link");
 const caseStudies = projects.items.filter(({ tier }) => tier === "featured");
 const portraitUrl = new URL(profile.portrait.path, origin).href;
 const shareImage = "/opengraph-image.png";
-const { sharePortrait, greeting: { spriteSheet } } = context.design_direction.character;
+const { sharePortrait, greeting: { spriteSheet, waveSheet, compactImage } } = context.design_direction.character;
 const titles = new Set();
 const descriptions = new Set();
 const expectedSitemap = new Map();
-const expectedAssets = new Set(["/favicon.ico", profile.portrait.path, spriteSheet, shareImage]);
+const expectedAssets = new Set(["/favicon.ico", profile.portrait.path, profile.cv.pdf, spriteSheet, waveSheet, compactImage, shareImage]);
 const escapedCharacters = { "&amp;": "&", "&quot;": '"', "&#x27;": "'", "&lt;": "<", "&gt;": ">" };
 
 function decodeHtml(value) {
@@ -65,6 +67,10 @@ for (const project of [null, ...caseStudies]) {
 
     assert.equal(document.lang, locale, `Page language at ${path}`);
     assert.equal(document.dir, locale === "ar" ? "rtl" : "ltr", `Page direction at ${path}`);
+    const home = locale === "ar" ? `${origin}/ar/` : `${origin}/`;
+    assert.equal(metadata.author, localizedProfile.display_name, `Localized author at ${path}`);
+    assert.equal(links.find(({ rel }) => rel === "author")?.href, home, `Author link at ${path}`);
+    assert(html.includes(`href="${new URL(home).pathname}#roles"`), `Roles navigation at ${path}`);
     assert.deepEqual(links.filter(({ rel }) => rel === "icon").map(({ href, type, sizes }) => [href, type, sizes]),
       [["/favicon.png", "image/png", "128x128"]], `Favicon at ${path}`);
     assert.deepEqual(links.filter(({ rel }) => rel === "canonical").map(({ href }) => href), [canonical], `Canonical at ${path}`);
@@ -97,11 +103,23 @@ for (const project of [null, ...caseStudies]) {
       assert(title.startsWith(`${localizedProfile.display_name} | `), `Homepage title name at ${path}`);
       assert(title.includes(localizedProfile.title), `Role missing from homepage title at ${path}`);
       assert(title.includes(profile.current_company.name), `Employer missing from homepage title at ${path}`);
+      assert(title.includes(localizedProfile.location.city), `City missing from homepage title at ${path}`);
       assert(metadata.description.includes(localizedProfile.display_name), `Homepage description name at ${path}`);
       assert(visible.includes(localizedProfile.name), `Full name missing from the homepage biography at ${path}`);
       assert.equal(person?.["@id"], personId, `Profile identity at ${path}`);
       assert.equal(person?.name, profile.display_name, `Profile name at ${path}`);
       assert.equal(person?.jobTitle, localizedProfile.title, `Profile role at ${path}`);
+      assert.deepEqual(person?.knowsLanguage, localizedProfile.languages.map(({ name }) => name), `Spoken languages at ${path}`);
+      const section = visible.match(/<section\b[^>]*id="roles"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+      const text = decodeHtml(section.replace(/<[^>]+>/g, ""));
+      const items = roles.groups.flatMap(({ items }) => items).map((item) => locale === "ar" ? arabic.roles.items[item.id] : item);
+      assert.equal(page.hasPart?.["@id"], `${canonical}#roles`, `Roles section URL at ${path}`);
+      assert.deepEqual(page.hasPart?.mainEntity?.itemListElement?.map(({ name }) => name), items.map(({ title }) => title),
+        `Localized role list at ${path}`);
+      assert(text.includes(page.hasPart.name), `Visible roles heading at ${path}`);
+      for (const { title, summary } of items) {
+        assert(text.includes(title) && text.includes(summary), `Missing visible role at ${path}: ${title}`);
+      }
       assert.equal(person?.worksFor?.name, profile.current_company.name, `Employer in structured data at ${path}`);
       assert.deepEqual(person?.sameAs, [profile.contacts.github, profile.contacts.linkedin], `Profile links at ${path}`);
       assert.equal(page?.primaryImageOfPage?.url, portraitUrl, `Primary image at ${path}`);
@@ -110,17 +128,28 @@ for (const project of [null, ...caseStudies]) {
       assert.equal(metadata["og:site_name"], profile.display_name, `Open Graph site name at ${path}`);
       assert.equal(metadata["twitter:image"], new URL(shareImage, origin).href, `Wide preview image at ${path}`);
       assert(metadata["twitter:image:alt"]?.includes(localizedProfile.display_name), `Wide preview image alt at ${path}`);
-      if (locale === "en") {
-        const website = graph.find((item) => item["@type"] === "WebSite");
-        assert.equal(website?.name, profile.display_name, "English homepage site name");
-        assert.equal(website?.url, canonical, "English homepage site URL");
-        assert(website?.alternateName.includes(arabic.profile.display_name), "Arabic alias for the site name");
-      }
+      const website = graph.find((item) => item["@type"] === "WebSite");
+      assert.equal(website?.name, profile.display_name, `Site name at ${path}`);
+      assert.equal(website?.url, languages.en, `Website origin at ${path}`);
+      assert(website?.alternateName.includes(arabic.profile.display_name), "Arabic alias for the site name");
       const images = (visible.match(/<img\b[^>]*>/g) ?? []).map(attributes);
       assert(images.some(({ src, alt }) => src === sharePortrait && alt?.includes(localizedProfile.display_name)), `Suited portrait at ${path}`);
       assert(images.some(({ src, alt }) => src === profile.portrait.path && alt), `Profile photo in the gallery at ${path}`);
-      assert(!images.some(({ src, srcset }) => src?.includes(spriteSheet) || srcset?.includes(spriteSheet)), `Animation sheet in HTML images at ${path}`);
+      for (const sheet of [spriteSheet, waveSheet]) {
+        assert(!images.some(({ src, srcset }) => src?.includes(sheet) || srcset?.includes(sheet)), `Animation sheet in HTML images at ${path}`);
+      }
       const pageLinks = new Set((visible.match(/<a\b[^>]*>/g) ?? []).map(attributes).map(({ href }) => href));
+      assert(pageLinks.has(profile.cv.pdf), `CV link missing from homepage at ${path}`);
+      const drivePath = `${path}drive/`;
+      const hero = visible.match(/<section\b[^>]*id="hero"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+      assert(hero.includes(`href="${drivePath}"`), `Missing interactive portfolio link in the hero at ${path}`);
+      const header = html.match(/<header\b[^>]*>([\s\S]*?)<\/header>/)?.[1] ?? "";
+      const headerLinks = (header.match(/<a\b[^>]*>/g) ?? []).map(attributes);
+      assert(headerLinks.some((link) => link.href === drivePath && link["aria-label"]),
+        `Accessible interactive portfolio button missing at ${path}`);
+      const drive = await readFile(resolve(out, `.${drivePath}index.html`), "utf8");
+      assert(drive.includes('name="robots" content="noindex'), `Interactive view must remain unindexed at ${drivePath}`);
+      assert(drive.includes(`href="${path}"`), `Missing portfolio exit at ${drivePath}`);
       for (const { id } of caseStudies) {
         assert(pageLinks.has(`${path}work/${id}/`), `Case-study link missing from homepage at ${path}`);
       }
@@ -129,6 +158,8 @@ for (const project of [null, ...caseStudies]) {
       assert(title.includes(localizedProject.name) && title.includes(localizedProject.category) && title.endsWith(localizedProfile.display_name),
         `Localized case-study title at ${path}`);
       assert.equal(page?.author?.["@id"], personId, `Case-study author at ${path}`);
+      assert.equal(page?.author?.url, home, `Localized case-study author URL at ${path}`);
+      assert.deepEqual((page.mentions ?? []).map(({ name }) => name), project.skills, `Case-study technology mentions at ${path}`);
       assert.equal(breadcrumbs?.itemListElement?.at(-1)?.item, canonical, `Case-study breadcrumb at ${path}`);
       if (cover) {
         const caption = locale === "ar" ? localizedProject.captions[cover.path] : cover.caption;
@@ -146,7 +177,7 @@ const [robots, sitemap, favicon] = await Promise.all([
   readFile(resolve(out, "robots.txt"), "utf8"), readFile(resolve(out, "sitemap.xml"), "utf8"), readFile(resolve(out, "favicon.png")),
 ]);
 assert(robots.includes("Allow: /"), "Crawlers must be able to read the pages");
-assert.deepEqual(robots.match(/^Disallow: .*$/gm), [`Disallow: ${spriteSheet}`], "Only the animation sheet is excluded from crawling");
+assert.deepEqual(robots.match(/^Disallow: .*$/gm), [`Disallow: ${spriteSheet}`, `Disallow: ${waveSheet}`], "Only animation sheets are excluded from crawling");
 assert.equal(favicon.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Expected a PNG favicon");
 assert.deepEqual([favicon.readUInt32BE(16), favicon.readUInt32BE(20)], [128, 128], "Favicon dimensions");
 const advertised = robots.match(/^Sitemap: .*$/gm) ?? [];
@@ -163,4 +194,4 @@ for (const entry of entries) {
   expectedSitemap.delete(url);
 }
 await Promise.all([...expectedAssets].map((path) => access(resolve(out, `.${path}`))));
-console.log(`Search checks passed for ${titles.size} static pages and ${entries.length} sitemap URLs.`);
+console.log(`Search checks passed for ${titles.size} portfolio pages, 2 drive pages and ${entries.length} sitemap URLs.`);

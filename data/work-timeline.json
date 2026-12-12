@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-12",
   "content_language": "en",
   "items": [
     {
@@ -57,7 +57,7 @@
       "company": "Shift Up Solutions",
       "role": "Full Stack Developer",
       "start": "2026-01",
-      "end": "2026-07",
+      "end": "2026-08",
       "summary": "Full-stack applications, APIs and real-time features.",
       "id": "shift-up-solutions",
       "kind": "employment",
@@ -116,6 +116,7 @@
         "waicy-2025-results",
         "waicy-2025-ksa-winners",
         "waicy-2025-saudi-results",
+        "waicy-ican",
         "evaaz-waicy-ksa-recap",
         "waicy-ksa-summer-program"
       ],
@@ -144,6 +145,10 @@
             {
               "text": "Saudi Arabia placed first globally with 26 awards across the competition.",
               "source_ids": ["waicy-2025-saudi-results"]
+            },
+            {
+              "text": "At the ICAN conference in Riyadh, 30 students received awards for their WAICY projects.",
+              "source_ids": ["waicy-ican", "user-confirmations"]
             }
           ]
         },

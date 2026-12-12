@@ -4,6 +4,12 @@ The portfolio uses `https://yousefsalah.com/` as its canonical origin. English i
 
 Write for the queries that distinguish this portfolio from other people named Yousef Salah. Use the role, employer, location and verified technologies naturally in the profile and case studies. Write a `seo_description` for each featured project in `data/projects.json` and its Arabic counterpart in `data/arabic.json`. Describe Yousef’s contribution using the facts shown in the case study. [Google’s SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
+## Roles and CV
+
+The homepages share one person identity. Only the current position belongs in `jobTitle`. The visible roles from `data/roles.json` and `data/arabic.json` appear in a separate list under `#roles`. Case studies link to the author’s profile in the same language and reference the technologies displayed on the page.
+
+Keep `contacts.portfolio` in the profile, the CV contact details and the published origin in sync. When replacing the public PDF, check that the portfolio link is clickable and that the contact details, employment dates and education read in order as plain text.
+
 ## Preview and approved launch
 
 The preview sends `noindex, nofollow` and lets crawlers read it. Its sitemap stays empty. The GitHub Actions workflow builds and deploys an indexable export to the VPS on every push to `main`. `npm run build` checks the generated metadata, language links, structured data and sitemap for all pages in the static export before publication.

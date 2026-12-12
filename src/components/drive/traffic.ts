@@ -1,0 +1,115 @@
+import { barrier, laneWidth, type Vehicle } from "./route";
+
+export const points = { pickup: 100, pass: 50, near: 150, weave: 350, gate: 250 };
+export type Reward = keyof typeof points;
+
+// Slightly inset from mirrors, wings and bumpers to make close passes forgiving.
+const sizes: Record<Vehicle, { halfWidth: number; halfLength: number }> = {
+  racer: { halfWidth: 1.27, halfLength: 2.07 },
+  porsche: { halfWidth: 1.08, halfLength: 2.15 },
+  lamborghini: { halfWidth: 1.1, halfLength: 2.17 },
+  taxi: { halfWidth: 1, halfLength: 2.05 },
+  tuktuk: { halfWidth: 0.78, halfLength: 1.36 },
+  microbus: { halfWidth: 1, halfLength: 2.34 },
+};
+
+type Rival = { vehicle: Vehicle; offset: number };
+export type TrafficRow = {
+  gap: number;
+  cars: Rival[];
+  clearance: number;
+  passed: boolean;
+};
+
+// Rows share a speed so the open lane never closes while the driver approaches it.
+// The first two cars introduce overtaking. Later pairs leave either a side lane or a tight middle gap.
+const formations = [
+  [-1],
+  [1],
+  [-2, 0],
+  [-1, 0, 2],
+  [-0.76, 0.76],
+  [-2, 1],
+  [0, 1],
+  [-1, 2],
+  [-2, 0, 2],
+  [-1.76, -0.24, 2],
+  [0, 1],
+  [-2, -1, 0],
+  [0.24, 1.76],
+  [-1, 2],
+  [-2, 0],
+  [-0.76, 0.76],
+];
+const fleet: Vehicle[] = ["taxi", "porsche", "taxi", "lamborghini", "microbus", "tuktuk", "porsche", "taxi"];
+
+export function createTraffic() {
+  const rows: TrafficRow[] = [];
+  let sequence = 0;
+  let previousPass: { side: number; offset: number; travel: number } | undefined;
+
+  function fill() {
+    while (!rows.length || rows[rows.length - 1].gap < 134) {
+      const i = sequence++;
+      const gap =
+        i === 0 ? 35 : i === 1 ? 50 : rows[rows.length - 1].gap + (i === 2 ? 54 : 48 + ((i * 7) % 15));
+      const lanes = formations[i % formations.length];
+      const cars = lanes.map((lane, j) => ({
+        vehicle: fleet[(i + 3 * j + Math.floor(i / formations.length)) % fleet.length],
+        offset: lane * laneWidth,
+      }));
+      rows.push({ gap, cars, clearance: Infinity, passed: false });
+    }
+  }
+  function reset() {
+    rows.length = 0;
+    sequence = 0;
+    previousPass = undefined;
+    fill();
+  }
+  reset();
+
+  function step(dt: number, advance: number, offset: number, vehicle: Vehicle): Reward | "crash" | undefined {
+    const player = sizes[vehicle];
+    if (Math.abs(offset) + player.halfWidth >= barrier) return "crash";
+    if (previousPass) previousPass.travel += advance;
+    // At very low speed, match the queue to the player instead of sending cars up from behind.
+    const closing = advance - Math.min(9 * dt, advance * 0.85);
+    let reward: Reward | undefined;
+    for (const row of rows) {
+      row.gap -= closing;
+      if (row.passed || row.gap > 5) continue;
+      let clear = true;
+      for (const car of row.cars) {
+        const other = sizes[car.vehicle];
+        const reach = player.halfLength + other.halfLength;
+        if (row.gap >= -reach) clear = false;
+        if (Math.abs(row.gap) > reach) continue;
+        const margin = Math.abs(offset - car.offset) - player.halfWidth - other.halfWidth;
+        if (margin < 0) return "crash";
+        row.clearance = Math.min(row.clearance, margin);
+      }
+      if (!clear) continue;
+      // Credit the manoeuvre only after the rear of the player has cleared the entire row.
+      row.passed = true;
+      // A wide open lane between cars is a normal pass. Only narrow gaps earn a weave.
+      const right = row.cars.findIndex((car) => car.offset > offset);
+      const between = right > 0 && row.cars[right].offset - row.cars[right - 1].offset < 1.6 * laneWidth;
+      const closest = row.cars.reduce((a, b) =>
+        Math.abs(a.offset - offset) <= Math.abs(b.offset - offset) ? a : b,
+      );
+      const side = Math.sign(offset - closest.offset);
+      const switched =
+        previousPass &&
+        previousPass.travel < 110 &&
+        previousPass.side !== side &&
+        Math.abs(offset - previousPass.offset) > laneWidth * 0.72;
+      reward = between || switched ? "weave" : row.clearance < 0.75 ? "near" : "pass";
+      previousPass = between ? undefined : { side, offset, travel: 0 };
+    }
+    if (rows[0].gap < -16) rows.shift();
+    fill();
+    return reward;
+  }
+  return { rows, step, reset };
+}

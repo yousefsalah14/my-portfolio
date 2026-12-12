@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "en": {
+    "about": "I studied computer science at Helwan University. My path took me from teaching programming to building learning platforms and client websites.",
+    "roles": "I work on both sides of a web app. I also taught coding at iSchool and led Evaaz’s competition team for WAICY 2025.",
+    "services": "I can help you plan an interface, connect it to an API and get the finished app running in production.",
+    "projects": "Here’s what I built and where I contributed. Pick a project to see the actual screens and the work behind them.",
+    "skills": "I use React and Next.js for interfaces and NestJS for APIs. Here are a few tools I use across the stack.",
+    "testimonials": "Here’s how people I’ve worked with describe the experience. You can read their feedback or watch the video in the full section.",
+    "contact": "You made it to Cairo Tower! Have a project or a role in mind? Send me a message."
+  },
+  "ar": {
+    "about": "درست علوم الحاسب في جامعة حلوان. بدأت بتدريس البرمجة ثم طوّرت منصات تعليمية ومواقع للعملاء.",
+    "roles": "أطوّر واجهات الويب والخدمات الخلفية. درّست البرمجة في iSchool وقدت فريق Evaaz في مسابقة WAICY لعام 2025.",
+    "services": "أساعدك في تصميم الواجهة وربطها بالخدمات البرمجية ونشر التطبيق ليصبح جاهزًا للاستخدام.",
+    "projects": "هذه نماذج من أعمالي. اختر مشروعًا لترى شاشاته وتعرف ما طوّرته فيه.",
+    "skills": "أستخدم React وNext.js لتطوير الواجهات وNestJS لبناء واجهات برمجية. إليك بعض الأدوات التي أستخدمها.",
+    "testimonials": "هكذا يصف من عملوا معي تجربتهم. يمكنك قراءة آرائهم أو مشاهدة الفيديو في القسم الكامل.",
+    "contact": "وصلنا إلى برج القاهرة! هل لديك مشروع أو فرصة عمل في ذهنك؟ يسعدني أن ترسل لي رسالة."
+  }
+}

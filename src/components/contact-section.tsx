@@ -32,15 +32,16 @@ export function ContactSection({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <section id="contact" className={`container ${styles.section}`} aria-labelledby="contact-title" tabIndex={-1}>
-      <div className={styles.panel} data-reveal="card">
-        <div className={styles.introduction}>
+    <section id="contact" data-scroll-section className={`container ${styles.section}`} aria-labelledby="contact-title" tabIndex={-1}>
+      <span data-section-rule aria-hidden="true" />
+      <div className={styles.panel}>
+        <div className={styles.introduction} data-reveal="copy">
           <p className={styles.eyebrow}>{copy.nav.contact}</p>
           <h2 id="contact-title" className={styles.title}>{copy.contact.title}<span>.</span></h2>
           <p className={styles.intro}>{copy.contact.intro}</p>
         </div>
 
-        <div className={styles.stage} aria-hidden="true">
+        <div className={styles.stage} data-scroll-media aria-hidden="true">
           <div className={styles.orbits} />
           <Image
             className={styles.portrait}

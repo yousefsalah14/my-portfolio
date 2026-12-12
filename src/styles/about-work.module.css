@@ -80,6 +80,10 @@
   block-size: auto;
 }
 
+.portraitFrame picture {
+  display: contents;
+}
+
 .profileDetails {
   display: grid;
   gap: var(--space-3);
@@ -185,6 +189,7 @@
 }
 
 .tab {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
@@ -199,8 +204,29 @@
 }
 
 .tab[aria-selected="true"] {
-  box-shadow: inset 0 -2px var(--color-accent);
   color: var(--color-text);
+}
+
+.tabMarker,
+.employerMarker {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.employerMarker {
+  inset-inline: var(--space-2);
+  inset-block-end: -1px;
+}
+
+.tab[aria-selected="true"] .tabMarker,
+.employerChoice[aria-pressed="true"] .employerMarker {
+  visibility: visible;
+  z-index: 1;
 }
 
 .tab:focus-visible {
@@ -487,6 +513,11 @@
 }
 
 @media (hover: hover) {
+  .tab:hover,
+  .employerChoice:hover {
+    color: var(--color-text);
+  }
+
   .employerArrow:hover:not([aria-disabled="true"]) {
     border-color: var(--color-accent);
   }
@@ -652,7 +683,8 @@
     grid-auto-columns: auto;
     overflow: visible;
     margin-inline-start: .3125rem;
-    padding: 0 0 0 var(--index-indent);
+    padding: 0;
+    padding-inline-start: var(--index-indent);
     border-inline-start: 1px solid var(--color-border);
     scroll-snap-type: none;
   }
@@ -662,20 +694,26 @@
     border-color: transparent;
   }
 
-  .employerChoice::before {
-    content: "";
+  .employerChoice::before,
+  .employerMarker {
     position: absolute;
-    inset-block-start: calc(50% - .3125rem);
-    inset-inline-start: calc(-1 * var(--index-indent) - .375rem);
-    inline-size: .625rem;
-    block-size: .625rem;
+    box-sizing: border-box;
+    inset: auto;
+    inset-block-start: calc(50% - .4375rem);
+    inset-inline-start: calc(-1 * var(--index-indent) - .53125rem);
+    inline-size: .875rem;
+    block-size: .875rem;
     border: 2px solid var(--color-bg);
     border-radius: 50%;
+  }
+
+  .employerChoice::before {
+    content: "";
     background: var(--color-border);
   }
 
-  .employerChoice[aria-pressed="true"]::before {
-    background: var(--color-accent);
+  .employerMarker {
+    box-shadow: 0 0 0 3px var(--color-track);
   }
 
   .employerText > span,
@@ -685,7 +723,12 @@
 
   .employerChoice > svg {
     flex: none;
-    transform: rotate(-90deg);
+    transform: rotate(calc(-90deg * var(--reading-direction)));
+  }
+
+  .employerChoice[aria-pressed="true"] > svg {
+    color: var(--color-accent-hover);
+    transform: translateX(calc(.25rem * var(--reading-direction))) rotate(calc(-90deg * var(--reading-direction)));
   }
 
   .employerChoice .companyLogo {
@@ -702,6 +745,22 @@
   .roleFacts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .employerIndex {
+    scroll-behavior: smooth;
+  }
+
+  .employerChoice > svg,
+  .employerArrow svg,
+  .mobileProfile summary svg {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .employerArrow:active:not([aria-disabled="true"]) svg {
+    transform: scale(.82);
   }
 }
 

@@ -161,10 +161,7 @@
 
 .service[open] .indicator {
   color: var(--color-accent-hover);
-}
-
-.service[open] .indicator::after {
-  transform: rotate(0deg);
+  transform: rotate(45deg);
 }
 
 .body {
@@ -236,15 +233,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .service[open] :is(.scope, .technology) {
-    animation: service-content-in 340ms var(--ease-out) backwards;
+  .service[open] .body {
+    animation: service-content-in 160ms var(--ease-out) backwards;
   }
 
-  .service[open] .technology {
-    animation-delay: 50ms;
-  }
-
-  .indicator::after {
+  .indicator {
     transition: transform var(--duration-fast) var(--ease-out);
   }
 
@@ -258,6 +251,6 @@
 }
 
 @keyframes service-content-in {
-  from { opacity: .62; transform: translateY(.5rem); }
+  from { opacity: .68; transform: translateY(.25rem); }
   to { opacity: 1; transform: none; }
 }

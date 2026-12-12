@@ -10,8 +10,7 @@
   object-fit: contain;
   color: var(--color-accent-hover);
   filter: var(--tone, brightness(1))
-    drop-shadow(0 calc(var(--size) * .07) calc(var(--size) * .085) var(--shadow))
-    drop-shadow(0 0 calc(var(--size) * .12) color-mix(in srgb, var(--color-accent) 21%, transparent));
+    drop-shadow(0 2px 3px var(--shadow));
 }
 
 :global([data-theme="light"]) .icon {

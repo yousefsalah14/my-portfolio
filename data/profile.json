@@ -14,6 +14,7 @@
     "email_url": "mailto:yousefsalah1242003@gmail.com",
     "phone": "+20 120 150 1922",
     "phone_url": "tel:+201201501922",
+    "portfolio": "https://yousefsalah.com/",
     "github": "https://github.com/yousefsalah14",
     "linkedin": "https://www.linkedin.com/in/yousef-salah12"
   },
@@ -25,7 +26,7 @@
     "height": 1280
   },
   "portrait_alt": "Yousef Salah Yousef holding an IEEE Helwan Student Branch award",
-  "seo_description": "Yousef Salah is a full-stack developer at Digitas ME in Cairo, Egypt. Explore his work on web applications and learning platforms, including Evaaz LMS.",
+  "seo_description": "Yousef Salah is a full-stack developer at Digitas ME in Cairo, Egypt. Explore his React and Node.js projects, from travel booking to online learning.",
   "minimum_years_of_experience": 2,
   "languages": [
     {
@@ -39,12 +40,12 @@
   ],
   "cv": {
     "pdf": "/documents/Yousef-Salah-CV.pdf",
-    "editable_source": "data/cv/Yousef-Salah-Enhanced-CV.docx"
+    "editable_source": "data/cv/Yousef-Salah-CV.docx"
   },
   "availability": null,
   "hourly_rate": null,
   "testimonials": [],
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-12",
   "source_ids": [
     "enhanced-cv",
     "user-confirmations"

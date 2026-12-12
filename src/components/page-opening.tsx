@@ -32,7 +32,7 @@ export function PageOpening({ locale }: { locale: Locale }) {
         <div className={styles.meter}>
           <span className={styles.track} />
           <div className={styles.metadata}>
-            <bdi lang="en">{profile.title}</bdi>
+            <bdi>{profile.localTitle}</bdi>
             <span>{profile.location.city}</span>
           </div>
         </div>

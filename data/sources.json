@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-12",
   "content_language": "en",
   "items": [
     {
@@ -30,7 +30,7 @@
     {
       "id": "user-confirmations",
       "kind": "conversation",
-      "note": "User confirmed Digitas ME / Publicis Groupe from August 2026, end of prior current jobs July 2026, client website development, the WAICY 2025 Competition Team Lead role and the WAICY KSA Summer Program LMS Engineer role."
+      "note": "Yousef confirmed Digitas ME / Publicis Groupe from August 2026, StayExpo through July 2026, Shift Up Solutions through August 2026, client website development, his WAICY competition lead and summer LMS roles, and the count of 30 students awarded at ICAN."
     },
     {
       "id": "evaaz-waicy-landing",
@@ -71,6 +71,13 @@
       "label": "Saudi Press Agency",
       "url": "https://www.spa.gov.sa/N2467260",
       "note": "The Saudi Press Agency reported first place globally and 26 awards for Saudi Arabia as a whole."
+    },
+    {
+      "id": "waicy-ican",
+      "kind": "official-results",
+      "label": "ICAN awards ceremony",
+      "url": "https://www.spa.gov.sa/ar/w2501194",
+      "note": "The Saudi Press Agency confirms the recognition of WAICY participants at ICAN in Riyadh. Yousef supplied the student count."
     },
     {
       "id": "evaaz-waicy-ksa-recap",
@@ -148,7 +155,7 @@
     {
       "id": "user-confirmed-skills",
       "kind": "conversation",
-      "note": "Yousef confirmed Elasticsearch and Linux for the Skills section."
+      "note": "Yousef confirmed Elasticsearch, Linux, Python, VPS administration, Adobe Experience Manager (AEM) and Sitecore Content Hub ONE (CH1)."
     }
   ],
   "conventions": {

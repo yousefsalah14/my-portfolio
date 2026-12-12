@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-12",
+  "content_language": "en",
+  "heading": "Roles I Can Take On",
+  "contact": "Discuss a role",
+  "groups": [
+    {
+      "id": "engineering",
+      "label": "Software engineering",
+      "items": [
+        {
+          "id": "frontend",
+          "title": "Frontend Developer",
+          "summary": "I built the Arabic and English WAICY website with Next.js, giving families and schools separate paths to registration."
+        },
+        {
+          "id": "backend",
+          "title": "Backend Developer",
+          "summary": "At Shift Up Solutions, I built REST APIs with NestJS and delivered live updates using WebSockets and Server-Sent Events."
+        },
+        {
+          "id": "full-stack",
+          "title": "Full Stack Developer",
+          "summary": "I built Lokalmarknaden with Next.js and NestJS, from multilingual product pages to separate permissions for buyers and sellers."
+        },
+        {
+          "id": "forward-deployed",
+          "title": "Forward Deployed Software Engineer",
+          "summary": "I can work with client teams to connect their systems and deploy software. At StayExpo, I integrated travel APIs and automated releases."
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Teaching and leadership",
+      "items": [
+        {
+          "id": "competition-lead",
+          "title": "Competition Team Lead",
+          "summary": "I led the competition team at Evaaz for WAICY 2025 and served as a judge for the Modifier 7 competition at IEEE Helwan."
+        },
+        {
+          "id": "coding-instructor",
+          "title": "Coding Instructor",
+          "summary": "At iSchool, I taught programming and artificial intelligence through hands-on projects for students in national education programs."
+        },
+        {
+          "id": "curriculum-designer",
+          "title": "Curriculum Designer",
+          "summary": "I contributed to curriculum development at Evaaz. I can help turn learning goals into coding projects that students build step by step."
+        }
+      ]
+    }
+  ]
+}

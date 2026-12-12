@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { ActionIcon } from "@/components/action-icon";
 import { labels } from "@/lib/labels";
-import type { Locale } from "@/lib/locale";
+import { portfolioPath, type Locale } from "@/lib/locale";
 import styles from "@/styles/portfolio.module.css";
 
 type NavigationLink = { id: string; label: string; href: string };
@@ -40,6 +40,7 @@ export function MobileNavigation({ locale, links, cvHref }: { locale: Locale; li
             {label}
           </a>
         ))}
+        <a className={styles.navLink} href={`${portfolioPath(locale)}drive/`}>{copy.home.interactive} <ActionIcon name="right" /></a>
         <a className={styles.navLink} href={cvHref} download>{copy.downloadCv} <ActionIcon name="download" /></a>
       </nav>
     </details>

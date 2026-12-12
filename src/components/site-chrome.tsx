@@ -3,6 +3,7 @@ import context from "@data/portfolio-context.json";
 import profile from "@data/profile.json";
 import { ActionIcon } from "@/components/action-icon";
 import { ContactSection } from "@/components/contact-section";
+import { DriveLink } from "@/components/drive-link";
 import { MobileNavigation } from "@/components/mobile-navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { labels } from "@/lib/labels";
@@ -65,6 +66,7 @@ function SiteHeader({ locale, slug }: { locale: Locale; slug?: string }) {
             <ActionIcon name="download" />
           </a>
         </div>
+        {!slug && <DriveLink locale={locale} variant="shortcut" />}
       </div>
     </header>
   );

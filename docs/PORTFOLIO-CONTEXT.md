@@ -4,7 +4,7 @@
 
 Review the homepage and project case studies locally before deploying.
 
-The navigation order is About & Work, Services, Projects, Skills, Testimonials and Contact. Contact links to the footer.
+The navigation order is About & Work, Roles, Services, Projects, Skills, Testimonials and Contact. Contact links to the footer.
 
 ## About & Work
 
@@ -16,6 +16,10 @@ Education uses entry icons. All four IEEE Helwan Student Branch cards show the b
 
 At Evaaz, Yousef was **EdTech Developer & Full Stack Developer (Remote)** from April 2024 to December 2025. His Evaaz program contributions include **Competition Team Lead** for WAICY 2025 and **LMS Engineer** for the WAICY KSA Summer Program. The LMS work includes role-based workspaces, course and project workflows, team management, and progress reporting. [Evaaz program recap](https://waicy.evaaz.com/ar) · [WAICY 2025 results](https://www.waicy.org/waicy-2025/) · [WAICY KSA Summer Program](https://www.waicy.org/waicy-2026-ksa/)
 
+## Roles
+
+The Roles section follows About & Work. It groups potential roles by software engineering and teaching and leadership. Each role includes an example from Yousef’s work. Keep potential roles separate from job titles in the work timeline. The English and Arabic pages render the full list in the initial HTML with a link to Contact.
+
 ## Visual direction
 
 The homepage follows the editorial structure of [Hon Tran v2](https://www.hontran.dev/v2). Use an oversized name, tight metadata, a short introduction and generous space around the content. Yousef's original palette, photos and project content give it its own identity.
@@ -24,8 +28,8 @@ The homepage follows the editorial structure of [Hon Tran v2](https://www.hontra
 - Accent: `#1eaa98` teal.
 - The background uses subtle circuit rings, a dot field and a low-contrast teal glow.
 - Exact hero title: **Yousef Salah**.
-- Show the opening count on homepage visits and refreshes. The oversized name closes the hero at every width and enters when it comes into view. On phones, the character and profile details share a panel above the contact buttons.
-- The hero character takes two steps, stops and waves as the speech bubble introduces Yousef. The bubble also opens a text-only guide with shortcuts to the featured case study, CV and Contact. The transparent 4:6 artwork supplies the resting pose and fixes the face and collar during the wave. See `public/images/character/animation-spec.json` for the source illustrations and frame order.
+- Keep the brief opening count non-blocking. Group View projects, Download CV, WhatsApp and Drive my portfolio together. Keep the circular drive shortcut fixed on the right. The oversized name closes the hero at every width. On phones the character and profile details share a panel above the actions.
+- The hero character waves once, adding two steps on larger screens. The greeting stays in place and opens shortcuts to the featured case study, CV and Contact. See `public/images/character/animation-spec.json` for the compact wave sheet, full-size illustrations and frame order.
 - Use the suited portrait in the header, footer, browser tab and homepage link preview. The square Teams version is in `docs/references/character/`.
 
 ## Projects
@@ -34,7 +38,7 @@ Use [Aristide Benoist](https://aristidebenoist.com/) as the reference for how pr
 
 The mobile layout draws on the image scale and fine separators in [Basement Studio’s showcase](https://basement.studio/showcase). A compact toolbar and flat thumbnail strip leave space for the full-width preview, with project details set below it.
 
-- **Gallery.** Show one active preview and a scrollable thumbnail strip, with previous and next arrows at every screen size. On phones, place the controls and thumbnails above the image and support swiping the preview. Keep the gallery in the normal page flow and include a direct link to Skills. Preview changes are immediate when reduced motion is enabled.
+- **Gallery.** Show one active preview and a scrollable thumbnail strip, with previous and next arrows at every screen size. On phones, place the controls and thumbnails above the swipeable image and the case study link directly beneath the title. Keep thumbnail names accessible at every width. Keep the gallery in the normal page flow and include a direct link to Skills. Preview changes are immediate when reduced motion is enabled.
 - **List and Grid.** The view switch offers an image-led list on phones and a grid on larger screens. Both presentations share the category filter, project details and links. In case studies, additional screenshots use a native swipe gallery with visible previous and next controls.
 - **Project detail.** Give each project a shareable route such as `/work/evaaz-lms`. Show the available screens with captions, the contribution, verified technologies and a clearly labeled live-site link where available. Omit unknown dates and unavailable production links. Label the Evaaz LMS screenshot as the public sign-in screen.
 - **Project inquiries.** “Build something like this” opens an email draft naming the current project, with prompts about what to build, who will use it and when to launch.
@@ -66,7 +70,9 @@ Mobile-first is mandatory. Typography, timelines and images must reflow without 
 
 Motion is progressive enhancement: brief, responsive and non-blocking. Honor `prefers-reduced-motion`, retain native scrolling and avoid long intros or slow transitions. The content must remain accessible when animation is disabled.
 
-Use GSAP for the two-part hero title, scroll-linked section headings, and staggered text, image, card and statistic entrances. Use Framer Motion for role, tab and project preview changes. Big Hero Robotics is a reference for the pacing of layered text and media entrances. Keep the hero, sections and final statistics readable from the initial HTML. [Big Hero Robotics](https://bigherorobotics.com/)
+Use GSAP for the two-part hero title, project transitions and one-time section, image, card and statistic entrances. Use Framer Motion's mini module for panel changes. Keep the hero, headings and final statistics readable from the initial HTML. [Motion notes and references](THEME.md)
+
+The regular homepage remains the default. Drive my portfolio opens [Yousef Portfolio Map](INTERACTIVE-PORTFOLIO.md), the optional Three.js experience at `/drive/` or `/ar/drive/`. Keep the racing code out of the professional site’s bundles.
 
 ## Data integrity
 

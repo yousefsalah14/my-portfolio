@@ -1,12 +1,14 @@
 # Portfolio content
 
-Prepared from the enhanced CV, user corrections, and the existing verified research pack. These files provide data only; no portfolio sections are implemented.
+Prepared from the enhanced CV, user corrections and verified project records.
 
 | File | Content |
 | --- | --- |
 | `profile.json` | Name, biography, contacts, interests and current role |
+| `roles.json` | Prospective roles with examples from engineering and education |
+| `arabic.json` | Arabic profile, roles, experience, projects, services and testimonials |
 | `cv.json` | Structured CV references and document paths |
-| `work-timeline.json` | Six employment entries, with original date precision |
+| `work-timeline.json` | Six employment entries and the Elsewedy Electric internship, with original date precision |
 | `activity-timeline.json` | Volunteering, teaching, awards and judging; undated entries remain undated |
 | `projects.json` | Client and technical projects with descriptions, contributions, categories, skills, and screenshots |
 | `skills.json` | Skills from the CV, projects, public GitHub code, and user confirmations |
@@ -15,7 +17,7 @@ Prepared from the enhanced CV, user corrections, and the existing verified resea
 | `categories.json` | Project and skill category labels |
 | `sources.json` | Evidence references and uncertainty conventions |
 | `testimonials.json` | Testimonial text and video, speaker attribution and display approval |
-| `cv/` | PDF, editable Word file and extracted source text |
+| `cv/` | Local CV sources and the original supporting documents. Only the downloadable PDF belongs in `public/documents/` |
 
 Import individual JSON files with `@data/profile.json`, or use the named exports in `@data/index`. JSON uses `snake_case`. Dates are ISO years or year-months; `null` means unknown, not zero. Avoid automatic day-level sorting of undated awards.
 
