@@ -37,21 +37,5 @@ jobs:
       - name: Publish and verify the release
         env:
           PORTFOLIO_DEPLOY_KEY: ${{ secrets.PORTFOLIO_DEPLOY_KEY }}
-        run: |
-          set -euo pipefail
-          latest_commit=$(git ls-remote origin refs/heads/main | cut -f 1)
-          if [[ "$latest_commit" != "$GITHUB_SHA" ]]; then
-            echo "A newer commit is on main. Skipping this release."
-            exit 0
-          fi
-
-          umask 077
-          deploy_dir=$(mktemp -d "$RUNNER_TEMP/portfolio-deploy.XXXXXX")
-          trap 'rm -rf "$deploy_dir"' EXIT
-          printf '%s\n' "$PORTFOLIO_DEPLOY_KEY" > "$deploy_dir/key"
-          unset PORTFOLIO_DEPLOY_KEY
-          tar -czf "$deploy_dir/site.tar.gz" -C out .
-          ssh -T -i "$deploy_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
-            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=.github/portfolio-vps-known-hosts \
-            -o ConnectTimeout=15 -o ServerAliveInterval=15 \
-            portfolio-deploy@187.124.32.6 "publish $GITHUB_SHA" < "$deploy_dir/site.tar.gz"
+        timeout-minutes: 7
+        run: bash scripts/deploy-portfolio.sh
