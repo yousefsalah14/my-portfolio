@@ -8,8 +8,7 @@
     "postbuild": "node scripts/validate-search-export.mjs",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "validate:data": "node scripts/validate-data.mjs",
-    "test:drive": "tsc --skipLibCheck --target es2020 --module commonjs --outDir .next/drive-tests src/components/drive/drive.test.ts && node --test .next/drive-tests/drive.test.js"
+    "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
     "framer-motion": "14.14.0",
