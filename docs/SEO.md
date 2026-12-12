@@ -18,7 +18,9 @@ The preview sends `noindex, nofollow` and lets crawlers read it. Its sitemap sta
 NEXT_PUBLIC_SITE_URL=https://yousefsalah.com SITE_INDEXABLE=true PORTFOLIO_STATIC_EXPORT=1 npm run build
 ```
 
-The workflow uses the repository secret `PORTFOLIO_DEPLOY_KEY` and verifies the VPS against the host key in `.github/portfolio-vps-known-hosts`. The VPS installs `scripts/publish-portfolio.py` as `/usr/local/libexec/yousef-portfolio-publish` and restricts the deployment account to that command. It switches the `current` symlink only after validating the export and restores the previous release if live verification fails.
+The workflow runs `scripts/deploy-portfolio.sh` with the repository secret `PORTFOLIO_DEPLOY_KEY` and verifies the VPS against the host key in `.github/portfolio-vps-known-hosts`. Each attempt checks that the commit is still the tip of `main`. Upload and verification have a combined limit of 100 seconds per attempt. Only connection failures, timeouts and temporary publisher errors are retried, up to three attempts in total.
+
+The VPS restricts the deployment account to `/usr/local/libexec/yousef-portfolio-publish`. An administrator must update that file separately when `scripts/publish-portfolio.py` changes. The publisher gives each upload a private staging directory and 45 seconds to finish extraction. It takes the release lock only after validating the export, switches the `current` symlink atomically and restores the previous release if live verification fails.
 
 1. Check that the homepage and a case study in both languages return `200`, use their own canonical URLs, and allow indexing in HTML and HTTP headers. Confirm `www.yousefsalah.com` redirects to the canonical origin.
 2. Check that `/robots.txt` advertises `/sitemap.xml` and the sitemap lists each English and Arabic page with language alternates, the profile portrait and project covers.
