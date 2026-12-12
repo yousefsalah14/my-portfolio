@@ -52,14 +52,11 @@ export function portfolioMetadata(locale: Locale, project?: Project): Metadata {
   const cover = project && projectCover(project);
   const image = cover
     ? { url: new URL(cover.path, site.url).href, alt: cover.caption }
-    : { ...shareImage, url: new URL(shareImage.url, site.url).href, alt: labels[locale].about.portrait };
-  const previewImage = project ? image : {
-    url: profilePortraitUrl,
-    type: "image/webp",
-    width: person.portrait.width,
-    height: person.portrait.height,
-    alt: person.portrait_alt,
-  };
+    : {
+        ...shareImage,
+        url: new URL(shareImage.url, site.url).href,
+        alt: `${labels[locale].about.portrait} — ${person.localTitle}`,
+      };
 
   return {
     title,
@@ -75,7 +72,7 @@ export function portfolioMetadata(locale: Locale, project?: Project): Metadata {
       title,
       description,
       url,
-      images: [previewImage],
+      images: [image],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };

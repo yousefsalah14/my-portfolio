@@ -124,10 +124,16 @@ for (const project of [null, ...caseStudies]) {
       assert.deepEqual(person?.sameAs, [profile.contacts.github, profile.contacts.linkedin], `Profile links at ${path}`);
       assert.equal(page?.primaryImageOfPage?.url, portraitUrl, `Primary image at ${path}`);
       assert.equal(person?.image, portraitUrl, `Profile image in structured data at ${path}`);
-      assert.equal(metadata["og:image"], portraitUrl, `Preferred preview image at ${path}`);
       assert.equal(metadata["og:site_name"], profile.display_name, `Open Graph site name at ${path}`);
-      assert.equal(metadata["twitter:image"], new URL(shareImage, origin).href, `Wide preview image at ${path}`);
-      assert(metadata["twitter:image:alt"]?.includes(localizedProfile.display_name), `Wide preview image alt at ${path}`);
+      for (const prefix of ["og", "twitter"]) {
+        assert.equal(metadata[`${prefix}:image`], new URL(shareImage, origin).href, `${prefix} share card at ${path}`);
+        const alt = metadata[`${prefix}:image:alt`];
+        assert(alt?.includes(localizedProfile.display_name) && alt.includes(localizedProfile.title),
+          `${prefix} share card name and title at ${path}`);
+      }
+      assert.equal(metadata["og:image:type"], "image/png", `Open Graph image type at ${path}`);
+      assert.equal(metadata["og:image:width"], "1200", `Open Graph image width at ${path}`);
+      assert.equal(metadata["og:image:height"], "630", `Open Graph image height at ${path}`);
       const website = graph.find((item) => item["@type"] === "WebSite");
       assert.equal(website?.name, profile.display_name, `Site name at ${path}`);
       assert.equal(website?.url, languages.en, `Website origin at ${path}`);
