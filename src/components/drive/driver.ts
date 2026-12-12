@@ -35,6 +35,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
   const audio = createMotor(events.audioBlocked);
   const traffic = createTraffic();
   let score = 0;
+  let startPending = true;
   const picked = new Set<number>();
   const held = new Set<Control>();
   let vehicleId: Vehicle = "racer";
@@ -64,7 +65,6 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
       if (kmh === 100) events.challenge({ goal: "sprint" });
       lastSpeed = kmh;
       events.speed(kmh);
-      audio.speed(kmh);
     }
     const moving = !braking && (speed > 0 || cruiseSpeed > 0);
     if (driving !== moving) {
@@ -129,7 +129,6 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
       speed -= 32 * dt;
       // When the speedometer reads zero, releasing the brake must leave the car parked.
       if (speed < 0.5 / 3.6) speed = 0;
-      if (oldSpeed > 0 && speed === 0) audio.stop();
       // Releasing the brake maintains the new speed until the driver accelerates.
       cruiseSpeed = speed;
     } else {
@@ -150,6 +149,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     if (outcome === "crash") {
       const finalScore = score;
       resetRun(0);
+      startPending = true;
       events.section(0);
       events.crash(finalScore);
       return "crash";
@@ -233,11 +233,14 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
       held.delete("brake");
       brakeTime = 0;
       cruiseSpeed = cruise;
-      audio.start();
+      // Only the first launch and a fresh attempt after a crash get a rev.
+      if (startPending) {
+        startPending = false;
+        audio.start();
+      }
     } else if (control === "brake") {
       held.delete("race");
       laneTarget = undefined;
-      if (!speed) audio.stop();
       brakeTime = 0.24;
       boostTime = 0;
     } else {
@@ -266,10 +269,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     activateAudio: audio.activate,
     retryAudio: audio.retry,
     honk: audio.honk,
-    rev: audio.rev,
-    mute(value: boolean) {
-      audio.mute(value, speed > 0);
-    },
+    mute: audio.mute,
     race() {
       press("race");
       release("race");

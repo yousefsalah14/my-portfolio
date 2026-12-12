@@ -1034,29 +1034,6 @@
   }
 }
 
-.controls .rev {
-  width: auto;
-  padding-inline: 10px;
-  color: #9fd8ff;
-  border-color: #5983a5;
-  background: #152636;
-}
-.controls .rev kbd {
-  opacity: 0.95;
-  line-height: 1;
-}
-.controls .rev:disabled {
-  cursor: default;
-}
-@media (max-width: 68rem) {
-  .controls .rev kbd {
-    display: none;
-  }
-  .controls .rev {
-    padding-inline: 7px;
-    gap: 4px;
-  }
-}
 @media (min-width: 64rem) and (max-width: 71rem) {
   .dash {
     padding-inline: 0.6rem;
@@ -1088,19 +1065,10 @@
   .steering {
     gap: 8px;
   }
-  .steering button {
-    width: 26%;
-  }
-  .steering .horn {
-    width: 20%;
-  }
-  .steering .rev {
-    width: 25%;
-  }
 }
-@media (max-width: 22rem), (max-height: 540px) and (orientation: landscape) {
-  .steering .rev span {
-    display: none;
+@media (width < 64rem) and (min-height: 541px), (orientation: portrait) and (max-height: 540px) {
+  .steering button {
+    flex: 1;
   }
 }
 

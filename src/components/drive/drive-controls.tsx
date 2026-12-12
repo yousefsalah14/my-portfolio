@@ -5,7 +5,6 @@ import { driveCopy } from "./route";
 import styles from "./drive.module.css";
 
 const paths = {
-  rev: "M3 18a10 10 0 1 1 18 0H3Zm7-2 7-8-4 8Zm-5-4h1m2-4 1 1m3-3v1m6 5h1",
   trophy: "M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 3v5m-4 2h8",
   brake: "M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M4 5Q-2 12 4 19M20 5Q26 12 20 19M12 8v5m0 3v.1",
   race: "m3 13 9-8 9 8m-18 6 9-8 9 8",
@@ -71,13 +70,12 @@ export function DriveControls({ locale, engine, enabled, racing, muted, map, gar
       const code = event.code === "NumpadEnter" ? "Enter" : event.code;
       if ((code === "Space" || code === "Enter") && (event.target as Element)?.closest("a,button")) return;
       const control = keys[code];
-      if (!control && !["KeyH", "KeyR", "KeyM", "KeyG", "KeyE", "Enter", "Escape"].includes(code)) return;
+      if (!control && !["KeyH", "KeyM", "KeyG", "KeyE", "Enter", "Escape"].includes(code)) return;
       event.preventDefault();
       if (event.repeat) return;
       if (control) engine.current?.press(control);
       else if (code === "KeyH" || code === "Enter") engine.current?.honk();
       else if (code === "KeyG") garage();
-      else if (code === "KeyR") engine.current?.rev();
       else if (code === "KeyE") stop();
       else map();
     }
@@ -149,17 +147,6 @@ export function DriveControls({ locale, engine, enabled, racing, muted, map, gar
         >
           <Icon kind="horn" />
           <kbd>↵</kbd>
-        </button>
-        <button
-          className={styles.rev}
-          disabled={!enabled || muted}
-          aria-label={copy.rev}
-          aria-keyshortcuts="R"
-          title={copy.rev + " (R)"}
-          onClick={() => engine.current?.rev()}
-        >
-          <Icon kind="rev" /> <span>{copy.revButton}</span>
-          <kbd>R</kbd>
         </button>
         {button("right")}
       </div>

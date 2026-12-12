@@ -20,7 +20,7 @@ The seven stretches are 480 m each, making a **3.36 km** loop. On phones, the bu
 
 The fictional road connects stylized scenes of Cairo and Giza. The map shows your position in gold. Select a numbered pin, then choose **Explore stop** for the station or **Drive from here** to start its stretch. **Exit to portfolio** returns to the regular site.
 
-The garage previews the six 3D models used on the road. Their curved bodywork, reflective glass, turning front wheels and brake lights share materials and lighting. Choose the circuit racer, Porsche 911, Lamborghini, Cairo taxi, Egyptian tuk-tuk or microbus. The browser remembers your choice when local storage is available. Each vehicle has its own recorded rev, looping motor and horn. Race plays the rev and starts the motor. The game changes the loop playback rate with speed. Rev and Horn work even when parked. Mute pauses every track. Unmuting while parked plays a short rev. If media playback is blocked, **Retry sound** replays the affected clips. There is no music or radio.
+The garage previews the six 3D models used on the road. Their curved bodywork, reflective glass, turning front wheels and brake lights share materials and lighting. Choose the circuit racer, Porsche 911, Lamborghini, Cairo taxi, Egyptian tuk-tuk or microbus. The browser remembers your choice when local storage is available. Each vehicle has a recorded startup rev and horn. The first press of **Race** plays the rev once. Driving is quiet after that, including after braking, resuming, changing vehicles or unmuting. After a crash, starting a new run plays the rev again. The horn works while parked or driving. Mute stops both sounds. If the browser blocks playback, **Retry sound** retries the blocked clip. There is no music or radio.
 
 The [recording credits](../public/audio/drive/credits.txt) include sources, licences and edits. The Porsche and Lamborghini recordings feature a 911 Turbo and an Aventador SV. The other sources include a vintage racer, a parking lot rev for the taxi, a Thai tuk-tuk and a Hilux diesel for the microbus. The horns are individually selected recordings with no claim of an exact model match.
 
@@ -55,7 +55,6 @@ Open **Map** and select **Challenges** to see your progress. Crossed gates get a
 | Accelerate and cruise | Race | W or Up |
 | Slow down or stop | Tap or hold Handbrake | Space, S or Down |
 | Steer | Tap or hold an arrow, or drag on the road | A/D or Left/Right |
-| Rev the engine | Rev | R |
 | Sound the horn | Horn | Enter or H |
 | Switch vehicles | Garage | G |
 | Stop and read | Station button on phones, Explore stop or Stop here on larger screens | E from the driving surface |

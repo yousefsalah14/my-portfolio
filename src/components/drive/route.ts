@@ -51,8 +51,6 @@ const en = {
   garage: "Garage",
   instructions: "How to drive",
   horn: "Horn",
-  rev: "Rev engine",
-  revButton: "Rev",
   mute: "Mute audio",
   unmute: "Enable audio",
   retryAudio: "Retry sound",
@@ -104,7 +102,7 @@ const en = {
   units: "km/h",
   controls:
     "Tap Race to cruise or hold it to reach 100 km/h. Tap an arrow to change lanes. Hold it or drag to steer. Collect stars and icons for a boost. Use Handbrake to slow down. Tap the station button to pause and explore, or keep driving.",
-  keys: "Use WASD or the arrow keys to drive. Space brakes. Enter or H sounds the horn. R revs the engine. E stops at the station. G opens the garage and M opens the map.",
+  keys: "Use WASD or the arrow keys to drive. Space brakes. Enter or H sounds the horn. E stops at the station. G opens the garage and M opens the map.",
   places: {
     about: "Giza Plateau",
     roles: "Helwan",
@@ -128,8 +126,6 @@ const ar: typeof en = {
   garage: "الجراج",
   instructions: "طريقة القيادة",
   horn: "كلاكس",
-  rev: "ارفع صوت المحرك",
-  revButton: "زوّد",
   mute: "كتم الصوت",
   unmute: "تشغيل الصوت",
   retryAudio: "حاول تشغيل الصوت",
@@ -181,7 +177,7 @@ const ar: typeof en = {
   units: "كم/س",
   controls:
     "اضغط على «انطلق» واستمر بالضغط لتصل إلى 100 كم/س. اضغط على السهم لتغيير الحارة. اضغط مطولًا أو اسحب على الطريق للتوجيه. اجمع النجوم والرموز لتزيد سرعتك. استخدم فرامل اليد لتخفيف السرعة. اضغط على زر المحطة للتوقف واستكشافها أو واصل القيادة.",
-  keys: "استخدم WASD أو الأسهم للقيادة، والمسافة للفرامل، وEnter أو H للكلاكس، وR لرفع صوت المحرك، وE للتوقف عند المحطة، وG للجراج، وM للخريطة.",
+  keys: "استخدم WASD أو الأسهم للقيادة، والمسافة للفرامل، وEnter أو H للكلاكس، وE للتوقف عند المحطة، وG للجراج، وM للخريطة.",
   places: {
     about: "هضبة الجيزة",
     roles: "حلوان",
