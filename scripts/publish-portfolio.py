@@ -5,6 +5,7 @@ import fcntl
 import os
 from pathlib import Path
 import re
+import signal
 import sys
 import tarfile
 from tempfile import TemporaryDirectory
@@ -26,6 +27,22 @@ def extract_file(member, destination):
     if not (member.isfile() or member.isdir()):
         raise tarfile.FilterError("The export must contain only directories and regular files")
     return tarfile.data_filter(member, destination)
+
+
+def upload_expired(signum, frame):
+    print("Archive upload timed out", file=sys.stderr)
+    sys.exit(os.EX_TEMPFAIL)
+
+
+def receive_export(stage):
+    print("Receiving portfolio archive", flush=True)
+    signal.signal(signal.SIGALRM, upload_expired)
+    signal.alarm(45)
+    try:
+        with tarfile.open(fileobj=sys.stdin.buffer, mode="r|gz") as archive:
+            archive.extractall(stage, filter=extract_file)
+    finally:
+        signal.alarm(0)
 
 
 def validate_export(release):
@@ -61,17 +78,14 @@ def verify_live(release):
                 raise RuntimeError(f"Live content differs from the release at {route}")
 
 
-def publish(commit):
-    os.umask(0o022)
+def activate_release(commit, work_dir, stage):
     release = RELEASES / commit
-    with (RELEASES / ".publish.lock").open("a") as lock, TemporaryDirectory(prefix=".upload-", dir=RELEASES) as temp:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        work_dir = Path(temp)
-        stage = work_dir / "site"
-        stage.mkdir(mode=0o755)
-        with tarfile.open(fileobj=sys.stdin.buffer, mode="r|gz") as archive:
-            archive.extractall(stage, filter=extract_file)
-        validate_export(stage)
+    with (RELEASES / ".publish.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Another release holds the publish lock", file=sys.stderr)
+            sys.exit(os.EX_TEMPFAIL)
 
         previous = CURRENT.readlink()
         if release.is_symlink():
@@ -87,6 +101,19 @@ def publish(commit):
         except Exception:
             select_release(previous, work_dir)
             raise
+
+
+def publish(commit):
+    os.umask(0o022)
+    # Each upload has its own directory. A stalled client must never block other uploads.
+    with TemporaryDirectory(prefix=".upload-", dir=RELEASES) as temp:
+        work_dir = Path(temp)
+        stage = work_dir / "site"
+        stage.mkdir(mode=0o755)
+        receive_export(stage)
+        validate_export(stage)
+        print("Archive validated. Activating release.", flush=True)
+        activate_release(commit, work_dir, stage)
 
     print(f"Published and verified {commit} at {ORIGIN}")
 
