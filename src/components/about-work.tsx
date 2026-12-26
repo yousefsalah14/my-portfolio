@@ -315,6 +315,7 @@ function StatValue({ value, suffix }: { value: number; suffix?: string }) {
 export function AboutWork({ locale }: { locale: Locale }) {
   const profile = portfolioProfile(locale);
   const copy = labels[locale].about;
+  const { compactImage, spriteSheet } = context.design_direction.character.greeting;
   const profileDetails = (
     <dl className={styles.profileDetails}>
       <div>
@@ -383,7 +384,7 @@ export function AboutWork({ locale }: { locale: Locale }) {
             label: copy.workExperience,
             shortLabel: copy.work,
             content: (
-              <WorkBrowser locale={locale} character={context.design_direction.character.greeting.compactImage} roles={experienceEntries(locale).map((entry) => ({
+              <WorkBrowser locale={locale} character={{ compactImage, spriteSheet }} roles={experienceEntries(locale).map((entry) => ({
                 id: entry.id,
                 company: entry.title,
                 logo: entry.companyLogo,

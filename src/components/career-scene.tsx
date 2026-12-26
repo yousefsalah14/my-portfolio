@@ -1,4 +1,7 @@
 import Image from "next/image";
+import { useLayoutEffect, useRef } from "react";
+import { characterFrame, handIn, liftingHand, standing } from "@/lib/character-frames";
+import { motionPreference } from "@/lib/client-motion";
 import styles from "@/styles/career.module.css";
 
 // Small pixel silhouettes in the sky above each stop.
@@ -12,7 +15,93 @@ const symbols: Record<string, string> = {
   "elsewedy-electric-internship": "M12 0h9l-5 7h6L8 20l3-9H5z",
 };
 
-export function CareerScene({ role, logo, character }: { role: string; logo?: string; character: string }) {
+export type CareerCharacter = { compactImage: string; spriteSheet: string };
+type SceneProps = {
+  role: string;
+  logo?: string;
+  previousLogo?: string;
+  step: number;
+  character: CareerCharacter;
+};
+
+const walkTime = 880;
+const duration = walkTime + 160;
+const distance = 90; // Percentage of the scene between consecutive signs.
+const walkFrameCount = 20; // Two and a half cycles, landing on the opposite foot.
+const walkFrames = [
+  ...Array.from({ length: walkFrameCount }, (_, i) => ({
+    ...characterFrame(i % 8), offset: (i / walkFrameCount) * walkTime / duration,
+  })),
+  { ...characterFrame(standing), offset: walkTime / duration },
+  { ...characterFrame(liftingHand), offset: (walkTime + 80) / duration },
+  { ...characterFrame(handIn), offset: 1 },
+];
+
+export function CareerScene({ role, logo, previousLogo, step, character }: SceneProps) {
+  const street = useRef<HTMLDivElement>(null);
+  const city = useRef<SVGGElement>(null);
+  const figure = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLImageElement>(null);
+  const interruptedLead = useRef(0);
+
+  useLayoutEffect(() => {
+    const ground = street.current;
+    const skyline = city.current;
+    const actor = figure.current;
+    const atlas = sheet.current;
+    const facing = atlas?.parentElement;
+    const start = interruptedLead.current;
+    interruptedLead.current = 0;
+    if (!step || !ground || !skyline || !actor || !atlas || !facing || !Element.prototype.animate) return;
+    const preference = window.matchMedia(motionPreference);
+    if (!preference.matches || document.hidden || !atlas.complete || !atlas.naturalWidth) return;
+
+    // Let the walker get a head start, then have the camera catch up as he stops.
+    // Both tracks use scene coordinates so his planted foot moves with the ground.
+    const path = [
+      { offset: 0, lead: start * step },
+      { offset: .22, lead: 9 },
+      { offset: .55, lead: 11 },
+      { offset: walkTime / duration, lead: 5 },
+      { offset: 1, lead: 0 },
+    ];
+    const pan = path.map(({ offset, lead }) => {
+      const progress = Math.min(1, offset * duration / walkTime);
+      return { offset, x: step * (distance * (1 - progress) + lead) };
+    });
+    const shift = (x: number) => `translateX(${x}%)`;
+    const animations = [
+      ground.animate(pan.map(({ offset, x }) => ({ offset, transform: shift(x) })), duration),
+      skyline.animate(pan.map(({ offset, x }) => ({ offset, transform: shift(x * .16) })), duration),
+      actor.animate(path.map(({ offset, lead }) => ({ offset, transform: shift(step * lead) })), duration),
+      atlas.animate(walkFrames, { duration, fill: "both" }),
+    ];
+    // The sheet faces left. The entire scene already mirrors for Arabic.
+    if (step > 0) animations.push(facing.animate(
+      [{ transform: "scaleX(-1)" }, { transform: "scaleX(-1)" }], walkTime,
+    ));
+    actor.dataset.walking = "true";
+
+    const stop = () => {
+      animations[0].onfinish = null;
+      for (const animation of animations) animation.cancel();
+      delete actor.dataset.walking;
+      preference.removeEventListener("change", stop);
+      document.removeEventListener("visibilitychange", stop);
+    };
+    animations[0].onfinish = stop;
+    preference.addEventListener("change", stop);
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      // A second tap can change destination mid-stride. Start where the walker is.
+      if (actor.dataset.walking && actor.clientWidth) {
+        const matrix = new DOMMatrixReadOnly(getComputedStyle(actor).transform);
+        interruptedLead.current = matrix.m41 * 100 / actor.clientWidth;
+      }
+      stop();
+    };
+  }, [role, step]);
+
   return (
     <div className={styles.scene} aria-hidden="true">
       <div key={role} className={styles.sky}>
@@ -35,22 +124,39 @@ export function CareerScene({ role, logo, character }: { role: string; logo?: st
           </g>
           <path d={symbols[role]} fill="var(--sun)" fillRule="evenodd" transform="translate(69 23) scale(.8)" />
           <path fill="var(--distant)" d="M0 101V70h16V54h8v7h11v18h14V60h6v-4h6v4h4v16h6v-5h12v13h13v-7h9v8h12v-9h5V62h5v-4h7v4h4v20h12V65h10v3h4v15h7V55h11v6h6v9h13V51h17v22h11v11h12V59h14V47h3v-5h6v5h5v22h11V54h20v50z" />
-          <g className={styles.city}>
-            <use href="#city-blocks" fill="var(--building)" />
-            <use href="#city-blocks" fill="url(#office-lights)" />
-            <path fill="#0a1424" d="M0 120v-17h29v-9h12v-5h2v5h6v10h20v7h22v-5h9v-5h2v5h8v-9h20v9h25v-4h18v6h38V98h28v10h21V95h8v-5h6v5h7V77h3V64h1v13h6v-5h9v48z" />
-            <path fill="var(--glow)" d="M15 107h13v1H15zM40 98h6v1h-6zM115 101h12v2h-12zM179 104h4v1h-4zM263 98h9v1h-9zM270 101h5v1h-5zM285 83h6v2h-6zM275 32h2v13h-2z" />
-            <path fill="#ff8171" d="M275 30h2v2h-2zM284 62h2v2h-2zM42 87h2v2h-2z" />
+          <g ref={city}>
+            <use href="#skyline" x="-300" />
+            <use href="#skyline" x="300" />
+            <g id="skyline">
+              <use href="#city-blocks" fill="var(--building)" />
+              <use href="#city-blocks" fill="url(#office-lights)" />
+              <path fill="#0a1424" d="M0 120v-17h29v-9h12v-5h2v5h6v10h20v7h22v-5h9v-5h2v5h8v-9h20v9h25v-4h18v6h38V98h28v10h21V95h8v-5h6v5h7V77h3V64h1v13h6v-5h9v48z" />
+              <path fill="var(--glow)" d="M15 107h13v1H15zM40 98h6v1h-6zM115 101h12v2h-12zM179 104h4v1h-4zM263 98h9v1h-9zM270 101h5v1h-5zM285 83h6v2h-6zM275 32h2v13h-2z" />
+              <path fill="#ff8171" d="M275 30h2v2h-2zM284 62h2v2h-2zM42 87h2v2h-2z" />
+            </g>
           </g>
         </svg>
       </div>
-      <div className={styles.roof} />
-      {logo && (
-        <div className={styles.sign} key={logo}>
-          <Image src={logo} alt="" width={112} height={112} loading="lazy" unoptimized />
-        </div>
-      )}
-      <Image className={styles.character} src={character} alt="" width={320} height={480} loading="lazy" unoptimized />
+      <div ref={street} className={styles.street}>
+        <div className={styles.roof} />
+        {step !== 0 && previousLogo && (
+          <div className={styles.sign} key={previousLogo} style={{ marginLeft: `${-step * distance}%` }}>
+            <Image src={previousLogo} alt="" width={112} height={112} unoptimized />
+          </div>
+        )}
+        {logo && (
+          <div className={styles.sign} key={logo}>
+            <Image src={logo} alt="" width={112} height={112} unoptimized />
+          </div>
+        )}
+      </div>
+      <div className={styles.character} ref={figure}>
+        <Image src={character.compactImage} alt="" width={320} height={480} loading="lazy" unoptimized />
+        <picture>
+          <source media={motionPreference} srcSet={character.spriteSheet} />
+          <Image ref={sheet} src={character.compactImage} alt="" width={1536} height={1728} loading="lazy" unoptimized />
+        </picture>
+      </div>
     </div>
   );
 }

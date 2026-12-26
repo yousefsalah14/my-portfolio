@@ -4,16 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ActionIcon } from "@/components/action-icon";
+import { characterFrame, columns, handIn, handOut, liftingHand, standing } from "@/lib/character-frames";
 import { pageOpeningFinished } from "@/lib/client-motion";
 import { labels } from "@/lib/labels";
 import type { Locale } from "@/lib/locale";
 import styles from "@/styles/portfolio.module.css";
-
-const columns = 4;
-const standing = 8;
-const liftingHand = 9;
-const handIn = 10;
-const handOut = 11;
 
 type Pose = readonly [time: number, frame: number, x: number];
 
@@ -114,8 +109,7 @@ export function PixelGreeting({ image, compactImage, message, spriteSheet, waveS
       }));
       const frames = poses.map(([time, frame]) => ({
         offset: time / duration,
-        transform: `translate(${-(frame % columns) * 100 / columns}%, ${compact ? 0 : -Math.floor(frame / columns) * 100 / rows}%)`,
-        easing: "steps(1, end)",
+        ...characterFrame(frame, compact),
       }));
 
       animations = [sprite.animate(positions, options), atlas.animate(frames, options)];

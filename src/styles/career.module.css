@@ -203,6 +203,7 @@
 /* All layers use the same 300 × 132 pixel coordinate space. Only the artwork mirrors in Arabic. */
 .scene {
   position: relative;
+  overflow: hidden;
   align-self: end;
   width: 100%;
   aspect-ratio: 300 / 132;
@@ -227,21 +228,38 @@
   background: linear-gradient(var(--sun) 20%, var(--glow));
   mask-image: linear-gradient(black 44%, transparent 44% 46%, black 46% 54%, transparent 54% 57%, black 57% 63%, transparent 63% 67%, black 67% 72%, transparent 72% 77%, black 77%);
 }
+.street { position: absolute; inset: 0; }
 .roof {
   position: absolute;
-  inset: 88% 0 0;
+  inset: 88% -100% 0;
   background:
     linear-gradient(to bottom, var(--glow) 0 5%, var(--sky) 5% 16%, #071222 16% 28%, transparent 28%),
-    repeating-linear-gradient(to right, #14293b 0 7%, #071222 7% 7.5%);
+    linear-gradient(to right, #14293b 93.33%, #071222 93.33%) 0 0 / 2.5% 100%;
 }
 .character {
+  position: absolute;
+  inset: 0;
+  image-rendering: pixelated;
+}
+.character > img, .character picture {
   position: absolute;
   bottom: 5%;
   height: 89%;
   width: auto;
+  aspect-ratio: 2 / 3;
   left: 39%;
-  image-rendering: pixelated;
 }
+.character picture { visibility: hidden; overflow: hidden; }
+.character picture img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  width: 400%;
+  height: 300%;
+}
+.character[data-walking] > img { visibility: hidden; }
+.character[data-walking] picture { visibility: visible; }
 .sign {
   position: absolute;
   left: 65%;
@@ -299,12 +317,7 @@
   .caption h3 a:hover svg { transform: translate(10%, -10%); }
   .arrows button:active svg { transform: scale(.85); }
   .sky { animation: sunrise .34s var(--ease-out); }
-  .city { animation: arrive .4s var(--ease-out); }
-  .sign { animation: arrive .32s .06s var(--ease-out) both; }
 }
 @keyframes sunrise {
-  from { opacity: .45; transform: translateY(5%); }
-}
-@keyframes arrive {
-  from { opacity: .35; transform: translateY(12%); }
+  from { opacity: .65; }
 }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { ActionIcon } from "@/components/action-icon";
-import { CareerScene } from "@/components/career-scene";
+import { CareerScene, type CareerCharacter } from "@/components/career-scene";
 import { useHorizontalSwipe } from "@/components/use-horizontal-swipe";
 import { usePanelEntrance } from "@/components/use-panel-entrance";
 import { labels } from "@/lib/labels";
@@ -20,11 +20,10 @@ type Role = {
   details: ReactNode;
 };
 
-export function WorkBrowser({ roles, locale, character }: { roles: Role[]; locale: Locale; character: string }) {
+export function WorkBrowser({ roles, locale, character }: { roles: Role[]; locale: Locale; character: CareerCharacter }) {
   const copy = labels[locale].about;
   const direction = locale === "ar" ? -1 : 1;
-  const [selectedRole, setSelectedRole] = useState<string>();
-  const activeIndex = Math.max(0, roles.findIndex(({ id }) => id === selectedRole));
+  const [{ activeIndex, previousIndex }, setSelection] = useState({ activeIndex: 0, previousIndex: 0 });
   const activeRole = roles[activeIndex];
   const employerIndex = useRef<HTMLOListElement>(null);
   const roleDetails = useRef<HTMLElement>(null);
@@ -35,9 +34,8 @@ export function WorkBrowser({ roles, locale, character }: { roles: Role[]; local
   if (!activeRole) return null;
 
   function selectRole(index: number, focus = false) {
-    const role = roles[index];
-    if (!role) return;
-    setSelectedRole(role.id);
+    if (!roles[index]) return;
+    if (index !== activeIndex) setSelection({ activeIndex: index, previousIndex: activeIndex });
 
     const list = employerIndex.current;
     const item = list?.children[index];
@@ -119,7 +117,13 @@ export function WorkBrowser({ roles, locale, character }: { roles: Role[]; local
               </div>
             )}
           </div>
-          <CareerScene role={activeRole.id} logo={activeRole.logo} character={character} />
+          <CareerScene
+            role={activeRole.id}
+            logo={activeRole.logo}
+            previousLogo={roles[previousIndex]?.logo}
+            step={Math.sign(activeIndex - previousIndex)}
+            character={character}
+          />
         </div>
         <div className={styles.details} key={activeRole.id} id={`work-role-${activeRole.id}`}>
           {activeRole.details}
