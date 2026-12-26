@@ -2,9 +2,19 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { portfolioPath, type Locale } from "@/lib/locale";
-import { driveCopy, leg, numberLabel, pickupsPerLeg, vehicles, type Vehicle, type Stop } from "./route";
+import {
+  difficulties,
+  driveCopy,
+  leg,
+  numberLabel,
+  pickupsPerLeg,
+  vehicles,
+  type Difficulty,
+  type Vehicle,
+  type Stop,
+} from "./route";
 import { RaceLine, RacePanel } from "./race-panel";
-import type { RaceStatus, Standing } from "./race";
+import { raceTime, type RaceStatus, type Standing } from "./race";
 import { points, type Reward } from "./traffic";
 import { CircuitMap } from "./circuit-map";
 import { ChallengeList, useChallenges } from "./challenges";
@@ -17,7 +27,7 @@ type Props = {
   name: string;
   avatar: string;
   stops: Stop[];
-  projects: { name: string; text: string; image?: string; href: string; label?: string }[];
+  projects: { name: string; text: string; image?: string; href: string }[];
   contacts: { label: string; url: string }[];
 };
 const bestScoreKey = "yousef-drive-best";
@@ -34,11 +44,14 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
   const fractionRef = useRef(0);
   const progress = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const swipe = useRef<{ id: number; x: number; time: number; moved: boolean } | null>(null);
+  const swipe = useRef<{ id: number; x: number; y: number; time: number; moved: boolean } | null>(null);
   const [vehicle, setVehicle] = useState<Vehicle>("racer");
   const [audioBlocked, setAudioBlocked] = useState(false);
   const [muted, setMuted] = useState(false);
   const [boosted, setBoosted] = useState(false);
+  const [charge, setCharge] = useState(0);
+  const [firing, setFiring] = useState(false);
+  const [level, setLevel] = useState<Difficulty>("sport");
   const [atStation, setAtStation] = useState(false);
   const [showSidePanel, setShowSidePanel] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -156,6 +169,10 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
           challenge: report,
           collect: setCollected,
           boost: setBoosted,
+          nitro(value, active) {
+            setCharge(value);
+            setFiring(active);
+          },
           station(visible) {
             setAtStation(visible);
             if (!visible) setDismissed(false);
@@ -231,6 +248,10 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
   }, [ready, muted]);
 
   useEffect(() => {
+    if (ready) engine.current?.gold(challenges.gold);
+  }, [ready, challenges.gold]);
+
+  useEffect(() => {
     const popup = dialog.current!;
     if (panel) {
       setBonus(undefined);
@@ -247,11 +268,11 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     }
   }, [panel, current, showGoals]);
 
-  function changeMode(competition: boolean) {
+  function changeMode(competition: boolean, difficulty = level) {
     swipe.current = null;
     setBonus(undefined);
     setPanel(null);
-    engine.current?.setRace(competition);
+    engine.current?.setRace(competition, difficulty);
     dashboard.current?.focus({ preventScroll: true });
   }
   function openGarage() {
@@ -325,7 +346,14 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     const start = swipe.current;
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
-    if (!start.moved && Math.abs(dx) < 8) return;
+    if (!start.moved) {
+      const dy = event.clientY - start.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        swipe.current = null;
+        return;
+      }
+    }
     start.moved = true;
     const lanePixels = Math.min(96, event.currentTarget.clientWidth * 0.14);
     engine.current?.steer(dx / lanePixels);
@@ -353,15 +381,22 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
     </a>
   );
   return (
-    <main className={styles.game} ref={dashboard} tabIndex={-1} aria-label={copy.title}>
+    <main className={styles.game} ref={dashboard} tabIndex={-1} aria-label={copy.title} data-nitro={firing}>
       <h1 className="sr-only">{copy.title}</h1>
       <canvas
         ref={canvas}
         aria-hidden="true"
         onPointerDown={(event) => {
-          if (!event.isPrimary || event.button !== 0) return;
+          // A thumb on Drive makes the steering finger a secondary pointer.
+          if (swipe.current || event.button !== 0 || panel || !ready) return;
           event.currentTarget.setPointerCapture(event.pointerId);
-          swipe.current = { id: event.pointerId, x: event.clientX, time: event.timeStamp, moved: false };
+          swipe.current = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            time: event.timeStamp,
+            moved: false,
+          };
         }}
         onPointerMove={steerSwipe}
         onPointerUp={releaseSwipe}
@@ -376,6 +411,26 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
             <span>{name}</span>
           </div>
         </div>
+        {grid && (
+          <label className={styles.difficulty}>
+            <Icon kind="race" />
+            <select
+              aria-label={copy.difficulty}
+              value={level}
+              onChange={(event) => {
+                const next = event.target.value as Difficulty;
+                setLevel(next);
+                changeMode(true, next);
+              }}
+            >
+              {difficulties.map((id) => (
+                <option key={id} value={id}>
+                  {copy.levels[id]}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <button
           aria-label={muted ? copy.unmute : copy.mute}
           title={muted ? copy.unmute : copy.mute}
@@ -444,7 +499,17 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
             <Icon kind="flag" /> {copy.raceMode}
           </button>
         </div>
-        {grid && <p className={styles.raceTip}>{copy.raceTip}</p>}
+        {grid && (
+          <p className={styles.raceTip}>
+            {race.hasGhost && race.best ? (
+              <>
+                {copy.ghost} · <bdi dir="ltr">{raceTime(race.best, true)}</bdi>
+              </>
+            ) : (
+              copy.raceTip
+            )}
+          </p>
+        )}
         {race?.draft && !panel && (
           <div className={styles.draft} role="status" data-state={race.draft}>
             <Icon kind="race" /> {copy.draft[race.draft]}
@@ -506,6 +571,8 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
         driving={driving}
         startRace={grid}
         muted={muted}
+        charge={charge}
+        firing={firing}
         garage={openGarage}
         map={openMenu}
         stop={stopHere}
@@ -602,6 +669,8 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
             race={race}
             vehicle={vehicle}
             order={order}
+            level={level}
+            collected={collected}
             resume={closePanel}
             changeMode={changeMode}
           />
@@ -615,6 +684,7 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
                 <button key={id} onClick={() => switchCar(id)} aria-pressed={id === vehicle}>
                   <canvas width={330} height={180} aria-hidden="true" />
                   <span>{copy.vehicles[id]}</span>
+                  <small>{copy.traits[id]}</small>
                 </button>
               ))}
             </div>
@@ -691,7 +761,6 @@ export function Drive({ locale, name, avatar, stops, projects, contacts }: Props
               {stop.id === "projects" && work && (
                 <div className={styles.work}>
                   {work.image && <img src={work.image} alt="" width={420} height={190} />}
-                  {work.label && <small>{work.label}</small>}
                   <div>
                     <button
                       aria-label={copy.previous}

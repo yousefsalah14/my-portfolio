@@ -7,10 +7,12 @@ import styles from "@/styles/work-showcase.module.css";
 
 export function ProjectsSection({ locale }: { locale: Locale }) {
   return (
-    <section className={`container ${styles.section}`} id="projects" aria-labelledby="projects-title" tabIndex={-1} data-scroll-section>
-      <span data-section-rule aria-hidden="true" />
-      <SectionHeading className={styles.sectionTitle} id="projects-title">{labels[locale].projects.heading}</SectionHeading>
-      <ProjectBrowser locale={locale} projects={featuredProjects.map((project) => projectPreview(project, locale))} categories={projectCategories(locale)} />
+    <section className={styles.projects} id="projects" aria-labelledby="projects-title" tabIndex={-1} data-scroll-section>
+      <div className={`container ${styles.section}`}>
+        <span data-section-rule aria-hidden="true" />
+        <SectionHeading className={styles.sectionTitle} id="projects-title">{labels[locale].projects.heading}</SectionHeading>
+        <ProjectBrowser locale={locale} projects={featuredProjects.map((project) => projectPreview(project, locale))} categories={projectCategories(locale)} />
+      </div>
     </section>
   );
 }

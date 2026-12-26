@@ -85,25 +85,29 @@ function ProjectLinks({ projectIds = [], locale }: { projectIds?: string[]; loca
   );
 }
 
-function EntryContent({ entry, locale, showHeadingLogo = false }: { entry: Entry; locale: Locale; showHeadingLogo?: boolean }) {
+function EntryHeading({ entry, locale }: { entry: Entry; locale: Locale }) {
+  return (
+    <div className={styles.entryHeading} data-panel-piece>
+      {entry.icon && (
+        <span className={styles.entryIcon} aria-hidden="true"><ActionIcon name={entry.icon} /></span>
+      )}
+      <div>
+        <h3>
+          {entry.companyUrl
+            ? <NewTabLink locale={locale} href={entry.companyUrl} data-company-link><bdi lang="en">{entry.title}</bdi> <ActionIcon name="external" /></NewTabLink>
+            : <bdi>{entry.title}</bdi>}
+        </h3>
+        <p className={styles.subtitle}><bdi>{entry.subtitle}</bdi></p>
+      </div>
+    </div>
+  );
+}
+
+function EntryContent({ entry, locale, hideHeading = false }: { entry: Entry; locale: Locale; hideHeading?: boolean }) {
   const copy = labels[locale];
   return (
     <div className={styles.entryContent}>
-      <div className={styles.entryHeading} data-panel-piece>
-        {entry.companyLogo ? (
-          showHeadingLogo && <Image className={styles.companyLogo} src={entry.companyLogo} alt="" width={56} height={56} loading="lazy" unoptimized />
-        ) : entry.icon && (
-          <span className={styles.entryIcon} aria-hidden="true"><ActionIcon name={entry.icon} /></span>
-        )}
-        <div>
-          <h3>
-            {entry.companyUrl
-              ? <NewTabLink locale={locale} href={entry.companyUrl} data-company-link><bdi>{entry.title}</bdi> <ActionIcon name="external" /></NewTabLink>
-              : entry.title}
-          </h3>
-          <p className={styles.subtitle}><bdi>{entry.subtitle}</bdi></p>
-        </div>
-      </div>
+      {!hideHeading && <EntryHeading entry={entry} locale={locale} />}
       {entry.companyDescription ? (
         <dl className={styles.roleFacts} data-panel-piece>
           <div>
@@ -329,8 +333,6 @@ export function AboutWork({ locale }: { locale: Locale }) {
   return (
     <section className={`container ${styles.section}`} id="about" aria-labelledby="about-title" tabIndex={-1} data-scroll-section>
       <span data-section-rule aria-hidden="true" />
-      <span className={styles.anchor} id="work" aria-hidden="true" />
-      <span className={styles.anchor} id="experience" aria-hidden="true" />
       <div className={styles.profile}>
         <div className={styles.profileCopy}>
           <SectionHeading className={styles.title} id="about-title">{labels[locale].nav.about}</SectionHeading>
@@ -372,24 +374,30 @@ export function AboutWork({ locale }: { locale: Locale }) {
           <StatValue value={clientCount} />
         </div>
       </dl>
-      <AboutTabs locale={locale} tabs={[
-        {
-          id: "work",
-          label: copy.workExperience,
-          shortLabel: copy.work,
-          content: (
-            <WorkBrowser locale={locale} roles={experienceEntries(locale).map((entry) => ({
-              id: entry.id,
-              company: entry.title,
-              logo: entry.companyLogo,
-              dates: <DateRange {...entry} locale={locale} />,
-              details: <EntryContent entry={entry} locale={locale} showHeadingLogo />,
-            }))} />
-          ),
-        },
-        { id: "education", label: copy.education, content: <Entries entries={educationEntries(locale)} locale={locale} /> },
-        { id: "volunteering", label: copy.volunteering, content: <Entries entries={activityEntries(locale)} locale={locale} /> },
-      ]} />
+      <div className={styles.experience}>
+        <span className={styles.anchor} id="work" aria-hidden="true" />
+        <span className={styles.anchor} id="experience" aria-hidden="true" />
+        <AboutTabs locale={locale} tabs={[
+          {
+            id: "work",
+            label: copy.workExperience,
+            shortLabel: copy.work,
+            content: (
+              <WorkBrowser locale={locale} character={context.design_direction.character.greeting.compactImage} roles={experienceEntries(locale).map((entry) => ({
+                id: entry.id,
+                company: entry.title,
+                logo: entry.companyLogo,
+                year: entry.start?.slice(0, 4),
+                dates: <DateRange {...entry} locale={locale} />,
+                heading: <EntryHeading entry={entry} locale={locale} />,
+                details: <EntryContent entry={entry} locale={locale} hideHeading />,
+              }))} />
+            ),
+          },
+          { id: "education", label: copy.education, content: <Entries entries={educationEntries(locale)} locale={locale} /> },
+          { id: "volunteering", label: copy.volunteering, content: <Entries entries={activityEntries(locale)} locale={locale} /> },
+        ]} />
+      </div>
     </section>
   );
 }

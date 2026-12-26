@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-26",
   "content_language": "en",
   "items": [
     {
@@ -10,6 +10,7 @@
       "company": "StayExpo",
       "company_status": "confirmed",
       "client": "StayExpo",
+      "summary": "Business travelers can find hotels, compare destinations and manage their bookings in one place.",
       "description": "A corporate travel platform with hotel discovery, reservation workflows, customer interfaces, and administration tools.",
       "seo_description": "Yousef Salah developed React and Express.js features for StayExpo’s corporate travel platform, integrated third-party APIs and automated deployments.",
       "contribution": "I developed frontend and backend features, integrated third-party services and APIs, and managed servers and automated deployments.",
@@ -68,6 +69,11 @@
       ],
       "cover_image": "/projects/stay-home-2026-11-25.jpg",
       "preview_image": "/projects/previews/stayexpo.webp",
+      "spotlight": {
+        "image": "/projects/previews/stayexpo-dubai.webp",
+        "foreground": "/projects/previews/stayexpo-plane.webp",
+        "source_url": "https://stayexpo.com/home"
+      },
       "category_id": "travel"
     },
     {
@@ -77,6 +83,7 @@
       "company": null,
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Lokalmarknaden",
+      "summary": "A marketplace where shoppers find nearby growers and order directly from them.",
       "description": "A marketplace connecting local producers and customers, with product discovery, maps, cart and order workflows.",
       "seo_description": "Yousef Salah built Lokalmarknaden with Next.js and NestJS, giving buyers, sellers and admins separate access to a Swedish and English marketplace.",
       "contribution": "I built the marketplace across the frontend and backend, including multilingual interfaces and access for buyers, sellers, and administrators.",
@@ -144,6 +151,7 @@
       "company": "Evaaz",
       "company_status": "confirmed",
       "client": "Evaaz",
+      "summary": "Teachers manage courses and follow each student’s progress, from lessons to competition projects.",
       "description": "A learning platform for managing education workflows, courses, schools, learner progress, and competition projects.",
       "seo_description": "Yousef Salah used React and NestJS to build Evaaz LMS workspaces for students, instructors and admins to manage courses and track learner progress.",
       "contribution": "I developed frontend and backend learning workspaces with role-based access, reporting, real-time features, and automated deployments.",
@@ -190,12 +198,121 @@
       "category_id": "learning"
     },
     {
+      "id": "pensgate",
+      "name": "PensGate",
+      "category": "Bilingual e-commerce and advertising",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "summary": "I worked on the backend of a bilingual store for branded gifts and printing services.",
+      "description": "Businesses can browse branded gifts, compare printing services and order products in Arabic or English.",
+      "seo_description": "Yousef Salah worked on the backend of PensGate, a bilingual storefront for promotional products, printing and advertising services.",
+      "contribution": "I worked on the backend for the PensGate storefront.",
+      "capabilities": [
+        "Arabic and English storefronts",
+        "Product filters by service, category and discount",
+        "Shopping cart and multi-step checkout"
+      ],
+      "skills": [],
+      "skill_evidence": "Backend contribution confirmed by Yousef. Backend technologies have not been specified.",
+      "production_url": "https://pensgate.com/",
+      "production_note": null,
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/pensgate-services.webp",
+          "caption": "Printing, branding and promotional services in Arabic",
+          "kind": "production_capture",
+          "captured_at": "2026-12-26",
+          "source_url": "https://pensgate.com/ar/services",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/pensgate-products.webp",
+          "caption": "Product catalog with service, category and discount filters",
+          "kind": "production_capture",
+          "captured_at": "2026-12-26",
+          "source_url": "https://pensgate.com/en/products",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Yousef confirmed his backend work on the PensGate storefront and dashboard. The public project listing describes the product and its frontend.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "user-confirmations",
+        "pensgate-portfolio",
+        "pensgate-site"
+      ],
+      "cover_image": "/projects/pensgate-services.webp",
+      "preview_image": "/projects/previews/pensgate.webp",
+      "spotlight": {
+        "image": "/projects/previews/pensgate-gifts.webp",
+        "source_url": "https://pensgate.com/ar/services"
+      },
+      "category_id": "commerce"
+    },
+    {
+      "id": "pensgate-dashboard",
+      "name": "PensGate Dashboard",
+      "category": "Client operations dashboard",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "summary": "I worked on the backend of a dashboard for client projects, invoices and support.",
+      "description": "Clients and staff can track projects, review invoices and follow support requests in one workspace.",
+      "seo_description": "Yousef Salah contributed to the PensGate Dashboard backend, supporting a workspace for client projects, invoices and support tickets.",
+      "contribution": "I worked on the backend for the PensGate dashboard.",
+      "capabilities": [
+        "Separate views for clients, staff and administrators",
+        "Project updates, invoices and notifications",
+        "Support tickets and shared files"
+      ],
+      "skills": [],
+      "skill_evidence": "Backend contribution confirmed by Yousef. Backend technologies have not been specified.",
+      "production_url": "https://dashboard.pensgate.com/",
+      "production_note": "An account is required to access the dashboard.",
+      "repositories": [],
+      "screenshots": [
+        {
+          "path": "/projects/pensgate-dashboard.webp",
+          "caption": "Dashboard overview with orders and products, published by Ahmed Ezzat",
+          "kind": "published_screenshot",
+          "captured_at": null,
+          "source_url": "https://ahmedezzatportfolio.vercel.app/images/projects/pensgate-dashboard.png",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/pensgate-login.webp",
+          "caption": "Public dashboard sign-in page",
+          "kind": "production_capture",
+          "captured_at": "2026-12-26",
+          "source_url": "https://dashboard.pensgate.com/login",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Yousef confirmed his backend work on the PensGate storefront and dashboard. The public project listing describes the product and its frontend.",
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "user-confirmations",
+        "pensgate-portfolio",
+        "pensgate-dashboard-site"
+      ],
+      "cover_image": "/projects/pensgate-dashboard.webp",
+      "preview_image": "/projects/previews/pensgate-dashboard.webp",
+      "category_id": "dashboards"
+    },
+    {
       "id": "evaaz-waicy",
       "name": "Evaaz WAICY",
       "category": "Program landing website",
       "company": "Evaaz",
       "company_status": "confirmed",
       "client": "Evaaz",
+      "summary": "A guide to the WAICY competition for families, students and schools.",
       "description": "A bilingual program website with WAICY event information, past results, and registration for families, students, schools, and instructors.",
       "seo_description": "Yousef Salah built the Arabic and English WAICY website for Evaaz in Next.js, with event details, FAQs and registration paths for schools and families.",
       "contribution": "I developed the program website with campaign content, FAQs, registration pathways, and links to the learning platform.",
@@ -262,59 +379,13 @@
       "category_id": "landing-pages"
     },
     {
-      "id": "evaaz-landing",
-      "name": "Evaaz Academy Website",
-      "category": "School program website",
-      "company": "Evaaz",
-      "company_status": "confirmed",
-      "client": "Evaaz",
-      "description": "An Arabic website introducing Evaaz’s programming, AI, and robotics programs for schools in Saudi Arabia.",
-      "seo_description": "Yousef Salah contributed to Evaaz Academy’s Arabic homepage, which introduces programming, AI, and robotics programs for schools in Saudi Arabia.",
-      "contribution": "I contributed to the academy’s main landing page as part of my work on Evaaz’s public websites.",
-      "capabilities": [
-        "Arabic program information and academy overview",
-        "Curriculum and competition schedules by school stage",
-        "Robotics pathways and school program details"
-      ],
-      "skills": ["Arabic RTL"],
-      "skill_evidence": "Arabic right-to-left layout observed on the public production site.",
-      "production_url": "https://evaaz.com/",
-      "production_note": null,
-      "repositories": [],
-      "screenshots": [
-        {
-          "path": "/projects/evaaz-academy-home.jpg",
-          "caption": "Evaaz Academy homepage with Arabic navigation",
-          "kind": "production_capture",
-          "captured_at": "2026-11-27",
-          "source_url": "https://evaaz.com/",
-          "visibility": "public"
-        },
-        {
-          "path": "/projects/evaaz-academy-programs.jpg",
-          "caption": "Evaaz program offerings and academy history",
-          "kind": "production_capture",
-          "captured_at": "2026-11-27",
-          "source_url": "https://evaaz.com/",
-          "visibility": "public"
-        }
-      ],
-      "tier": "featured",
-      "source_note": "Main academy website confirmed by Yousef. Program details and screenshots come from the public site.",
-      "outcomes": [],
-      "project_dates": null,
-      "source_ids": ["user-confirmations", "evaaz-program-landing"],
-      "cover_image": "/projects/evaaz-academy-home.jpg",
-      "preview_image": "/projects/previews/evaaz-landing.webp",
-      "category_id": "landing-pages"
-    },
-    {
       "id": "bighero-landing",
       "name": "Big Hero Academy",
       "category": "Academy landing website",
       "company": null,
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Big Hero Academy",
+      "summary": "Explore the academy’s programs, student projects and branches.",
       "description": "An academy website presenting its programs, student projects, branches, and approach to practical technology education.",
       "seo_description": "Yousef Salah helped develop Big Hero Academy’s public website, where visitors can explore technology programs, student projects, and branches.",
       "contribution": "I contributed to the academy's public website, which introduces the academy and provides routes to programs, courses, and contact information.",
@@ -367,6 +438,7 @@
       "company": null,
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "Big Hero Academy",
+      "summary": "A course catalog that helps young learners find the right starting point.",
       "description": "Learning platform work for Big Hero Academy, presented separately from the academy's marketing website.",
       "seo_description": "Yousef Salah contributed to Big Hero Academy’s learning platform. See the public course catalog and sign-in screens in the case study.",
       "contribution": "I contributed to the academy's LMS. The previews here show the public course discovery and account access experience.",
@@ -419,6 +491,7 @@
       "company": null,
       "company_status": "unconfirmed; do not infer employer from client brand",
       "client": "NASBiotech",
+      "summary": "A searchable product catalog for a biotechnology company.",
       "description": "A biotechnology company website helping visitors explore product categories, product information, and company services.",
       "seo_description": "Yousef Salah helped develop the NASBiotech website, which presents the biotechnology company’s product catalog, services, and contact information.",
       "contribution": "I contributed to the website presenting NASBiotech's company information, product catalog, services, and contact pathways.",
@@ -471,6 +544,7 @@
       "company": "Evaaz",
       "company_status": "confirmed",
       "client": "Evaaz",
+      "summary": "School registration in Arabic and English, with tools for staff to manage records.",
       "description": "Bilingual school and branch registration forms, supported by administration tools for managing and exporting records.",
       "seo_description": "Yousef Salah built Arabic and English school registration forms in React for Evaaz, with tools for staff to search, filter and export records to Excel.",
       "contribution": "I built the registration flow with input validation and admin tools for search, date filtering, pagination, record management, and Excel exports.",
@@ -530,25 +604,35 @@
     },
     {
       "id": "food-ordering",
-      "name": "Food Ordering Platform",
-      "category": "Commerce / dashboards",
+      "name": "Fast Order",
+      "category": "Food ordering",
       "company": null,
       "company_status": "unconfirmed",
       "client": null,
-      "description": "Food catalog, cart, order history and administration with authentication and payment integration.",
+      "description": "Fast Order pairs a bilingual React storefront with an admin dashboard. Customers can follow their orders, and staff can see which orders need attention.",
       "contribution": null,
-      "capabilities": [],
+      "capabilities": [
+        "Arabic and English menus",
+        "Shopping cart and order history",
+        "Order status charts for staff"
+      ],
       "skills": [
         "React",
         "TypeScript",
         "NestJS",
         "MySQL",
         "TypeORM",
-        "Stripe"
+        "Stripe",
+        "TanStack Query",
+        "React Hook Form",
+        "Recharts",
+        "Axios",
+        "Docker Compose",
+        "Supertest"
       ],
-      "skill_evidence": "Source README and prior source review",
+      "skill_evidence": "Public repository review, package manifests and UI imports",
       "production_url": null,
-      "production_note": "No verified production URL included",
+      "production_note": "These screens show a local build with sample data.",
       "repositories": [
         {
           "url": "https://github.com/yousefsalah14/food-ordering-front",
@@ -559,38 +643,68 @@
           "visibility": "public"
         }
       ],
-      "screenshots": [],
-      "tier": "technical_showcase",
-      "source_note": "Source README and prior source review",
+      "screenshots": [
+        {
+          "path": "/projects/food-ordering.webp",
+          "caption": "Fast Order storefront with a menu shortcut and cart",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/food-ordering-front",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/food-ordering-admin.webp",
+          "caption": "Admin dashboard showing sample orders by day and status",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/food-ordering-front",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Local UI capture of https://github.com/yousefsalah14/food-ordering-front at ca028398e458ee67c6a66247b70c3b952ab266c9. These screens show a local build with sample data.",
       "outcomes": [],
       "project_dates": null,
       "source_ids": [
-        "repository-research"
+        "repository-research",
+        "github-food-ordering-front",
+        "github-food-ordering-backend"
       ],
-      "cover_image": null,
-      "category_id": "commerce"
+      "cover_image": "/projects/food-ordering.webp",
+      "category_id": "commerce",
+      "summary": "Customers order from a digital menu while the restaurant team tracks incoming orders.",
+      "seo_description": "Fast Order pairs a bilingual React storefront with an admin dashboard. Customers can follow their orders, and staff can see which orders need attention.",
+      "preview_image": "/projects/previews/food-ordering.webp",
+      "secondary_preview": "/projects/previews/food-ordering-admin.webp"
     },
     {
       "id": "chat",
-      "name": "Real-time Chat",
-      "category": "Messaging",
+      "name": "ChatTna",
+      "category": "Real-time messaging",
       "company": null,
       "company_status": "unconfirmed",
       "client": null,
-      "description": "Messaging application with real-time communication and media handling.",
+      "description": "ChatTna is a React messaging app with Socket.IO for live conversations. Users can filter online contacts, share photos and preview different chat themes.",
       "contribution": null,
-      "capabilities": [],
+      "capabilities": [
+        "Direct messages and images",
+        "Live presence and contact filters",
+        "Theme picker with a chat preview"
+      ],
       "skills": [
         "React",
         "Zustand",
         "Express.js",
         "MongoDB",
         "Socket.IO",
-        "Cloudinary"
+        "Cloudinary",
+        "JavaScript",
+        "Axios",
+        "React Router"
       ],
-      "skill_evidence": "Previously inspected message and socket modules; current manifests",
+      "skill_evidence": "Public repository review, package manifests and UI imports",
       "production_url": null,
-      "production_note": "No verified production URL included",
+      "production_note": "These screens show a local build with sample data.",
       "repositories": [
         {
           "url": "https://github.com/yousefsalah14/chatapp-frontend",
@@ -601,37 +715,69 @@
           "visibility": "public"
         }
       ],
-      "screenshots": [],
-      "tier": "technical_showcase",
-      "source_note": "Previously inspected message and socket modules; current manifests",
+      "screenshots": [
+        {
+          "path": "/projects/chat.webp",
+          "caption": "A sample conversation and online contacts in ChatTna",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/chatapp-frontend",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/chat-settings.webp",
+          "caption": "Chat color themes with a live preview",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/chatapp-frontend",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Local UI capture of https://github.com/yousefsalah14/chatapp-frontend at 71d0b0f47066c6ad443c6017e7c1cc212dcdb336. These screens show a local build with sample data.",
       "outcomes": [],
       "project_dates": null,
       "source_ids": [
-        "repository-research"
+        "repository-research",
+        "github-chat-frontend",
+        "github-chat-backend"
       ],
-      "cover_image": null,
-      "category_id": "realtime"
+      "cover_image": "/projects/chat.webp",
+      "category_id": "realtime",
+      "summary": "See who’s online, pick a contact and exchange messages and photos in one place.",
+      "seo_description": "ChatTna is a React messaging app with Socket.IO for live conversations. Users can filter online contacts, share photos and preview different chat themes.",
+      "preview_image": "/projects/previews/chat.webp",
+      "secondary_preview": "/projects/previews/chat-settings.webp"
     },
     {
       "id": "ecommerce",
-      "name": "E-commerce Application",
-      "category": "Commerce",
+      "name": "Shopping",
+      "category": "Online store",
       "company": null,
       "company_status": "unconfirmed",
       "client": null,
-      "description": "Storefront and backend with cart, authentication and order workflows.",
+      "description": "This React storefront brings categories, brands and product details together with a shopping cart. The frontend uses the Route Academy demo catalog.",
       "contribution": null,
-      "capabilities": [],
+      "capabilities": [
+        "Category and brand galleries",
+        "Product photos, prices and ratings",
+        "Cart quantities and order forms"
+      ],
       "skills": [
         "React",
         "Express.js",
         "MongoDB",
         "Formik",
-        "Stripe"
+        "Stripe",
+        "JavaScript",
+        "Yup",
+        "Axios",
+        "React Router",
+        "Vite"
       ],
-      "skill_evidence": "Previously inspected cart and order modules; current manifests",
+      "skill_evidence": "Public repository review, package manifests and UI imports",
       "production_url": null,
-      "production_note": "No verified production URL included",
+      "production_note": "Local preview using the Route Academy demo catalog.",
       "repositories": [
         {
           "url": "https://github.com/yousefsalah14/e-commerce-Frontend-",
@@ -642,16 +788,107 @@
           "visibility": "public"
         }
       ],
-      "screenshots": [],
-      "tier": "technical_showcase",
-      "source_note": "Previously inspected cart and order modules; current manifests",
+      "screenshots": [
+        {
+          "path": "/projects/ecommerce.webp",
+          "caption": "Category carousel and recent products in Shopping",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/e-commerce-Frontend-",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/ecommerce-brands.webp",
+          "caption": "Brand directory with logos",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/e-commerce-Frontend-",
+          "visibility": "public"
+        }
+      ],
+      "tier": "featured",
+      "source_note": "Local UI capture of https://github.com/yousefsalah14/e-commerce-Frontend- at 22290ef2b5399ac8eb95dd0044b9d496f1e7faf0. Local preview using the Route Academy demo catalog.",
       "outcomes": [],
       "project_dates": null,
       "source_ids": [
-        "repository-research"
+        "repository-research",
+        "github-ecommerce-frontend"
       ],
-      "cover_image": null,
-      "category_id": "commerce"
+      "cover_image": "/projects/ecommerce.webp",
+      "category_id": "commerce",
+      "summary": "Shoppers can browse categories, compare products and review their cart before checkout.",
+      "seo_description": "This React storefront brings categories, brands and product details together with a shopping cart. The frontend uses the Route Academy demo catalog.",
+      "preview_image": "/projects/previews/ecommerce.webp",
+      "secondary_preview": "/projects/previews/ecommerce-brands.webp"
+    },
+    {
+      "id": "studgo",
+      "company": null,
+      "company_status": "unconfirmed",
+      "client": null,
+      "production_url": null,
+      "contribution": null,
+      "skills": [
+        "React",
+        "JavaScript",
+        "React Router",
+        "Zustand",
+        "Axios",
+        "Tailwind CSS",
+        "Vite",
+        "Framer Motion",
+        "Recharts",
+        "Formik",
+        "Yup"
+      ],
+      "skill_evidence": "Public repository review, package manifests and UI imports",
+      "repositories": [
+        {
+          "url": "https://github.com/yousefsalah14/studgo",
+          "visibility": "public"
+        }
+      ],
+      "outcomes": [],
+      "project_dates": null,
+      "source_ids": [
+        "repository-research",
+        "github-studgo"
+      ],
+      "category_id": "dashboards",
+      "name": "StudGo",
+      "category": "Student activities",
+      "summary": "Student clubs manage their teams and see how events, workshops and courses make up their program.",
+      "description": "StudGo gives students a calendar for campus activities and gives organizers a dashboard to manage teams, track followers and review their events.",
+      "seo_description": "StudGo gives students a calendar for campus activities and gives organizers a dashboard to manage teams, track followers and review their events.",
+      "capabilities": [
+        "Student and organizer accounts",
+        "Activity calendar and team management",
+        "Charts by activity type and category"
+      ],
+      "production_note": "These screens show a local build with sample data.",
+      "tier": "featured",
+      "source_note": "Local UI capture of https://github.com/yousefsalah14/studgo at 6dbf46ebd3f9cbcf703f25b929b5f0daad2a0890. These screens show a local build with sample data.",
+      "cover_image": "/projects/studgo.webp",
+      "preview_image": "/projects/previews/studgo.webp",
+      "secondary_preview": "/projects/previews/studgo-study.webp",
+      "screenshots": [
+        {
+          "path": "/projects/studgo.webp",
+          "caption": "StudGo activity dashboard with sample club statistics",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/studgo",
+          "visibility": "public"
+        },
+        {
+          "path": "/projects/studgo-study.webp",
+          "caption": "StudGo sign-in screen",
+          "kind": "local_source_preview",
+          "captured_at": "2026-12-26",
+          "source_url": "https://github.com/yousefsalah14/studgo",
+          "visibility": "public"
+        }
+      ]
     },
     {
       "id": "job-search",

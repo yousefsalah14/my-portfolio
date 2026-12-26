@@ -10,6 +10,7 @@ export { default as education } from "./education.json";
 export { default as socialLinks } from "./social-links.json";
 export { default as categories } from "./categories.json";
 export { default as sources } from "./sources.json";
+export { default as workProcess } from "./process.json";
 export { default as services } from "./services.json";
 export { default as domains } from "./domains.json";
 export { default as testimonials } from "./testimonials.json";

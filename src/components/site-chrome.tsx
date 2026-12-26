@@ -54,10 +54,16 @@ function SiteHeader({ locale, slug }: { locale: Locale; slug?: string }) {
           <a
             className={`${styles.headerControl} ${styles.languageLink}`}
             href={portfolioPath(alternateLocale, slug)}
+            aria-label={alternateLocale === "ar" ? "العربية" : "English"}
             hrefLang={alternateLocale}
             lang={alternateLocale}
           >
-            {alternateLocale === "ar" ? "العربية" : "English"}
+            {alternateLocale === "ar" ? "العربية" : (
+              <>
+                <span className={styles.fullLanguage}>English</span>
+                <span className={styles.shortLanguage}>EN</span>
+              </>
+            )}
           </a>
           <ThemeToggle label={copy.chrome.lightMode} />
           <MobileNavigation locale={locale} links={links} cvHref={profile.cv.pdf} />

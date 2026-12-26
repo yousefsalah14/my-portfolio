@@ -87,7 +87,6 @@ export function DrivePage({ locale }: { locale: Locale }) {
       text: contribution || description,
       href,
       image: cover?.preview,
-      label: cover?.local ? labels[locale].projects.localPreview : undefined,
     };
   });
   const contacts = social.items

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-26",
   "content_language": "en",
   "label": "What I can do",
   "intro": "I build new web products from interface to deployment and help teams extend the applications they already use.",
@@ -51,7 +51,6 @@
       ],
       "project_ids": [
         "evaaz-waicy",
-        "evaaz-landing",
         "bighero-landing",
         "nasbiotech"
       ],

@@ -1,14 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-26",
   "content_language": "en",
   "items": [
-    {
-      "id": "github",
-      "label": "GitHub",
-      "url": "https://github.com/yousefsalah14",
-      "kind": "profile"
-    },
     {
       "id": "linkedin",
       "label": "LinkedIn",

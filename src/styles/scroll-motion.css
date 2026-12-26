@@ -45,7 +45,6 @@
 }
 
 [data-reveal]:focus-within,
-[data-gallery-text]:focus-within,
 [data-panel-piece]:focus-within {
   opacity: 1 !important;
   transform: none !important;

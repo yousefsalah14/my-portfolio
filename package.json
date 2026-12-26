@@ -8,6 +8,7 @@
     "postbuild": "node scripts/validate-search-export.mjs",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "tsc --noEmit",
+    "test:drive": "node --test scripts/test-drive.cjs",
     "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {

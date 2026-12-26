@@ -18,14 +18,28 @@ export const laneWidth = 4.1;
 export const outerLane = 2;
 export const roadEdge = laneWidth * (outerLane + 0.5);
 export const barrier = roadEdge + 1.35;
-export const gateOffset = leg - 10;
+// The gantry, chequered road marking, score and race clock share the same line.
+export const gateOffset = leg;
 export const vehicles = ["racer", "porsche", "lamborghini", "taxi", "tuktuk", "microbus"] as const;
 export type Vehicle = (typeof vehicles)[number];
+export const nitroCapacity = 5;
+export const difficulties = ["easy", "sport", "expert"] as const;
+export type Difficulty = (typeof difficulties)[number];
+
+// Acceleration (m/s²), lateral speed (m/s), nitro ceiling (km/h) and duration (s).
+export const tuning = {
+  racer: { acceleration: 17, lateral: 9.8, nitro: 140, duration: 2.4 },
+  porsche: { acceleration: 15, lateral: 10.8, nitro: 140, duration: 2.4 },
+  lamborghini: { acceleration: 13, lateral: 9.8, nitro: 150, duration: 2.4 },
+  taxi: { acceleration: 13, lateral: 9.8, nitro: 140, duration: 2.4 },
+  tuktuk: { acceleration: 13, lateral: 12, nitro: 140, duration: 2.4 },
+  microbus: { acceleration: 13, lateral: 9.8, nitro: 140, duration: 3.2 },
+} satisfies Record<Vehicle, object>;
 const markers = [15, 58, 105, 152, 201, 248, 296, 343, 391, 437];
 export const pickupsPerLeg = markers.length;
 export function roadPickups(index: number) {
   const side = index % 2 ? 1 : -1;
-  // The opening line teaches two passes, a lane change, then a weave.
+  // Keep the first three pickups straight before introducing lane changes.
   const lanes =
     index === 0
       ? [0, 0, 0, 1, 1, 1, 0, 0, -1, -1]
@@ -58,6 +72,23 @@ const en = {
   behind: "Behind",
   lap: "1 lap",
   rivals: "2 rivals",
+  difficulty: "Difficulty",
+  levels: { easy: "Easy", sport: "Sport", expert: "Expert" },
+  lapBest: "Best lap",
+  newBest: "New best lap",
+  ghost: "Your ghost",
+  overtakes: "Overtakes",
+  nitro: "Nitro",
+  charged: "Nitro ready",
+  active: "Nitro active",
+  traits: {
+    racer: "Fastest launch",
+    porsche: "Agile handling",
+    lamborghini: "150 km/h nitro",
+    taxi: "Faster recharge",
+    tuktuk: "Quickest turns",
+    microbus: "Longest nitro",
+  },
   raceTip: "Follow a rival, then change lanes to boost.",
   draft: { following: "Slipstream", ready: "Pull out to boost", passing: "Passing boost" },
   go: "Go!",
@@ -88,12 +119,12 @@ const en = {
   },
   score: "Score",
   best: "Best",
-  crash: "Crash! Back at the start.",
+  crash: "Crash! Back at the checkpoint.",
   retry: "Press Drive to try again",
   credits: "Audio credits",
   rewards: { pickup: "Speed boost", pass: "Pass", near: "Close pass", weave: "Weave", gate: "Gate" },
   scoring:
-    "Pass a car for 50 points, or 150 for a close pass. Weave through a pair or switch sides between quick passes for 350. Collect consecutive pickups for 100, 200, then 300 points each until you miss one. Gates add 250. Hitting traffic or the barrier sends you back to the start. Jumping to a stop starts a new score.",
+    "Pass a car for 50 points, or 150 for a close pass. Weave through a pair or switch sides between quick passes for 350. Collect consecutive pickups for 100, 200, then 300 points each until you miss one. Gates add 250. A crash restarts the current stretch with a fresh score. Jumping to a stop also resets the score.",
   left: "Steer left",
   right: "Steer right",
   ready: "Getting the car ready…",
@@ -123,8 +154,8 @@ const en = {
   skill: "Skill",
   units: "km/h",
   controls:
-    "Tap Drive to cruise or hold it to reach 100 km/h. Tap an arrow or swipe for one lane. Hold to cross lanes or drag for precise steering. Collect stars and icons for a boost. Use Handbrake to slow down. Tap the station button to pause and explore, or keep driving.",
-  keys: "Use WASD or the arrow keys to drive. Space brakes. Enter or H sounds the horn. E stops at the station. G opens the garage and M opens the map.",
+    "Tap Drive to cruise or hold for 100 km/h. Tap an arrow or swipe for one lane. Hold or drag to cross lanes. Gold arrows point to a gap. Stars and icons boost speed and charge nitro. Close passes, weaves and slipstream boosts add two bars. Tap Nitro when full. Braking cancels boosts. Tap the station button to pause and explore.",
+  keys: "Use WASD or the arrow keys to drive. Space brakes. N fires nitro. Enter or H sounds the horn. E stops at the station. G opens the garage and M opens the map.",
   places: {
     about: "Giza Plateau",
     roles: "Helwan",
@@ -155,6 +186,23 @@ const ar: typeof en = {
   behind: "متأخّر",
   lap: "لفة واحدة",
   rivals: "منافسان",
+  difficulty: "صعوبة السباق",
+  levels: { easy: "سهل", sport: "رياضي", expert: "محترف" },
+  lapBest: "أفضل لفة",
+  newBest: "رقم قياسي جديد",
+  ghost: "شبح أفضل لفة",
+  overtakes: "التجاوزات",
+  nitro: "نيترو",
+  charged: "النيترو جاهز",
+  active: "النيترو شغّال",
+  traits: {
+    racer: "أسرع انطلاقة",
+    porsche: "تحكّم مرن",
+    lamborghini: "نيترو ١٥٠ كم/س",
+    taxi: "شحن أسرع",
+    tuktuk: "أسرع تغيير حارة",
+    microbus: "أطول دفعة نيترو",
+  },
   raceTip: "امشِ ورا منافسك وغيّر الحارة عشان تسرّع.",
   draft: { following: "خليك وراه", ready: "غيّر الحارة عشان تسرّع", passing: "دفعة للتجاوز" },
   go: "انطلق!",
@@ -185,12 +233,12 @@ const ar: typeof en = {
   },
   score: "النقاط",
   best: "الأفضل",
-  crash: "خبطت! رجعت للبداية.",
+  crash: "خبطت! رجعت لبداية المرحلة.",
   retry: "اضغط «انطلق» وحاول تاني",
   credits: "مصادر الأصوات",
   rewards: { pickup: "زيادة السرعة", pass: "تجاوز", near: "تجاوز قريب", weave: "غرزة", gate: "بوابة" },
   scoring:
-    "عدّي عربية واكسب 50 نقطة، أو 150 لو عدّيت من جنبها على مسافة قريبة. خد غرزة بين عربيتين أو بدّل الجنب بين تجاوزين سريعين واكسب 350 نقطة. اجمع نجوم ورموز ورا بعض واكسب 100، بعدها 200، وبعدها 300 لكل واحدة لحد ما تفوّت واحدة. كل بوابة بـ250. الخبطة بترجّعك للبداية. لو اخترت محطة من الخريطة بتبدأ من صفر.",
+    "عدّي عربية واكسب 50 نقطة، أو 150 لو عدّيت من جنبها على مسافة قريبة. خد غرزة بين عربيتين أو بدّل الجنب بين تجاوزين سريعين واكسب 350 نقطة. اجمع نجوم ورموز ورا بعض واكسب 100، بعدها 200، وبعدها 300 لكل واحدة لحد ما تفوّت واحدة. كل بوابة بـ250. الخبطة بترجّعك لبداية المرحلة الحالية ونقاطك بتبدأ من صفر. اختيار محطة من الخريطة بيصفّر النقاط كمان.",
   left: "إلى اليسار",
   right: "إلى اليمين",
   ready: "جارٍ تجهيز السيارة…",
@@ -220,8 +268,8 @@ const ar: typeof en = {
   skill: "مهارة",
   units: "كم/س",
   controls:
-    "اضغط على «انطلق» واستمر بالضغط لتصل إلى 100 كم/س. اضغط على السهم أو اسحب بسرعة لتغيير حارة واحدة. اضغط مطولًا لعبور عدة حارات أو اسحب ببطء للتوجيه بدقة. اجمع النجوم والرموز لتزيد سرعتك. استخدم فرامل اليد لتخفيف السرعة. اضغط على زر المحطة للتوقف واستكشافها أو واصل القيادة.",
-  keys: "استخدم WASD أو الأسهم للقيادة، والمسافة للفرامل، وEnter أو H للكلاكس، وE للتوقف عند المحطة، وG للجراج، وM للخريطة.",
+    "اضغط «انطلق» مرة عشان تمشي، أو خليك ضاغط عشان توصل لـ١٠٠ كم/س. اضغط السهم أو اسحب لتغيير الحارة. الأسهم الدهبي بتدلّك على حارة فاضية. النجوم والرموز بتزوّد سرعتك وبتشحن النيترو. التجاوز القريب والغرز ودفعة التجاوز بيشحنوا شرطتين. اضغط «نيترو» لما العداد يتملي. الفرامل بتلغي الدفعة. اضغط زر المحطة لو حابب تقف وتستكشفها.",
+  keys: "استخدم WASD أو الأسهم للقيادة، والمسافة للفرامل، وN للنيترو، وEnter أو H للكلاكس، وE للتوقف عند المحطة، وG للجراج، وM للخريطة.",
   places: {
     about: "هضبة الجيزة",
     roles: "حلوان",

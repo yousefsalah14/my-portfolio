@@ -65,7 +65,7 @@ export function DriveLink({ locale, variant }: { locale: Locale; variant: "hero"
     <a
       className={hero ? styles.driveAction : styles.driveLink}
       href={`${portfolioPath(locale)}drive/`}
-      aria-label={hero ? undefined : `${copy.drive} · ${copy.interactive}`}
+      aria-label={hero ? copy.drive : `${copy.drive} · ${copy.interactive}`}
       title={hero ? undefined : copy.drive}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") drive(event.currentTarget);
@@ -75,7 +75,12 @@ export function DriveLink({ locale, variant }: { locale: Locale; variant: "hero"
       }}
       onClick={openDrive}
     >
-      {hero && <span ref={label}>{copy.drive}</span>}
+      {hero && (
+        <span ref={label}>
+          <span className={styles.fullDrive}>{copy.drive}</span>
+          <span className={styles.shortDrive}>{copy.shortDrive}</span>
+        </span>
+      )}
       <span className={styles.driveCar} ref={car} aria-hidden="true">
         <svg viewBox="0 0 42 22" width="42" height="22" shapeRendering="crispEdges">
           <path fill="currentColor" d="M0 2h10v5H7v3h5V5h5v2h3v3h8v2h7v2h6v4H4V6H0z" />

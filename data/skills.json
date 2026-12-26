@@ -3,6 +3,7 @@
   "items": [
     {
       "id": "javascript",
+      "use": "Respond to clicks and update page content as data changes.",
       "name": "JavaScript",
       "category": "languages",
       "source": [
@@ -15,13 +16,18 @@
         "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
       },
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "studgo",
+        "chat",
+        "ecommerce"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "typescript",
+      "use": "Catch mismatched data types before the app runs.",
       "name": "TypeScript",
       "category": "languages",
       "source": [
@@ -47,6 +53,7 @@
     },
     {
       "id": "sql",
+      "use": "Join tables to answer questions about stored data.",
       "name": "SQL",
       "category": "languages",
       "source": [
@@ -61,6 +68,7 @@
     },
     {
       "id": "html5",
+      "use": "Give each part of a page a clear structure and purpose.",
       "name": "HTML5",
       "category": "languages",
       "source": [
@@ -80,6 +88,7 @@
     },
     {
       "id": "css3",
+      "use": "Control layout, typography and how elements move.",
       "name": "CSS3",
       "category": "languages",
       "source": [
@@ -99,6 +108,7 @@
     },
     {
       "id": "python",
+      "use": "Write scripts to process data and automate routine tasks.",
       "name": "Python",
       "category": "languages",
       "source": [
@@ -118,6 +128,7 @@
     },
     {
       "id": "react",
+      "use": "Build reusable interface components that respond to state changes.",
       "name": "React",
       "category": "frontend",
       "source": [
@@ -137,7 +148,8 @@
         "evaaz-form",
         "food-ordering",
         "chat",
-        "ecommerce"
+        "ecommerce",
+        "studgo"
       ],
       "source_ids": [
         "enhanced-cv"
@@ -145,6 +157,7 @@
     },
     {
       "id": "next-js",
+      "use": "Render React pages on the server or generate them ahead of time.",
       "name": "Next.js",
       "category": "frontend",
       "source": [
@@ -167,6 +180,7 @@
     },
     {
       "id": "tailwind-css",
+      "use": "Style responsive layouts with small utility classes.",
       "name": "Tailwind CSS",
       "category": "frontend",
       "source": [
@@ -182,7 +196,8 @@
       "project_ids": [
         "lokalmarknaden",
         "evaaz-waicy",
-        "evaaz-form"
+        "evaaz-form",
+        "studgo"
       ],
       "source_ids": [
         "enhanced-cv"
@@ -190,6 +205,7 @@
     },
     {
       "id": "tanstack-query",
+      "use": "Cache API responses and refresh stale data in the background.",
       "name": "TanStack Query",
       "category": "frontend",
       "source": [
@@ -213,6 +229,7 @@
     },
     {
       "id": "redux",
+      "use": "Keep shared state changes predictable across screens.",
       "name": "Redux",
       "category": "frontend",
       "source": [
@@ -232,6 +249,7 @@
     },
     {
       "id": "zustand",
+      "use": "Share state between components through a small store.",
       "name": "Zustand",
       "category": "frontend",
       "source": [
@@ -246,7 +264,8 @@
       },
       "proficiency_score": null,
       "project_ids": [
-        "chat"
+        "chat",
+        "studgo"
       ],
       "source_ids": [
         "enhanced-cv",
@@ -256,6 +275,7 @@
     },
     {
       "id": "formik",
+      "use": "Manage form values, validation messages and submission.",
       "name": "Formik",
       "category": "frontend",
       "source": [
@@ -272,7 +292,8 @@
       "proficiency_score": null,
       "project_ids": [
         "evaaz-form",
-        "ecommerce"
+        "ecommerce",
+        "studgo"
       ],
       "source_ids": [
         "enhanced-cv",
@@ -283,6 +304,7 @@
     },
     {
       "id": "responsive-design",
+      "use": "Adapt the layout to phones, tablets and large screens.",
       "name": "Responsive design",
       "category": "frontend",
       "source": [
@@ -297,6 +319,7 @@
     },
     {
       "id": "arabic-rtl",
+      "use": "Arrange Arabic layouts and controls from right to left.",
       "name": "Arabic RTL",
       "category": "frontend",
       "source": [
@@ -305,7 +328,8 @@
       "icon": null,
       "proficiency_score": null,
       "project_ids": [
-        "evaaz-landing"
+        "evaaz-form",
+        "food-ordering"
       ],
       "source_ids": [
         "enhanced-cv"
@@ -313,6 +337,7 @@
     },
     {
       "id": "multilingual-interfaces",
+      "use": "Switch text, dates and number formats with the chosen language.",
       "name": "Multilingual interfaces",
       "category": "frontend",
       "source": [
@@ -320,13 +345,18 @@
       ],
       "icon": null,
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "evaaz-form",
+        "food-ordering",
+        "lokalmarknaden"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "react-router",
+      "use": "Connect URLs to views and handle navigation between them.",
       "name": "React Router",
       "category": "frontend",
       "source": [
@@ -343,7 +373,8 @@
         "evaaz-form",
         "food-ordering",
         "chat",
-        "ecommerce"
+        "ecommerce",
+        "studgo"
       ],
       "source_ids": [
         "github-evaaz-registration",
@@ -354,6 +385,7 @@
     },
     {
       "id": "react-hook-form",
+      "use": "Track form fields and validate entries as users type.",
       "name": "React Hook Form",
       "category": "frontend",
       "source": [
@@ -375,6 +407,7 @@
     },
     {
       "id": "recharts",
+      "use": "Turn datasets into interactive charts and comparisons.",
       "name": "Recharts",
       "category": "frontend",
       "source": [
@@ -383,7 +416,8 @@
       "icon": null,
       "proficiency_score": null,
       "project_ids": [
-        "food-ordering"
+        "food-ordering",
+        "studgo"
       ],
       "source_ids": [
         "github-food-ordering-front",
@@ -392,6 +426,7 @@
     },
     {
       "id": "framer-motion",
+      "use": "Animate transitions as React components enter and leave the page.",
       "name": "Framer Motion",
       "category": "frontend",
       "source": [
@@ -399,13 +434,16 @@
       ],
       "icon": null,
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "studgo"
+      ],
       "source_ids": [
         "github-studgo"
       ]
     },
     {
       "id": "node-js",
+      "use": "Run JavaScript services and handle requests on the server.",
       "name": "Node.js",
       "category": "backend",
       "source": [
@@ -418,13 +456,18 @@
         "revision": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6"
       },
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "food-ordering",
+        "evaaz-lms",
+        "chat"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "nestjs",
+      "use": "Organize backend features into modules, services and controllers.",
       "name": "NestJS",
       "category": "backend",
       "source": [
@@ -448,6 +491,7 @@
     },
     {
       "id": "express-js",
+      "use": "Route HTTP requests through middleware to the right handler.",
       "name": "Express.js",
       "category": "backend",
       "source": [
@@ -472,6 +516,7 @@
     },
     {
       "id": "rest-apis",
+      "use": "Let interfaces read and update resources over HTTP.",
       "name": "REST APIs",
       "category": "backend",
       "source": [
@@ -479,13 +524,19 @@
       ],
       "icon": null,
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "food-ordering",
+        "chat",
+        "studgo",
+        "ecommerce"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "jwt",
+      "use": "Pass signed identity information between an app and its API.",
       "name": "JWT",
       "category": "backend",
       "source": [
@@ -507,6 +558,7 @@
     },
     {
       "id": "oauth-2-0",
+      "use": "Grant an app limited access to another service.",
       "name": "OAuth 2.0",
       "category": "backend",
       "source": [
@@ -521,6 +573,7 @@
     },
     {
       "id": "role-based-access-control",
+      "use": "Limit actions according to each user’s assigned role.",
       "name": "Role-based access control",
       "category": "backend",
       "source": [
@@ -528,13 +581,18 @@
       ],
       "icon": null,
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "lokalmarknaden",
+        "evaaz-lms",
+        "studgo"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "socket-io",
+      "use": "Send messages and live status updates between connected users.",
       "name": "Socket.IO",
       "category": "backend",
       "source": [
@@ -557,6 +615,7 @@
     },
     {
       "id": "websockets",
+      "use": "Keep a two-way connection open for instant updates.",
       "name": "WebSockets",
       "category": "backend",
       "source": [
@@ -571,6 +630,7 @@
     },
     {
       "id": "server-sent-events",
+      "use": "Stream live updates from the server to the browser.",
       "name": "Server-Sent Events",
       "category": "backend",
       "source": [
@@ -585,6 +645,7 @@
     },
     {
       "id": "swagger",
+      "use": "Document API endpoints and try requests in the browser.",
       "name": "Swagger",
       "category": "backend",
       "source": [
@@ -606,6 +667,7 @@
     },
     {
       "id": "mysql",
+      "use": "Store related records in tables and query them with SQL.",
       "name": "MySQL",
       "category": "data",
       "source": [
@@ -629,6 +691,7 @@
     },
     {
       "id": "mongodb",
+      "use": "Store and query documents with nested fields.",
       "name": "MongoDB",
       "category": "data",
       "source": [
@@ -653,6 +716,7 @@
     },
     {
       "id": "typeorm",
+      "use": "Map TypeScript classes to database records and relationships.",
       "name": "TypeORM",
       "category": "data",
       "source": [
@@ -680,6 +744,7 @@
     },
     {
       "id": "mongoose",
+      "use": "Define a structure and validation rules for MongoDB documents.",
       "name": "Mongoose",
       "category": "data",
       "source": [
@@ -699,6 +764,7 @@
     },
     {
       "id": "sequelize",
+      "use": "Work with relational databases using JavaScript models.",
       "name": "Sequelize",
       "category": "data",
       "source": [
@@ -718,6 +784,7 @@
     },
     {
       "id": "database-indexing",
+      "use": "Help the database find matching records with fewer reads.",
       "name": "Database indexing",
       "category": "data",
       "source": [
@@ -732,6 +799,7 @@
     },
     {
       "id": "elasticsearch",
+      "use": "Search text and filter results across large collections.",
       "name": "Elasticsearch",
       "category": "data",
       "source": [
@@ -751,6 +819,7 @@
     },
     {
       "id": "stripe",
+      "use": "Connect checkout pages to payment processing and status updates.",
       "name": "Stripe",
       "category": "integrations",
       "source": [
@@ -775,6 +844,7 @@
     },
     {
       "id": "cloudinary",
+      "use": "Store media and deliver images sized for each screen.",
       "name": "Cloudinary",
       "category": "integrations",
       "source": [
@@ -799,6 +869,7 @@
     },
     {
       "id": "input-validation",
+      "use": "Check incoming values and explain what needs correcting.",
       "name": "Input validation",
       "category": "integrations",
       "source": [
@@ -806,13 +877,18 @@
       ],
       "icon": null,
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "evaaz-form",
+        "studgo",
+        "ecommerce"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "excel-exports",
+      "use": "Turn filtered records into spreadsheets for review.",
       "name": "Excel exports",
       "category": "integrations",
       "source": [
@@ -834,6 +910,7 @@
     },
     {
       "id": "axios",
+      "use": "Send HTTP requests and handle responses and errors.",
       "name": "Axios",
       "category": "integrations",
       "source": [
@@ -849,7 +926,9 @@
       "project_ids": [
         "evaaz-form",
         "food-ordering",
-        "chat"
+        "chat",
+        "studgo",
+        "ecommerce"
       ],
       "source_ids": [
         "github-evaaz-registration",
@@ -859,6 +938,7 @@
     },
     {
       "id": "yup",
+      "use": "Describe validation rules in a reusable schema.",
       "name": "Yup",
       "category": "integrations",
       "source": [
@@ -870,7 +950,8 @@
       "proficiency_score": null,
       "project_ids": [
         "evaaz-form",
-        "ecommerce"
+        "ecommerce",
+        "studgo"
       ],
       "source_ids": [
         "enhanced-cv",
@@ -881,6 +962,7 @@
     },
     {
       "id": "exceljs",
+      "use": "Create Excel files with formatted cells and worksheets.",
       "name": "ExcelJS",
       "category": "integrations",
       "source": [
@@ -901,6 +983,7 @@
     },
     {
       "id": "adobe-experience-manager",
+      "use": "Manage web content through reusable page components.",
       "name": "Adobe Experience Manager (AEM)",
       "category": "integrations",
       "source": ["user", "cv"],
@@ -911,6 +994,7 @@
     },
     {
       "id": "sitecore-content-hub-one",
+      "use": "Deliver structured content to different interfaces via APIs.",
       "name": "Sitecore Content Hub ONE (CH1)",
       "category": "integrations",
       "source": ["user", "cv"],
@@ -921,6 +1005,7 @@
     },
     {
       "id": "git",
+      "use": "Track code changes and combine work across branches.",
       "name": "Git",
       "category": "delivery",
       "source": [
@@ -940,6 +1025,7 @@
     },
     {
       "id": "docker",
+      "use": "Package an app and its dependencies in a portable container.",
       "name": "Docker",
       "category": "delivery",
       "source": [
@@ -962,6 +1048,7 @@
     },
     {
       "id": "github-actions",
+      "use": "Run builds and tests automatically when code changes.",
       "name": "GitHub Actions",
       "category": "delivery",
       "source": [
@@ -981,6 +1068,7 @@
     },
     {
       "id": "gitlab-ci-cd",
+      "use": "Connect build, test and deployment jobs in one pipeline.",
       "name": "GitLab CI/CD",
       "category": "delivery",
       "source": [
@@ -1002,6 +1090,7 @@
     },
     {
       "id": "server-management",
+      "use": "Configure services and monitor application logs.",
       "name": "Server management",
       "category": "delivery",
       "source": [
@@ -1009,13 +1098,16 @@
       ],
       "icon": null,
       "proficiency_score": null,
-      "project_ids": [],
+      "project_ids": [
+        "stayexpo"
+      ],
       "source_ids": [
         "enhanced-cv"
       ]
     },
     {
       "id": "linux",
+      "use": "Manage processes, permissions and services on a server.",
       "name": "Linux",
       "category": "delivery",
       "source": [
@@ -1035,6 +1127,7 @@
     },
     {
       "id": "vps",
+      "use": "Host applications on a configurable virtual server.",
       "name": "VPS",
       "category": "delivery",
       "source": ["user", "cv"],
@@ -1045,6 +1138,7 @@
     },
     {
       "id": "vite",
+      "use": "Preview frontend changes quickly and bundle production assets.",
       "name": "Vite",
       "category": "delivery",
       "source": [
@@ -1060,7 +1154,9 @@
       "project_ids": [
         "evaaz-form",
         "food-ordering",
-        "chat"
+        "chat",
+        "studgo",
+        "ecommerce"
       ],
       "source_ids": [
         "github-evaaz-registration",
@@ -1070,6 +1166,7 @@
     },
     {
       "id": "docker-compose",
+      "use": "Start an app and its supporting services together.",
       "name": "Docker Compose",
       "category": "delivery",
       "source": [
@@ -1086,6 +1183,7 @@
     },
     {
       "id": "jest",
+      "use": "Check JavaScript behavior with automated test cases.",
       "name": "Jest",
       "category": "testing",
       "source": [
@@ -1105,6 +1203,7 @@
     },
     {
       "id": "playwright",
+      "use": "Test user journeys in real browser engines.",
       "name": "Playwright",
       "category": "testing",
       "source": [
@@ -1124,6 +1223,7 @@
     },
     {
       "id": "unit-testing",
+      "use": "Check one function or component in isolation.",
       "name": "Unit testing",
       "category": "testing",
       "source": [
@@ -1138,6 +1238,7 @@
     },
     {
       "id": "integration-testing",
+      "use": "Verify how multiple parts of an application work together.",
       "name": "Integration testing",
       "category": "testing",
       "source": [
@@ -1152,6 +1253,7 @@
     },
     {
       "id": "supertest",
+      "use": "Check HTTP responses from a Node.js API in tests.",
       "name": "Supertest",
       "category": "testing",
       "source": [
@@ -1173,6 +1275,6 @@
     "Project associations have per-project evidence notes"
   ],
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-12-26",
   "content_language": "en"
 }

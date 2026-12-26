@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/locale";
 import { vehicles, type Stop, type Vehicle } from "./route";
 import { Icon } from "./drive-controls";
+import { advanceDaily, dailyMission, localDay } from "./daily";
 import styles from "./drive.module.css";
 
 const copy = {
@@ -9,6 +10,14 @@ const copy = {
     title: "Challenges",
     earned: "Completed",
     progress: "Challenge progress",
+    daily: "Daily challenge",
+    reward: "Gold boost trails unlocked",
+    mission: {
+      collector: "Collect 6 pickups on one stretch.",
+      gates: "Cross 2 gates today.",
+      weave: "Weave through traffic once.",
+    },
+    prize: "Earn gold boost trails for the day.",
     sprint: ["Full throttle", "Reach 100 km/h."],
     weave: ["Thread the gap", "Complete 3 weaves through traffic."],
     collector: ["Perfect line", "Collect 8 stars or icons on a single stretch."],
@@ -19,6 +28,14 @@ const copy = {
     title: "التحديات",
     earned: "اكتمل",
     progress: "تقدّم التحديات",
+    daily: "تحدّي اليوم",
+    reward: "فتحت أثر النيترو الدهبي",
+    mission: {
+      collector: "اجمع ٦ نجوم أو رموز في مرحلة واحدة.",
+      gates: "عدّي من بوابتين النهارده.",
+      weave: "خد غرزة واحدة بين العربيات.",
+    },
+    prize: "اكسب أثر نيترو دهبي لباقي اليوم.",
     sprint: ["بأقصى سرعة", "اوصل لسرعة 100 كم/س."],
     weave: ["ملك الغرز", "خد 3 غرز بين العربيات."],
     collector: ["جامع النجوم", "اجمع 8 نجوم أو رموز في مرحلة واحدة."],
@@ -30,7 +47,14 @@ const goals = ["sprint", "weave", "collector", "garage", "gates"] as const;
 const icons = { sprint: "race", weave: "right", collector: "star", garage: "garage", gates: "map" } as const;
 const key = "yousef-drive-challenges-v1";
 type Challenge = (typeof goals)[number];
-type Records = { sprint: boolean; weave: number; collector: number; garage: Vehicle[]; gates: string[] };
+type Records = {
+  sprint: boolean;
+  weave: number;
+  collector: number;
+  garage: Vehicle[];
+  gates: string[];
+  daily: ReturnType<typeof dailyMission>;
+};
 export type AchievementEvent =
   | { goal: "sprint" }
   | { goal: "weave" }
@@ -38,12 +62,21 @@ export type AchievementEvent =
   | { goal: "garage"; vehicle: Vehicle }
   | { goal: "gates"; id: string };
 
-const empty: Records = { sprint: false, weave: 0, collector: 0, garage: [], gates: [] };
+const empty: Records = {
+  sprint: false,
+  weave: 0,
+  collector: 0,
+  garage: [],
+  gates: [],
+  daily: dailyMission(0),
+};
 function read(stops: Stop[]): Records {
+  const day = localDay();
   try {
     const saved = JSON.parse(localStorage.getItem(key) ?? "null");
-    if (!saved) return empty;
+    if (!saved) return { ...empty, daily: dailyMission(day) };
     return {
+      daily: dailyMission(day, saved.daily),
       sprint: saved.sprint === true,
       weave: Number.isInteger(saved.weave) ? Math.max(0, Math.min(saved.weave, 3)) : 0,
       collector: Number.isInteger(saved.collector) ? Math.max(0, Math.min(saved.collector, 8)) : 0,
@@ -53,7 +86,7 @@ function read(stops: Stop[]): Records {
         .filter((id) => Array.isArray(saved.gates) && saved.gates.includes(id)),
     };
   } catch {
-    return empty;
+    return { ...empty, daily: dailyMission(day) };
   }
 }
 
@@ -89,10 +122,18 @@ function scores(best: Records, stopCount: number) {
 export function useChallenges(locale: Locale, stops: Stop[]) {
   const [record, setRecord] = useState(empty);
   const latest = useRef(empty);
-  const [unlocked, unlock] = useState<Challenge | null>(null);
+  const [unlocked, unlock] = useState<Challenge | "daily" | null>(null);
   useEffect(() => {
     latest.current = read(stops);
     setRecord(latest.current);
+    function refreshDay() {
+      const day = localDay();
+      if (latest.current.daily.day === day) return;
+      latest.current = { ...latest.current, daily: dailyMission(day) };
+      setRecord(latest.current);
+    }
+    window.addEventListener("focus", refreshDay);
+    return () => window.removeEventListener("focus", refreshDay);
   }, [stops]);
   useEffect(() => {
     if (!unlocked) return;
@@ -102,12 +143,16 @@ export function useChallenges(locale: Locale, stops: Stop[]) {
   const report = useCallback(
     (event: AchievementEvent) => {
       const prior = latest.current;
-      const next = advance(prior, event);
+      const day = localDay();
+      const current = prior.daily.day === day ? prior.daily : dailyMission(day);
+      const daily = advanceDaily(current, event);
+      const next = advance(daily === prior.daily ? prior : { ...prior, daily }, event);
       if (next === prior) return;
       latest.current = next;
       setRecord(next);
       const [value, target] = scores(next, stops.length)[event.goal];
-      if (value >= target && scores(prior, stops.length)[event.goal][0] < target) unlock(event.goal);
+      if (daily !== current && daily.value === daily.target) unlock("daily");
+      else if (value >= target && scores(prior, stops.length)[event.goal][0] < target) unlock(event.goal);
       try {
         localStorage.setItem(key, JSON.stringify(next));
       } catch {
@@ -127,12 +172,14 @@ export function useChallenges(locale: Locale, stops: Stop[]) {
     visited: record.gates,
     completed,
     count: goals.length,
-    notice: unlocked ? labels[unlocked][0] : null,
+    daily: record.daily,
+    gold: record.daily.value === record.daily.target,
+    notice: unlocked === "daily" ? labels.reward : unlocked ? labels[unlocked][0] : null,
   };
 }
 
 export function ChallengeList({ challenges }: { challenges: ReturnType<typeof useChallenges> }) {
-  const { progress, labels, completed, count } = challenges;
+  const { progress, labels, completed, count, daily, gold } = challenges;
   return (
     <>
       <div className={styles.mapHeading}>
@@ -143,6 +190,18 @@ export function ChallengeList({ challenges }: { challenges: ReturnType<typeof us
           {completed} / {count}
         </small>
       </div>
+      <section className={styles.daily}>
+        <strong>
+          <Icon kind={gold ? "trophy" : "nitro"} />
+          {labels.daily}
+        </strong>
+        <bdi dir="ltr">
+          {daily.value} / {daily.target}
+        </bdi>
+        <p>
+          {labels.mission[daily.goal]} {gold ? labels.reward : labels.prize}
+        </p>
+      </section>
       <ol className={styles.challenges} aria-label={labels.progress}>
         {goals.map((goal) => {
           const [value, target] = progress[goal];

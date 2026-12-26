@@ -1,10 +1,11 @@
 import { useEffect, type PointerEvent, type RefObject } from "react";
 import type { Locale } from "@/lib/locale";
 import type { Control, Driver } from "./driver";
-import { driveCopy } from "./route";
+import { driveCopy, nitroCapacity } from "./route";
 import styles from "./drive.module.css";
 
 const paths = {
+  nitro: "M14 2 4 14h7l-1 8 10-12h-7l1-8Z",
   flag: "M5 21V4m0 1c5-6 9 4 15-1v10c-6 5-10-5-15 1m5-12v10m5-8v10M5 10c5-6 9 4 15-1",
   trophy: "M7 3h10v6a5 5 0 0 1-10 0V3ZM7 5H3v1a5 5 0 0 0 5 5m9-6h4v1a5 5 0 0 1-5 5m-4 3v5m-4 2h8",
   brake: "M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M4 5Q-2 12 4 19M20 5Q26 12 20 19M12 8v5m0 3v.1",
@@ -58,6 +59,8 @@ type Props = {
   driving: boolean;
   startRace: boolean;
   muted: boolean;
+  charge: number;
+  firing: boolean;
   map: () => void;
   garage: () => void;
   stop: () => void;
@@ -70,22 +73,27 @@ export function DriveControls({
   driving,
   startRace,
   muted,
+  charge,
+  firing,
   map,
   garage,
   stop,
 }: Props) {
   const copy = driveCopy[locale];
+  const charged = charge === nitroCapacity;
+  const nitroLabel = firing ? copy.active : charged ? copy.charged : copy.nitro;
   useEffect(() => {
     if (!enabled) return;
     function keyDown(event: KeyboardEvent) {
-      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.ctrlKey || event.altKey || event.metaKey || event.target instanceof HTMLSelectElement) return;
       const code = event.code === "NumpadEnter" ? "Enter" : event.code;
       if ((code === "Space" || code === "Enter") && (event.target as Element)?.closest("a,button")) return;
       const control = keys[code];
-      if (!control && !["KeyH", "KeyM", "KeyG", "KeyE", "Enter", "Escape"].includes(code)) return;
+      if (!control && !["KeyN", "KeyH", "KeyM", "KeyG", "KeyE", "Enter", "Escape"].includes(code)) return;
       event.preventDefault();
       if (event.repeat) return;
       if (control) engine.current?.press(control);
+      else if (code === "KeyN") engine.current?.nitro();
       else if (code === "KeyH" || code === "Enter") engine.current?.honk();
       else if (code === "KeyG") garage();
       else if (code === "KeyE") stop();
@@ -166,6 +174,27 @@ export function DriveControls({
         >
           <Icon kind="horn" />
           <kbd>↵</kbd>
+        </button>
+        <button
+          className={styles.nitro}
+          data-ready={charged}
+          data-firing={firing}
+          disabled={!enabled || !charged || !driving || firing}
+          title={nitroLabel + " (N)"}
+          aria-keyshortcuts="N"
+          aria-label={nitroLabel + " " + charge + "/" + nitroCapacity}
+          onClick={() => engine.current?.nitro()}
+        >
+          <span>
+            <Icon kind="nitro" />
+            {copy.nitro}
+            <kbd>N</kbd>
+          </span>
+          <span aria-hidden="true" className={styles.tank}>
+            {Array.from({ length: nitroCapacity }, (_, i) => (
+              <i key={i} data-lit={charge > i} />
+            ))}
+          </span>
         </button>
         {button("right")}
       </div>

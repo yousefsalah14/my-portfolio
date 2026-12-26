@@ -3,6 +3,7 @@ import context from "@data/portfolio-context.json";
 import profile from "@data/profile.json";
 import social from "@data/social-links.json";
 import { ActionIcon, type ActionIconName } from "@/components/action-icon";
+import { CopyEmail } from "@/components/copy-email";
 import { NewTabLink } from "@/components/new-tab-link";
 import { labels } from "@/lib/labels";
 import type { Locale } from "@/lib/locale";
@@ -26,7 +27,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
   const moreLinks: ContactLink[] = [
     ...social.items
       .filter(({ id }) => !directLinks.some((link) => link.id === id))
-      .map<ContactLink>(({ id, label, url }) => ({ id, label, url, icon: id === "github" || id === "linkedin" ? id : "link" })),
+      .map<ContactLink>(({ id, label, url }) => ({ id, label, url, icon: id === "linkedin" ? id : "link" })),
     { id: "phone", label: copy.contact.call, url: profile.contacts.phone_url, icon: "phone" },
     { id: "cv", label: copy.downloadCv, url: profile.cv.pdf, icon: "download", download: true },
   ];
@@ -43,6 +44,15 @@ export function ContactSection({ locale }: { locale: Locale }) {
 
         <div className={styles.stage} data-scroll-media aria-hidden="true">
           <div className={styles.orbits} />
+          <svg className={styles.flight} viewBox="0 0 160 190" fill="none" aria-hidden="true">
+            <path d="M-5 182Q40 166 65 130C93 91 33 91 38 119S101 105 111 56"
+              stroke="currentColor" strokeWidth="2" strokeDasharray="6 6" />
+            <g data-reveal="flight" shapeRendering="crispEdges">
+              <path fill="#70f8d7" d="M74 37h8v-4h9v-4h9v-4h9v-4h9v-4h9v-4h9V9h9v10h-3v11h-3v11h-3v11h-3v10h-4v10h-6v-5h-7v-5h-7v-5h-8v9h-6v-9h-3V46h-9v-4h-9z" />
+              <path fill="#288c86" d="M92 46h6v-4h6v-4h6v-4h6v-4h6v-4h7v4h-4v4h-4v4h-4v4h-4v4h-4v5h-8v6h-6V46z" />
+              <path fill="#eeffed" d="M74 37h8v-4h9v-4h9v-4h9v-4h9v-4h9v-4h9V9h9v4h-7v4h-9v4h-8v4h-7v4h-7v4h-7v4h-7v5H74zM25 56h4v-5h4v5h5v4h-5v5h-4v-5h-4zM127 121h4v-5h4v5h5v4h-5v5h-4v-5h-4z" />
+            </g>
+          </svg>
           <Image
             className={styles.portrait}
             src={context.design_direction.character.contact}
@@ -96,6 +106,7 @@ export function ContactSection({ locale }: { locale: Locale }) {
                 </li>
               );
             })}
+            <li><CopyEmail locale={locale} email={profile.contacts.email} /></li>
           </ul>
         </div>
       </div>

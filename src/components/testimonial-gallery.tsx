@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ActionIcon } from "@/components/action-icon";
+import { useHorizontalSwipe } from "@/components/use-horizontal-swipe";
 import { usePanelEntrance } from "@/components/use-panel-entrance";
 import { labels } from "@/lib/labels";
 import type { Locale } from "@/lib/locale";
@@ -13,6 +14,20 @@ import styles from "@/styles/testimonials.module.css";
 function initials(name: string) {
   const parts = name.replace(/^Dr\.?\s+/i, "").split(/\s+/);
   return `${parts[0][0]}${parts.length > 1 ? parts[parts.length - 1][0] : ""}`;
+}
+
+function SoundWave() {
+  return (
+    <svg aria-hidden="true" className={styles.wave} viewBox="0 0 400 100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+      {[0, 1].map((side) => (
+        <g key={side} transform={side ? "translate(400) scale(-1 1)" : undefined}>
+          {[2, 4, 2, 8, 16, 5, 12, 26, 14, 8, 18, 35, 24, 6, 15, 10, 14, 23, 13, 32, 45, 16, 26, 8, 12, 19, 27, 6, 12, 24, 19, 32, 15, 12].map((height, i) => (
+            <path key={i} d={`M${i * 6} ${50 - height}v${height * 2}`} />
+          ))}
+        </g>
+      ))}
+    </svg>
+  );
 }
 
 function VideoPreview({ video, name, locale }: { video: TestimonialVideo; name: string; locale: Locale }) {
@@ -31,7 +46,7 @@ function VideoPreview({ video, name, locale }: { video: TestimonialVideo; name: 
 
   return (
     <div className={styles.videoStage} data-panel-piece="media">
-      <Image className={styles.videoBackdrop} src={video.poster} alt="" fill sizes="(min-width: 56rem) 50vw, 90vw" unoptimized />
+      <SoundWave />
       <div className={styles.videoFrame} style={{ aspectRatio: `${video.width} / ${video.height}` }}>
         {hasStarted ? (
           <video
@@ -77,9 +92,11 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
   const titleId = useId();
   const active = items[index];
   const copy = labels[locale].testimonials;
-  usePanelEntrance(preview, active.id, .2);
+  usePanelEntrance(preview, active.id, .24);
+  const swipe = useHorizontalSwipe(locale, (step) => selectTestimonial(index + step));
 
   function selectTestimonial(next: number) {
+    if (!items[next]) return;
     setIndex(next);
     const list = rail.current;
     const item = list?.children[next];
@@ -87,8 +104,7 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
 
     const bounds = list.getBoundingClientRect();
     const target = item.getBoundingClientRect();
-    if (target.left < bounds.left) list.scrollBy({ left: target.left - bounds.left });
-    else if (target.right > bounds.right) list.scrollBy({ left: target.right - bounds.right });
+    list.scrollBy({ left: target.left - bounds.left + (target.width - bounds.width) / 2 });
   }
 
   return (
@@ -99,6 +115,9 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
             <p className={styles.position} role="status">
               {copy.position(index + 1, items.length)}<span className="sr-only">, {active.name}</span>
             </p>
+            <span className={styles.progress} aria-hidden="true">
+              <span style={{ transform: `scaleX(${(index + 1) / items.length})` }} />
+            </span>
             <div className={styles.arrows}>
               <button type="button" aria-label={copy.previous} aria-controls={previewId} disabled={index === 0} onClick={() => selectTestimonial(index - 1)}>
                 <ActionIcon name="left" />
@@ -118,12 +137,9 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
                   aria-controls={previewId}
                   onClick={() => selectTestimonial(position)}
                 >
-                  <span className={styles.thumbnail} data-video={Boolean(video)} aria-hidden="true">
+                  <span className={styles.thumbnail} aria-hidden="true">
                     {video ? (
-                      <>
-                        <Image src={video.poster} alt="" fill sizes="14rem" unoptimized />
-                        <span className={styles.thumbnailPlay}><ActionIcon name="play" /></span>
-                      </>
+                      <Image src={video.poster} alt="" fill sizes="3rem" unoptimized />
                     ) : initials(name)}
                   </span>
                   <span className={styles.choiceName}>
@@ -136,12 +152,15 @@ export function TestimonialGallery({ items, locale }: { items: readonly Testimon
         </div>
       )}
 
-      <article ref={preview} className={styles.spotlight} id={previewId} aria-labelledby={titleId} data-kind={active.video ? "video" : "quote"}>
+      <article {...swipe} ref={preview} className={styles.spotlight} id={previewId} aria-labelledby={titleId} data-kind={active.video ? "video" : "quote"}>
         {active.video ? (
           <VideoPreview key={active.id} locale={locale} video={active.video} name={active.name} />
         ) : (
           <div className={styles.quoteCover} aria-hidden="true" data-panel-piece="media">
-            <span>“</span>
+            <svg viewBox="0 0 86 58" fill="currentColor" shapeRendering="crispEdges">
+              <path id="quote-mark" d="M0 20h5v-8h7V6h9V1h15v10h-9v4h-6v6h-4v6h16v4h4v22h-4v4H4v-4H0z" />
+              <use href="#quote-mark" x="48" />
+            </svg>
           </div>
         )}
         <div className={styles.spotlightBody} data-panel-piece>

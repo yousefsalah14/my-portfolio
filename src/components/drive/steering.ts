@@ -48,7 +48,7 @@ export function createSteering() {
     target = dragOrigin = undefined;
   }
 
-  function step(dt: number, offset: number, travel: number) {
+  function step(dt: number, offset: number, travel: number, lateralSpeed: number) {
     // Continue a hold only once the previous lane is within reach. A blocked
     // lane never builds up extra steering commands behind the obstructing car.
     if (held && target !== undefined && (target - offset) * held < 0.65) {
@@ -59,7 +59,7 @@ export function createSteering() {
     const rate = input * lean < 0 ? 38 : 21;
     lean += (input - lean) * (1 - Math.exp(-rate * dt));
     // Cap the lateral speed and use the remaining travel for forward motion.
-    const movement = lean * Math.min(9.8 * dt, travel * 0.46);
+    const movement = lean * Math.min(lateralSpeed * dt, travel * 0.46);
     const lateral = movement * error > 0 ? clamp(movement, Math.abs(error)) : 0;
     return { lateral, lean };
   }

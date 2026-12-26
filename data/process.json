@@ -1,0 +1,31 @@
+{
+  "title": "How I work",
+  "next": "Explore my projects",
+  "steps": [
+    {
+      "title": "Map the user journey",
+      "body": "I start with a task someone needs to finish. In a learning platform like Evaaz, a student needs to find a lesson, while an instructor needs to see who completed it.",
+      "result": "A clear path for each user role"
+    },
+    {
+      "title": "Build the first screens",
+      "body": "I turn the main task into a working interface. For a marketplace like Lokalmarknaden, that means taking a shopper from finding a nearby seller to adding a product to their cart.",
+      "result": "A flow you can try on mobile and desktop"
+    },
+    {
+      "title": "Connect the backend",
+      "body": "I define what each screen needs from the API and who can change the data. At PensGate, I worked on the backend for both the storefront and the dashboard.",
+      "result": "Connected screens with clear access rules"
+    },
+    {
+      "title": "Test the tricky cases",
+      "body": "I check what happens when a field is missing or a request fails. For the Evaaz registration form, I also worked on validating entries and exporting the records to Excel.",
+      "result": "Tested forms and useful error messages"
+    },
+    {
+      "title": "Ship and follow up",
+      "body": "I automate deployment and check the main flows after release. At StayExpo, I managed servers and automated deployments alongside my work on the travel platform.",
+      "result": "A repeatable way to release updates"
+    }
+  ]
+}

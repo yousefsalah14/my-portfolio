@@ -5,7 +5,16 @@ import type { AchievementEvent } from "./challenges";
 import { createRace, type RaceStatus, type Standing } from "./race";
 import { createTraffic, points, type Reward } from "./traffic";
 import { createSteering } from "./steering";
-import { gateOffset, leg, roadPickups, type Stop, type Vehicle } from "./route";
+import {
+  gateOffset,
+  leg,
+  nitroCapacity,
+  roadPickups,
+  tuning,
+  type Difficulty,
+  type Stop,
+  type Vehicle,
+} from "./route";
 
 export type Control = "accelerate" | "brake" | "left" | "right";
 type Events = {
@@ -17,6 +26,7 @@ type Events = {
   collect: (count: number) => void;
   driving: (active: boolean) => void;
   boost: (active: boolean) => void;
+  nitro: (charge: number, active: boolean) => void;
   score: (total: number, reason?: Reward, multiplier?: number) => void;
   direction: (turning: string, hint: string) => void;
   crash: (score: number) => void;
@@ -42,10 +52,18 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
   const traffic = createTraffic();
   const steering = createSteering();
   let race: ReturnType<typeof createRace> | undefined;
+  let difficulty: Difficulty = "sport";
   let lastStatus: RaceStatus | undefined;
   let suspended = false;
   let exploration:
-    | { distance: number; offset: number; current: number; picked: Set<number>; startPending: boolean }
+    | {
+        distance: number;
+        offset: number;
+        current: number;
+        picked: Set<number>;
+        startPending: boolean;
+        charge: number;
+      }
     | undefined;
   let score = 0;
   let streak = 0;
@@ -64,6 +82,10 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     lean = 0;
   let brakeTime = 0,
     boostTime = 0;
+  let charge = 0,
+    nitroTime = 0,
+    lastCharge = -1,
+    firing = false;
   let frame = 0,
     previous = 0,
     slowFrames = 0;
@@ -74,7 +96,10 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
 
   function updateDashboard(braking: boolean) {
     const turning = lean < -0.12 ? "left" : lean > 0.12 ? "right" : "";
-    const nextHint = race ? "" : traffic.hint(speed, offset, vehicleId);
+    // Start teaching the turn after the third straight pickup, before the first
+    // off-centre one. The ordinary collision warning comes too late to collect it.
+    const firstTurn = current === 0 && distance >= course[0][2].distance && distance < course[0][4].distance;
+    const nextHint = race ? "" : traffic.hint(speed, offset, vehicleId, firstTurn);
     if (direction !== turning || hint !== nextHint) {
       direction = turning;
       hint = nextHint;
@@ -91,10 +116,15 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
       driving = moving;
       events.driving(moving);
     }
-    const boosted = boostTime > 0;
+    const boosted = boostTime > 0 || nitroTime > 0;
     if (boosting !== boosted) {
       boosting = boosted;
       events.boost(boosted);
+    }
+    if (charge !== lastCharge || firing !== nitroTime > 0) {
+      lastCharge = charge;
+      firing = nitroTime > 0;
+      events.nitro(charge, firing);
     }
   }
 
@@ -117,9 +147,22 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
 
   function draw() {
     const braking = held.has("brake") || brakeTime > 0;
-    view.draw(distance, offset, lean, braking, picked, speed, boostTime, race?.rows ?? traffic.rows, !!race);
     reportRace();
     updateDashboard(braking);
+    view.draw(
+      distance,
+      offset,
+      lean,
+      braking,
+      picked,
+      speed,
+      Math.max(boostTime, nitroTime),
+      race?.rows ?? traffic.rows,
+      !!race,
+      hint,
+      firing,
+      race?.ghost(),
+    );
     const travelled = distance - current * leg;
     const showStation = !race && travelled >= previewDistance;
     if (showStation !== nearStation) {
@@ -135,7 +178,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     steering.reset();
     audio.stop();
     frame = previous = speed = cruiseSpeed = 0;
-    lean = brakeTime = boostTime = 0;
+    lean = brakeTime = boostTime = nitroTime = 0;
     updateDashboard(false);
   }
 
@@ -153,19 +196,21 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     events.standings(race.standings());
   }
 
-  function setRace(enabled: boolean) {
+  function setRace(enabled: boolean, level: Difficulty = difficulty) {
     stop();
     suspended = false;
     lastStatus = undefined;
     if (enabled) {
       // The traffic queue and score stay intact while the race uses its own cars and pickups.
-      exploration ??= { distance, offset, current, picked, startPending };
-      race = createRace(vehicleId, stops.length);
+      exploration ??= { distance, offset, current, picked, startPending, charge };
+      difficulty = level;
+      race = createRace(vehicleId, stops.length, difficulty);
+      charge = 0;
       distance = offset = current = 0;
       picked = new Set<number>();
       startPending = true;
     } else if (exploration) {
-      ({ distance, offset, current, picked, startPending } = exploration);
+      ({ distance, offset, current, picked, startPending, charge } = exploration);
       exploration = undefined;
       race = undefined;
       events.race(null);
@@ -175,7 +220,31 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     draw();
   }
 
+  function recharge(amount = 1) {
+    // A taxi fills the final two segments together.
+    charge = Math.min(nitroCapacity, charge + amount);
+    if (vehicleId === "taxi" && charge === nitroCapacity - 1) charge++;
+  }
+
+  function nitro() {
+    if (
+      charge < nitroCapacity ||
+      nitroTime ||
+      suspended ||
+      document.hidden ||
+      !speed ||
+      held.has("brake") ||
+      brakeTime ||
+      (race && race.phase !== "running")
+    )
+      return;
+    charge = 0;
+    nitroTime = tuning[vehicleId].duration;
+    schedule();
+  }
+
   function award(reason: Reward, multiplier = 1) {
+    if (reason === "weave" || reason === "near") recharge(2);
     score += points[reason] * multiplier;
     events.score(score, reason, multiplier);
     if (reason === "weave") events.challenge({ goal: "weave" });
@@ -187,6 +256,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     picked.clear();
     events.collect(0);
     score = 0;
+    charge = 0;
     streak = 0;
     events.score(0);
     current = index;
@@ -198,21 +268,24 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     if (race && !race.ready(dt)) return;
     const braking = held.has("brake") || brakeTime > 0;
     const throttle = held.has("accelerate") ? fullThrottle : cruiseSpeed;
-    const target = boostTime > 0 ? (race ? raceBoost : fullThrottle) : throttle;
+    const profile = tuning[vehicleId];
+    const target =
+      nitroTime > 0 ? profile.nitro / 3.6 : boostTime > 0 ? (race ? raceBoost : fullThrottle) : throttle;
     const before = distance;
     const oldSpeed = speed;
     if (braking) {
       speed -= 32 * dt;
-      // When the speedometer reads zero, releasing the brake must leave the car parked.
+      // Finish braking at the same point the speedometer rounds to zero.
       if (speed < 0.5 / 3.6) speed = 0;
-      // Releasing the brake maintains the new speed until the driver accelerates.
-      cruiseSpeed = speed;
+      // Race auto-accelerates. In Explore a tap slows cruise, a held pedal resumes it.
+      cruiseSpeed = race ? fullThrottle : held.has("accelerate") ? cruise : Math.min(fullThrottle, speed);
     } else {
-      speed += clamp(target - speed, (boostTime > 0 ? 32 : speed > target ? 8 : 13) * dt);
+      const rate = speed > target ? 8 : nitroTime || boostTime ? 32 : profile.acceleration;
+      speed += clamp(target - speed, rate * dt);
     }
 
     const travel = (oldSpeed + speed) * 0.5 * dt;
-    const turn = steering.step(dt, offset, travel);
+    const turn = steering.step(dt, offset, travel, profile.lateral);
     lean = turn.lean;
     offset += turn.lateral;
     const forward = Math.sqrt(travel * travel - turn.lateral * turn.lateral);
@@ -220,6 +293,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     if (race) {
       const result = race.step(dt, distance, offset, speed, braking);
       ({ distance, offset, speed } = result);
+      if (result.boost > 0) recharge(2);
       boostTime = Math.max(boostTime, result.boost);
       if (race.phase === "finished") {
         stop();
@@ -230,9 +304,9 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
       const outcome = traffic.step(dt, forward, offset, vehicleId);
       if (outcome === "crash") {
         const finalScore = score;
-        resetRun(0);
+        resetRun(current);
         startPending = true;
-        events.section(0);
+        events.section(current);
         events.crash(finalScore);
         return "end";
       }
@@ -249,6 +323,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     }
     brakeTime = Math.max(0, brakeTime - dt);
     boostTime = Math.max(0, boostTime - dt);
+    nitroTime = Math.max(0, nitroTime - dt);
 
     // Test the nose crossing the pickup, including between rendered frames.
     for (const marker of course[current]) {
@@ -259,6 +334,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
         continue;
       }
       picked.add(marker.id);
+      recharge();
       if (!braking) boostTime = Math.max(boostTime, race ? 1 : 1.3);
       events.collect(picked.size);
       if (race) continue;
@@ -326,9 +402,8 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
         audio.start();
       }
     } else if (control === "brake") {
-      held.delete("accelerate");
       brakeTime = 0.24;
-      boostTime = 0;
+      boostTime = nitroTime = 0;
     } else {
       steering.press(control === "left" ? -1 : 1, offset);
     }
@@ -349,6 +424,8 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
   return {
     pause,
     setRace,
+    nitro,
+    gold: view.gold,
     resumeRace() {
       if (!suspended) return;
       suspended = false;
@@ -380,7 +457,7 @@ export function createDriver(canvas: HTMLCanvasElement, stops: Stop[], locale: L
     vehicle(id: Vehicle) {
       if (vehicleId !== id) testDrive = 0;
       vehicleId = id;
-      if (race?.phase === "grid") race = createRace(id, stops.length);
+      if (race?.phase === "grid") race = createRace(id, stops.length, difficulty);
       view.vehicle(id);
       audio.vehicle(id);
       draw();

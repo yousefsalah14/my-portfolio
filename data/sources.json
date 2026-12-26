@@ -1,8 +1,26 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-26",
   "content_language": "en",
   "items": [
+    {
+      "id": "pensgate-portfolio",
+      "kind": "public-portfolio",
+      "url": "https://ahmedezzatportfolio.vercel.app/",
+      "note": "Ahmed Ezzat’s project listings identify the public URLs, product functionality and dashboard screenshot. They do not establish Yousef’s role."
+    },
+    {
+      "id": "pensgate-site",
+      "kind": "official-website",
+      "url": "https://pensgate.com/",
+      "note": "Public storefront with Arabic and English services and a product catalog."
+    },
+    {
+      "id": "pensgate-dashboard-site",
+      "kind": "official-website",
+      "url": "https://dashboard.pensgate.com/",
+      "note": "The dashboard redirects unauthenticated visitors to its sign-in screen."
+    },
     {
       "id": "linkedin-profile",
       "kind": "public-profile",

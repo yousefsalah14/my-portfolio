@@ -22,8 +22,19 @@ type TrafficRow = RoadRow & {
   passed: boolean;
 };
 
-// Rows share a speed so the open lane never closes while the driver approaches it.
-// The first two cars introduce overtaking. Later pairs leave either a side lane or a tight middle gap.
+// Teach overtaking, then leave the pickup line open through the first gate.
+// These are starting gaps. Traffic moves while the player approaches each row.
+const opening = [
+  { gap: 35, lanes: [-1] },
+  { gap: 50, lanes: [1] },
+  { gap: 138, lanes: [-2, 0] },
+  { gap: 201, lanes: [-2, 2] },
+  { gap: 254, lanes: [-2, 1] },
+  { gap: 302, lanes: [-2, 1] },
+  { gap: 351, lanes: [-2, -1] },
+];
+
+// Later groups leave either a side lane or a tight middle gap.
 const formations = [
   [-1],
   [1],
@@ -52,9 +63,8 @@ export function createTraffic() {
   function fill() {
     while (!rows.length || rows[rows.length - 1].gap < 134) {
       const i = sequence++;
-      const gap =
-        i === 0 ? 35 : i === 1 ? 50 : rows[rows.length - 1].gap + (i === 2 ? 54 : 48 + ((i * 7) % 15));
-      const lanes = formations[i % formations.length];
+      const gap = opening[i]?.gap ?? rows[rows.length - 1].gap + 48 + ((i * 7) % 15);
+      const lanes = opening[i]?.lanes ?? formations[i % formations.length];
       const cars = lanes.map((lane, j) => ({
         vehicle: fleet[(i + 3 * j + Math.floor(i / formations.length)) % fleet.length],
         offset: lane * laneWidth,
@@ -71,10 +81,10 @@ export function createTraffic() {
   reset();
 
   // Highlight the nearest gap in the next group. Never steer for the player.
-  function hint(speed: number, offset: number, vehicle: Vehicle) {
+  function hint(speed: number, offset: number, vehicle: Vehicle, early: boolean) {
     if (!speed) return "";
     const row = rows.find((item) => !item.passed);
-    if (!row || row.gap < 0 || row.gap > 5 + Math.max(6, speed - 9) * 1.65) return "";
+    if (!row || row.gap < 0 || (!early && row.gap > 5 + Math.max(6, speed - 9) * 2.2)) return "";
     const blocked = (x: number) =>
       row.cars.some(
         (car) => Math.abs(x - car.offset) < sizes[vehicle].halfWidth + sizes[car.vehicle].halfWidth,

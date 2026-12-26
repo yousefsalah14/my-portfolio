@@ -1,0 +1,448 @@
+.track {
+  --inset: calc(var(--header-height) + 1px);
+  --pin-height: calc(100svh - var(--inset));
+  --scroll-distance: calc(var(--count) * 58svh);
+  margin-bottom: var(--space-4);
+}
+
+.stage {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Keep direct links below the gallery in place while React attaches the controls. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 38rem) {
+  .track:not([data-sticky]) .stage:has(> article:nth-child(2)) {
+    min-height: calc(var(--pin-height) + var(--scroll-distance));
+  }
+}
+
+.scene {
+  --base: #07232d;
+  --ink: #f3fffc;
+  --glow: #7ff5d9;
+  --crop: none;
+  --focus: center 27%;
+  --travel: 0;
+  --diameter: min(64vw, 31svh, 21rem);
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.125rem, 3.5svh, 2rem);
+  padding: 2rem 1rem;
+  border-radius: 1.5rem;
+  overflow: clip;
+  color: var(--ink);
+  background: var(--base);
+}
+
+.scene[data-chapter="lokalmarknaden"] {
+  --base: #113529;
+  --glow: #d8ffa3;
+  --focus: right center;
+  --crop: scale(2.02) translate(-9%, -7%);
+}
+
+.scene[data-chapter="evaaz-lms"] {
+  --base: #10183d;
+  --glow: #adceff;
+  --focus: right center;
+  --crop: scale(1.12);
+}
+
+.scene[data-chapter="pensgate"] {
+  --base: #380f1b;
+  --glow: #ffada7;
+  --focus: right center;
+  --crop: scale(1.03);
+}
+
+.backdrop {
+  position: absolute;
+  z-index: -2;
+  top: 62%;
+  inset-inline-end: 50%;
+  width: max(115%, 74svh);
+  aspect-ratio: 1;
+  transform: translate(calc(50% * var(--reading-direction)), calc(-50% + var(--travel) * 4%));
+  opacity: .54;
+  overflow: hidden;
+  filter: blur(10px);
+}
+
+.backdrop img, .glass img {
+  object-fit: cover;
+  object-position: var(--focus);
+  transform: var(--crop);
+}
+
+.scene::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(var(--base) 7%, transparent 60%, var(--base) 96%);
+}
+
+.copy {
+  width: 100%;
+  max-width: 38rem;
+  text-align: center;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  margin: 0 0 .65rem;
+  color: var(--glow);
+  font: 500 var(--text-label) / 1.4 var(--font-mono);
+}
+
+.category span {
+  flex: none;
+  padding-inline-end: .75rem;
+  border-inline-end: 1px solid currentColor;
+  font-variant-numeric: tabular-nums;
+}
+
+.copy h3 {
+  margin: 0;
+  font: 900 clamp(2.625rem, 13vw, 5rem) / 1 var(--font-wordmark);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: clamp(1rem, 1.55vw, 1.375rem);
+  line-height: 1.5;
+  margin: .875rem 0 0;
+  max-width: 40ch;
+  text-wrap: pretty;
+  margin-inline: auto;
+}
+
+.lens {
+  position: relative;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, white, var(--glow) 8%, var(--base) 42%, #010710 70%, var(--glow));
+  box-shadow: 0 1.8rem 3rem -1rem #0009, 0 0 6rem color-mix(in srgb, var(--glow) 40%, transparent);
+  transform: translateY(calc(var(--travel) * -7%));
+}
+
+.lens::before, .lens::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border: 1px solid color-mix(in srgb, var(--glow) 42%, transparent);
+  border-radius: 50%;
+}
+
+.lens::after {
+  inset: -9%;
+  border-color: color-mix(in srgb, var(--glow) 23%, transparent);
+  border-inline-start-color: var(--glow);
+  transform: rotate(calc(65deg + var(--travel) * 120deg));
+}
+
+.glass {
+  position: absolute;
+  inset: 1.5%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--base);
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 .22rem #ffffff55, inset 0 -.8rem 1rem .15rem #02111da6,
+    inset 0 1rem 1.5rem -.5rem white, inset 0 0 3rem .45rem var(--base);
+  background: radial-gradient(ellipse 50% 22% at 45% 6%, #fff7, transparent),
+    radial-gradient(ellipse 50% 16% at 55% 95%, color-mix(in srgb, var(--glow) 45%, transparent), transparent);
+}
+
+.open {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset-inline-end: 6%;
+  bottom: 6%;
+  width: clamp(3.25rem, 17%, 5rem);
+  aspect-ratio: 1;
+  background: var(--glow);
+  border-radius: 50%;
+  color: var(--base);
+  box-shadow: 0 .5rem 1rem #0004;
+}
+
+.foreground {
+  position: absolute;
+  width: 116%;
+  max-width: none;
+  left: -20%;
+  top: 47%;
+  filter: drop-shadow(0 .85rem .8rem #00172566);
+  transform: translate(calc(var(--travel) * 37%), calc(var(--travel) * -48%)) rotate(-5deg);
+}
+
+.open svg {
+  width: 45%;
+  height: 45%;
+}
+
+.actions {
+  display: flex;
+  gap: .45rem clamp(.875rem, 2vw, 2rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.actions .case {
+  text-decoration: underline;
+  text-underline-offset: .45em;
+  text-decoration-color: var(--glow);
+  text-decoration-thickness: 2px;
+}
+
+.actions a:is(:hover, :focus-visible) {
+  color: var(--glow);
+}
+
+.track[data-sticky] {
+  margin-inline: calc(50% - 50cqi);
+}
+
+.track[data-sticky]::after {
+  content: "";
+  display: block;
+  height: var(--scroll-distance);
+}
+
+[data-sticky] .stage {
+  position: sticky;
+  top: var(--inset);
+  height: var(--pin-height);
+  isolation: isolate;
+  overflow: clip;
+  background: #071219;
+}
+
+[data-sticky] .scene {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  padding-block: 1rem 5rem;
+  transition: opacity 300ms ease;
+}
+
+[data-sticky] .scene[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-sticky] .scene:not([inert]) {
+  z-index: 1;
+}
+
+[data-sticky] :is(.copy, .actions) {
+  transition: opacity 205ms ease 30ms, transform 320ms var(--ease-out) 25ms;
+}
+
+[data-sticky] .scene[inert] :is(.copy, .actions) {
+  opacity: 0;
+  transform: translateY(1.75rem);
+  transition-delay: 0ms;
+}
+
+[data-sticky] .lens {
+  transition: scale 390ms var(--ease-out);
+}
+
+[data-sticky] .scene[inert] .lens {
+  scale: .78;
+}
+
+.chapters {
+  position: absolute;
+  z-index: 2;
+  bottom: .625rem;
+  inset-inline: .625rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(.125rem, 1vw, .875rem);
+  justify-content: center;
+  color: white;
+}
+
+.chapters button, .chapters a {
+  flex: 1;
+  min-width: 2.75rem;
+  max-width: 8.5rem;
+  min-height: 2.875rem;
+  padding: 0;
+  border: none;
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+}
+
+.chapters button:not([aria-current]) {
+  color: #ffffffba;
+}
+
+.chapters .arrow, .chapters a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  flex: none;
+}
+
+.chapters .arrow[aria-disabled="true"] {
+  opacity: .45;
+  cursor: default;
+}
+
+.meter {
+  display: block;
+  height: .2rem;
+  background: #ffffff45;
+  margin: .25rem .15rem .4rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: white;
+  transform: scaleX(0);
+  transform-origin: var(--inline-start-edge);
+}
+
+.chapters a span, .chapters bdi {
+  display: none;
+}
+
+@media (min-width: 43rem) {
+  .chapters bdi, .chapters a span {
+    display: inline;
+  }
+
+  .number {
+    display: none;
+  }
+}
+
+@media (min-width: 56rem), (min-width: 48rem) and (orientation: landscape) {
+  .scene {
+    --diameter: min(31vw, 49svh, 32rem);
+    min-height: 32rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 1.5rem 3%;
+    padding-inline: max(5.5vw, (100% - 85rem) / 2);
+    padding-block: 5rem;
+    justify-items: start;
+  }
+
+  .scene::before {
+    background: linear-gradient(to var(--inline-start-edge), transparent 7%, var(--base) 64%),
+      linear-gradient(to top, var(--base), transparent 27%);
+  }
+
+  .backdrop {
+    width: 77%;
+    top: 50%;
+    inset-inline-end: 27%;
+    opacity: .82;
+    filter: blur(7px);
+  }
+
+  .copy {
+    align-self: end;
+    text-align: start;
+  }
+
+  .copy h3 {
+    font-size: clamp(3rem, 7.8vw, 8.5rem);
+    line-height: .98;
+  }
+
+  .scene[data-chapter="lokalmarknaden"] h3 {
+    font-size: clamp(2.25rem, 5.7vw, 6.125rem);
+  }
+
+  .description {
+    margin-inline: 0;
+    margin-top: 1.5rem;
+  }
+
+  .lens {
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: center;
+  }
+
+  .category, .actions {
+    justify-content: start;
+  }
+
+  .actions {
+    align-self: start;
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+  }
+
+  .chapters {
+    inset-inline: max(5vw, (100% - 85rem) / 2);
+    padding-right: 1.25rem;
+    bottom: 1.5rem;
+    justify-content: start;
+  }
+
+}
+
+@media (width < 48rem) and (height < 47rem) {
+  .scene {
+    --diameter: min(53vw, 26svh);
+    gap: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .lens, .open {
+    transition: scale 350ms var(--ease-out);
+  }
+
+  .lens:hover {
+    scale: 1.035;
+  }
+
+  .lens:hover .open {
+    scale: 1.12;
+  }
+}

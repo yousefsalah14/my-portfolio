@@ -21,7 +21,7 @@ export const featuredCategories = categories.projects.filter(({ id }) => (
   featuredProjects.some((project) => project.category_id === id)
 ));
 
-const arabicProjects: Record<string, Pick<Project, "name" | "category" | "description" | "seo_description" | "contribution" | "production_note" | "capabilities"> & {
+const arabicProjects: Record<string, Pick<Project, "name" | "category" | "summary" | "description" | "seo_description" | "contribution" | "production_note" | "capabilities"> & {
   captions: Record<string, string>;
 }> = arabic.projects;
 
@@ -56,19 +56,20 @@ export function projectPreview(record: Project, locale: Locale) {
     id: project.id,
     name: project.name,
     category: project.category,
+    skills: project.skills.slice(0, 3),
     categoryId: project.category_id,
     href: portfolioPath(locale, project.id),
-    company: project.company,
-    client: project.client,
-    description: project.description,
+    capabilities: project.capabilities,
+    description: project.summary ?? project.description,
     contribution: project.contribution,
     productionUrl: project.production_url,
-    skills: describeSkills(project.skills),
+    artwork: project.spotlight?.image ?? cover?.path,
+    foreground: project.spotlight?.foreground,
+    secondary: project.secondary_preview ?? project.screenshots.findLast((image) => image.path !== cover?.path)?.path,
     cover: cover ? {
       path: cover.path,
       preview: project.preview_image ?? cover.path,
       caption: cover.caption,
-      local: cover.kind === "local_source_preview",
     } : null,
   };
 }

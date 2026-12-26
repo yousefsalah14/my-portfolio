@@ -9,6 +9,7 @@ import {
   Color,
   PlaneGeometry,
   Scene,
+  ShaderMaterial,
   SRGBColorSpace,
   WebGLRenderer,
   Fog,
@@ -18,6 +19,7 @@ import { Geometry, center, ink, ivory, mint, teal } from "./geometry";
 import { landmarks } from "./landmarks";
 import { createBillboards } from "./billboards";
 import type { RoadRow } from "./traffic";
+import type { Ghost } from "./lap";
 import {
   barrier,
   roadEdge,
@@ -135,16 +137,16 @@ function drawToken(ctx: CanvasRenderingContext2D, id: string) {
   }
 }
 
-function sky() {
+function sky(night: boolean) {
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
   canvas.height = 512;
   const ctx = canvas.getContext("2d")!;
   const gradient = ctx.createLinearGradient(0, 0, 0, 222);
-  gradient.addColorStop(0, "#142338");
-  gradient.addColorStop(0.43, "#436178");
-  gradient.addColorStop(0.82, "#ff976d");
-  gradient.addColorStop(1, "#ffe2ac");
+  gradient.addColorStop(0, night ? "#060e24" : "#142338");
+  gradient.addColorStop(0.43, night ? "#1c2556" : "#436178");
+  gradient.addColorStop(0.82, night ? "#674f95" : "#ff976d");
+  gradient.addColorStop(1, night ? "#ec88ab" : "#ffe2ac");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 1024, 512);
   let seed = 26;
@@ -154,22 +156,35 @@ function sky() {
   }
   ctx.fillStyle = "#eefff8b5";
   for (let n = 0; n < 130; n++) ctx.fillRect(rand() * 1024, rand() * 136, 1.4, 1.4);
-  ctx.fillStyle = "#ffdeb044";
+  ctx.fillStyle = night ? "#c79fff23" : "#ffdeb044";
   for (let n = 0; n < 42; n++) ctx.fillRect(rand() * 1024, 105 + rand() * 90, rand() * 96, 3);
-  ctx.fillStyle = "#ffdb8d";
+  ctx.fillStyle = night ? "#d5fbff" : "#ffdb8d";
   ctx.beginPath();
-  ctx.arc(430, 141, 38, 0, Math.PI * 2);
+  ctx.arc(430, 141, night ? 28 : 38, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "#f59a75";
-  for (let n = 0; n < 4; n++) ctx.fillRect(390, 143 + n * 9, 80, n + 1);
+  if (night) {
+    ctx.fillStyle = "#a6dbee";
+    for (const [x, y, r] of [
+      [419, 135, 6],
+      [440, 151, 4],
+      [430, 122, 3],
+    ]) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else {
+    ctx.fillStyle = "#f59a75";
+    for (let n = 0; n < 4; n++) ctx.fillRect(390, 143 + n * 9, 80, n + 1);
+  }
   for (let layer = 0; layer < 2; layer++) {
     for (let x = 0; x < 1024;) {
       const w = rand() * 17 + 6,
         y = 157 + rand() * 33 + layer * 15;
-      ctx.fillStyle = layer ? "#845d62" : "#b57068";
+      ctx.fillStyle = night ? (layer ? "#151832" : "#312753") : layer ? "#845d62" : "#b57068";
       ctx.fillRect(x, y, w, 232 - y);
       ctx.fillRect(x + 3, y - 4, w * 0.6, 7);
-      ctx.fillStyle = "#ffd28b";
+      ctx.fillStyle = night && w < 13 ? "#79fff3" : "#ffd28b";
       for (let j = 0; j < 5; j++) ctx.fillRect(x + rand() * (w - 3), y + rand() * 29, 2, 2);
       x += w;
     }
@@ -253,9 +268,43 @@ export function createScene(
   const grid = gridLines.mesh(paint);
   scene.add(grid);
   const panel = new PlaneGeometry(1, 1);
-  const background = sky();
-  scene.background = background;
-  scene.fog = new Fog(0xf4ad89, 47, 148);
+  // Blend two static pixel skies in one background pass. No per-frame canvas uploads.
+  const sunset = sky(false);
+  const night = sky(true);
+  const skyPaint = new ShaderMaterial({
+    uniforms: {
+      sunset: { value: sunset },
+      night: { value: night },
+      blend: { value: 0 },
+      fit: { value: 1 },
+    },
+    vertexShader: `
+      varying vec2 skyUV;
+      uniform float fit;
+      void main() {
+        skyUV = vec2(0.5 + (uv.x - 0.5) * fit, uv.y);
+        gl_Position = vec4(position.xy * 2.0, 1.0, 1.0);
+      }`,
+    fragmentShader: `
+      varying vec2 skyUV;
+      uniform sampler2D sunset, night;
+      uniform float blend;
+      void main() {
+        gl_FragColor = mix(texture2D(sunset, skyUV), texture2D(night, skyUV), blend);
+        #include <colorspace_fragment>
+      }`,
+    depthWrite: false,
+  });
+  const backdrop = new Mesh(panel, skyPaint);
+  backdrop.frustumCulled = false;
+  backdrop.renderOrder = 1;
+  scene.add(backdrop);
+  const duskFog = new Color(0xf4ad89),
+    nightFog = new Color(0x745885);
+  const duskTint = new Color(0xffffff),
+    nightTint = new Color(0xabaed8);
+  const fog = new Fog(duskFog, 47, 148);
+  scene.fog = fog;
   const copy = driveCopy[locale];
   const sheets: CanvasTexture[] = [];
   const groups: Group[] = [];
@@ -361,6 +410,21 @@ export function createScene(
     for (let n = 0; n < 38; n++)
       beam.box(center(gate) + (n - 18.5) * 0.6, 4.62, gate, 0.6, 0.2, 0.3, n % 2 ? teal : ink);
     if (beam !== g) {
+      // The centre of the timing stripe is the exact lap distance.
+      const width = roadEdge / 14;
+      for (let j = -14; j < 14; j++) {
+        for (const side of [-1, 1]) {
+          const a = gate + side * width;
+          const l = center(gate) + j * width;
+          g.face(
+            [l, 0.026, gate],
+            [l, 0.026, a],
+            [l + width, 0.026, a],
+            [l + width, 0.026, gate],
+            (j % 2 === 0) === side > 0 ? ivory : ink,
+          );
+        }
+      }
       const finish = sign(group, center(gate), 6.28, gate, 16.2, 3.2, copy.finish, "", false, i);
       lastGate = { station, finish, beam: beam.mesh(paint) };
       group.add(lastGate.beam);
@@ -436,7 +500,23 @@ export function createScene(
     boostLights.box(side * 0.56, 0.21, -0.38, 0.08, 0.05, 0.78, ivory);
   }
   const trails = boostLights.mesh(paint);
+  const goldTrail = new MeshBasicMaterial({ color: 0xffc243 });
+  materials.add(goldTrail);
   car.add(trails);
+  const arrows = new Geometry();
+  for (const x of [-0.6, 0.6]) {
+    for (const side of [-1, 1]) {
+      arrows.face(
+        [x + 0.7, 0.04, 0],
+        [x - 0.15, 0.04, side * 1.6],
+        [x - 0.75, 0.04, side * 1.6],
+        [x + 0.1, 0.04, 0],
+        0xffc151,
+      );
+    }
+  }
+  const guide = arrows.mesh(paint);
+  scene.add(guide);
   const shadowMap = contactShadow();
   const shadow = new MeshBasicMaterial({ map: shadowMap, transparent: true, depthWrite: false });
   materials.add(shadow);
@@ -461,6 +541,35 @@ export function createScene(
   materials.add(tailLights);
   type TrafficModel = ReturnType<typeof active.copyForTraffic>;
   const pool = new Map<Vehicle, TrafficModel[]>();
+
+  // Reuse the recorded car's geometry. Keep the replay outside traffic and
+  // fade it near the player so it never conceals the car or implies contact.
+  const ghostPaint = new MeshBasicMaterial({ color: 0x61f3ff, transparent: true, depthWrite: false });
+  materials.add(ghostPaint);
+  let ghostModel: TrafficModel | undefined;
+  let ghostVehicle: Vehicle | undefined;
+  function drawGhost(ghost: Ghost | undefined, s: number, offset: number) {
+    if (ghostModel) ghostModel.root.visible = false;
+    if (!ghost) return;
+    const gap = ghost.distance - s;
+    const separation = Math.hypot(gap, ghost.offset - offset);
+    if (gap < -5 || gap > 92 || separation < 3) return;
+    if (!ghostModel || ghostVehicle !== ghost.vehicle) {
+      if (ghostModel) scene.remove(ghostModel.root);
+      ghostVehicle = ghost.vehicle;
+      ghostModel = model(ghostVehicle).copyForTraffic(ghostPaint);
+      ghostModel.root.traverse((part) => {
+        if (part instanceof Mesh) part.material = ghostPaint;
+      });
+      scene.add(ghostModel.root);
+    }
+    const at = ghost.distance;
+    ghostPaint.opacity = 0.2 * Math.min(1, (separation - 3) / 3, (92 - gap) / 15);
+    ghostModel.root.visible = true;
+    ghostModel.root.position.set(center(at) + ghost.offset, 0, -at);
+    ghostModel.root.rotation.y = -Math.atan((center(at + 3) - center(at - 3)) / 6);
+    ghostModel.roll(at);
+  }
 
   function drawTraffic(rows: RoadRow[], distance: number) {
     for (const fleet of pool.values()) for (const car of fleet) car.root.visible = false;
@@ -548,9 +657,7 @@ export function createScene(
     // Frame the three starting lanes, even on narrow portrait screens.
     raceBack = Math.max(12.6, 1.7 + 6 / (aspect * Math.tan((camera.fov * Math.PI) / 360)));
     camera.updateProjectionMatrix();
-    const fit = Math.min(1, aspect / 2);
-    background.repeat.set(fit, 1);
-    background.offset.x = (1 - fit) / 2;
+    skyPaint.uniforms.fit.value = Math.min(1, aspect / 2);
     return true;
   }
   resize();
@@ -558,6 +665,9 @@ export function createScene(
   return {
     resize,
     vehicle,
+    gold(enabled: boolean) {
+      trails.material = enabled ? goldTrail : paint;
+    },
     previews,
     reduceQuality() {
       if (quality > 0.7) {
@@ -575,6 +685,9 @@ export function createScene(
       boost: number,
       traffic: RoadRow[],
       racing: boolean,
+      hint: string,
+      nitro: boolean,
+      ghost?: Ghost,
     ) {
       if (!width || !height) return;
       const x = center(s),
@@ -584,9 +697,16 @@ export function createScene(
       car.rotation.y = -Math.atan(slope) - lean * 0.21;
       active.drive(s, lean, speed, braking);
       drawTraffic(traffic, s);
+      drawGhost(ghost, s, offset);
       finishes.materials.brake.color.setScalar(braking ? 4.2 : 0.84);
       trails.visible = boost > 0;
-      trails.scale.z = Math.min(1, boost * 4) * (1.35 + 0.23 * Math.sin(s * 1.4));
+      trails.scale.z = Math.min(1, boost * 4) * ((nitro ? 3.4 : 1.35) + 0.23 * Math.sin(s * 1.4));
+      guide.visible = !!hint;
+      if (hint) {
+        const side = hint === "left" ? -1 : 1;
+        guide.position.set(center(s + 8) + offset + side * 1.65, 0, -s - 8);
+        guide.scale.x = side;
+      }
       const tall = vehicleId === "microbus" || vehicleId === "tuktuk";
       const exploreBack = camera.aspect < 0.7 ? 12.9 : 11.2;
       const back = (racing ? raceBack : exploreBack) + speed * 0.044 + (tall ? 0.95 : 0);
@@ -599,6 +719,10 @@ export function createScene(
         -s - 15,
       );
       const length = stops.length * leg;
+      const blend = Math.max(0, Math.min(1, (s - leg) / (2 * leg), (length - s) / leg));
+      skyPaint.uniforms.blend.value = blend;
+      fog.color.lerpColors(duskFog, nightFog, blend);
+      paint.color.lerpColors(duskTint, nightTint, blend);
       for (let i = 0; i < stops.length; i++) {
         const wrap = i === 0 && s > length - 175 ? length : 0;
         const visible = (i + 1) * leg + wrap > s - 25 && i * leg + wrap < s + 175;
@@ -610,7 +734,7 @@ export function createScene(
         for (const item of course[i]) {
           const remaining = item.distance + wrap - s;
           const token = tokens[item.id];
-          token.visible = remaining > -1 && remaining < 112 && (wrap > 0 || !picked.has(item.id));
+          token.visible = remaining > -1 && remaining < 112 && (wrap > 0 ? !racing : !picked.has(item.id));
           if (token.visible) token.position.y = 1.45 + Math.sin(remaining * 0.2) * 0.12;
         }
       }
@@ -640,7 +764,9 @@ export function createScene(
       for (const shape of shapes) shape.dispose();
       for (const material of materials) material.dispose();
       for (const sheet of sheets) sheet.dispose();
-      background.dispose();
+      skyPaint.dispose();
+      sunset.dispose();
+      night.dispose();
       renderer.dispose();
     },
   };

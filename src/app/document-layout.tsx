@@ -1,3 +1,4 @@
+import context from "@data/portfolio-context.json";
 import type { Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -19,7 +20,7 @@ const barlow = localFont({
   display: "swap",
 });
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#282828" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: context.design_direction.colors.background };
 
 // Clear the old fragment before the browser looks for its target.
 const resetHomeScrollOnReload = (locale: Locale) => `

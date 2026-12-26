@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ActionIcon } from "@/components/action-icon";
 import { labels } from "@/lib/labels";
 import { portfolioPath, type Locale } from "@/lib/locale";
@@ -12,6 +12,20 @@ export function MobileNavigation({ locale, links, cvHref }: { locale: Locale; li
   const menu = useRef<HTMLDetailsElement>(null);
   const toggle = useRef<HTMLElement>(null);
   const copy = labels[locale];
+
+  useEffect(() => {
+    function dismiss(event: Event) {
+      if (menu.current?.open && event.target instanceof Node && !menu.current.contains(event.target)) {
+        menu.current.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, []);
 
   return (
     <details

@@ -1,5 +1,6 @@
-import { barrier, laneWidth, leg, type Vehicle } from "./route";
+import { barrier, laneWidth, leg, type Difficulty, type Vehicle } from "./route";
 import { sizes, type RoadRow } from "./traffic";
+import { createLap } from "./lap";
 
 export type RaceStatus = {
   phase: "grid" | "countdown" | "running" | "finished";
@@ -7,6 +8,10 @@ export type RaceStatus = {
   place: number;
   gap: number;
   seconds: number;
+  overtakes: number;
+  best?: number;
+  improved: boolean;
+  hasGhost: boolean;
   draft: "following" | "ready" | "passing" | null;
 };
 
@@ -27,8 +32,10 @@ const sportsCars: Vehicle[] = ["porsche", "lamborghini", "racer"];
 const clamp = (n: number, limit: number) => Math.max(-limit, Math.min(limit, n));
 
 // Use the same clock for all three cars, including the lights and finish times.
-export function createRace(vehicle: Vehicle, sections: number) {
+export function createRace(vehicle: Vehicle, sections: number, difficulty: Difficulty = "sport") {
   const finish = sections * leg;
+  const lap = createLap(vehicle, difficulty, finish);
+  const paceAdjustment = { easy: -7, sport: 0, expert: 10 }[difficulty];
   const player: Standing = { vehicle, distance: 0 };
   const rivals = sportsCars
     .filter((id) => id !== vehicle)
@@ -38,13 +45,14 @@ export function createRace(vehicle: Vehicle, sections: number) {
       const car = { vehicle: id, offset: side * laneWidth, turn: 0 };
       const row: RoadRow = { gap: 0, cars: [car] };
       const entry: Standing = { vehicle: id, distance: 0 };
-      return { side, car, row, entry, speed: 0 };
+      return { side, car, row, entry, speed: 0, ahead: false };
     });
   const rows = rivals.map(({ row }) => row);
   const entries = [player, ...rivals.map(({ entry }) => entry)];
   let phase: RaceStatus["phase"] = "grid";
   let countdown = 3;
   let elapsed = 0;
+  let overtakes = 0;
   let draft: RaceStatus["draft"] = null;
   let following = 0;
   let passing = 0;
@@ -67,6 +75,10 @@ export function createRace(vehicle: Vehicle, sections: number) {
       place,
       gap: Math.round(Math.abs(player.distance - Math.min(finish, reference.distance))),
       seconds: Math.floor(elapsed),
+      overtakes,
+      best: lap.best,
+      improved: lap.improved,
+      hasGhost: lap.hasGhost,
       draft,
     };
   }
@@ -155,7 +167,7 @@ export function createRace(vehicle: Vehicle, sections: number) {
       const burst = 10 * Math.sin(entry.distance / 73 + side * 1.7);
       const assist = Math.min(1, Math.max(0, (finish - entry.distance) / leg - 1));
       const catchUp = Math.max(-5, Math.min(17, -row.gap * 1.7)) * assist;
-      const pace = Math.min(123, 106 + side * 2.4 + burst + catchUp) / 3.6;
+      const pace = (Math.min(123, 106 + side * 2.4 + burst + catchUp) + paceAdjustment) / 3.6;
       rival.speed += clamp(pace - rival.speed, (15 + side * 2) * dt);
       const before = entry.distance;
       let advance = before + rival.speed * dt;
@@ -178,7 +190,17 @@ export function createRace(vehicle: Vehicle, sections: number) {
     }
     elapsed += dt;
     player.distance = distance;
-    for (const rival of rivals) rival.row.gap = rival.entry.distance - distance;
+    lap.record(elapsed, distance, offset);
+    for (const rival of rivals) {
+      const gap = rival.entry.distance - distance;
+      rival.row.gap = gap;
+      // Avoid counting tiny position changes when running side by side.
+      if (gap > 2) rival.ahead = true;
+      if (rival.ahead && gap < -2) {
+        rival.ahead = false;
+        overtakes++;
+      }
+    }
     if (distance >= finish) {
       player.time = elapsed;
       phase = "finished";
@@ -188,6 +210,7 @@ export function createRace(vehicle: Vehicle, sections: number) {
 
   return {
     rows,
+    ghost: () => lap.ghost(elapsed),
     status,
     launch,
     ready,

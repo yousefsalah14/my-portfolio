@@ -15,7 +15,10 @@ function moveMarker(origin: HTMLElement, destination: HTMLElement) {
   const dx = from.left - to.left + (from.width - to.width) / 2;
   const dy = from.top - to.top;
   const vertical = Math.abs(dy) > Math.abs(dx);
-  const animation = destination.animate([
+  // A long diagonal jump between wrapped rows would cross unrelated labels.
+  const animation = destination.animate(Math.abs(dy) > 8 && Math.abs(dx) > 8 ? [
+    { opacity: .25, transform: "scale(.9)" }, { opacity: 1, transform: "none" },
+  ] : [
     { transform: `translate(${dx}px, ${dy}px) scaleX(${from.width / to.width})` },
     { transform: "none" },
   ], { duration: motion.duration.base * 1000, easing: `cubic-bezier(${motion.ease})` });

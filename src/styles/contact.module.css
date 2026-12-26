@@ -8,7 +8,7 @@
   display: grid;
   overflow: clip;
   border: 1px solid var(--panel-border);
-  border-radius: var(--radius-medium);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
   background: var(--color-surface);
   box-shadow: var(--shadow-panel);
 }
@@ -146,6 +146,10 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 clamp(.75rem, 2vw, 1.5rem);
   margin: clamp(.75rem, 1.5vw, 1.25rem) 0 0;
+}
+
+.moreLinks li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .moreLink {
@@ -314,4 +318,70 @@
   .method[data-method="email"]:is(:hover, :focus-visible) .methodArrow {
     transform: translateX(calc(3px * var(--reading-direction)));
   }
+}
+
+@media (width < 48rem) {
+  .panel {
+    --panel-padding: clamp(1rem, 4.5vw, 1.625rem);
+    grid-template-columns: minmax(0, 1fr) 34%;
+    background: radial-gradient(ellipse at 75% 12%, var(--color-track), transparent 55%), var(--color-surface);
+  }
+  .introduction { padding-inline-end: 0; padding-block-end: .875rem; align-self: center; }
+  .title { font-size: clamp(2.75rem, 12vw, 4rem); }
+  .title:lang(ar) { font-size: clamp(2.25rem, 10vw, 3.5rem); }
+  .eyebrow { margin-bottom: .625rem; }
+  .intro { margin-top: .75rem; line-height: 1.5; }
+  .stage { min-block-size: 10rem; background: none; border: 0; }
+  .stage::after { display: none; }
+  .orbits { width: 138%; }
+  .portrait { inline-size: 103%; block-size: 93%; inset-inline-start: auto; left: 50%; }
+  .links { grid-column: 1 / -1; border-top: 1px solid var(--panel-border); }
+  .methods, .moreLinks { max-inline-size: none; }
+}
+
+.flight {
+  position: absolute;
+  width: 30%;
+  top: 12%;
+  left: 0;
+  color: var(--color-portrait-marker);
+  pointer-events: none;
+}
+.flight g { filter: drop-shadow(0 3px 0 #06181f88); }
+.copy {
+  width: 100%;
+  text-align: start;
+  border: 0;
+  border-bottom: 1px solid var(--panel-border);
+  background: transparent;
+  font: inherit;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.copy[data-copied="true"] { color: var(--color-accent-hover); }
+.manual {
+  font-size: .875rem;
+  margin-top: .5rem;
+  color: var(--color-muted);
+}
+.manual bdi { display: block; user-select: all; overflow-wrap: anywhere; color: var(--color-text); }
+@media (scripting: none) {
+  .moreLinks li:has(.copy) { display: none; }
+}
+@media (width < 48rem) {
+  .flight { z-index: 1; top: .5rem; left: -8%; width: 40%; }
+  .flight path[stroke] { display: none; }
+  .stage { overflow: visible; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flight, .orbits { transition: translate .48s var(--ease-out), rotate .7s var(--ease-out); }
+  .panel:has(.links :is(a,button):focus-visible, .copy[data-copied="true"]) .flight {
+    translate: 10% -10%;
+    rotate: -8deg;
+  }
+  .panel:has(.links :focus-visible, .copy[data-copied="true"]) .orbits { rotate: 38deg; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .panel:has(.links :is(a,button):hover) .flight { translate: 10% -10%; rotate: -8deg; }
+  .panel:has(.links :is(a,button):hover) .orbits { rotate: 38deg; }
 }

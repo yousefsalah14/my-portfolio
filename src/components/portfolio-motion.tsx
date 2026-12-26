@@ -82,21 +82,35 @@ function revealContent(gsap: Gsap, element: HTMLElement, wide: boolean) {
 
   const kind = element.dataset.reveal;
   const order = Number(element.dataset.revealOrder ?? 0);
-  if (kind === "role") {
-    const [icon, description] = element.children;
-    const row = gsap.timeline({
-      delay: Math.min(order, 3) * (wide ? .045 : .025),
-      defaults: { duration: wide ? .4 : .28, clearProps: clearStyles },
+  if (kind === "flight") {
+    return gsap.fromTo(element, { x: -58, y: 72, opacity: .1 }, {
+      x: 0, y: 0, opacity: 1, duration: .72, ease: "power3.out", clearProps: clearStyles,
     });
-    row.fromTo(icon, { scale: .68, opacity: .45 }, {
-      scale: 1, opacity: 1, ease: "back.out(1.4)",
-    });
-    row.fromTo(description, { y: wide ? 12 : 6, opacity: .58 }, {
-      y: 0, opacity: 1, ease: "power3.out",
-    }, .04);
-    return row;
   }
-
+  if (kind === "project") {
+    // Keep GSAP transforms off the outer screens so pointer and focus transitions
+    // can run even if the card is already under the pointer on first reveal.
+    const screens = element.querySelectorAll("[data-frame]");
+    const features = element.closest("article")?.querySelectorAll("[data-feature]");
+    const reveal = gsap.timeline({ defaults: { ease: "power3.out" } });
+    // Start when the screens enter view, including on tall, single-column cards.
+    reveal.from(screens, {
+      y: wide ? 56 : 22, scale: .9, opacity: .35, duration: wide ? .45 : .32,
+      stagger: { each: .12, from: "end" }, clearProps: clearStyles,
+    });
+    if (!features?.[0]?.getClientRects().length) return reveal;
+    features.forEach((dot, i) => {
+      const at = i * .48;
+      reveal.fromTo(dot, { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .3 }, at);
+      reveal.to(dot, { opacity: 0, duration: .25, clearProps: clearStyles }, at + .4);
+      if (i > 0 && screens.length > 1) {
+        reveal.to(screens[i % screens.length], {
+          y: wide ? -12 : -6, scale: 1.025, yoyo: true, repeat: 1, duration: .24, ease: "sine.inOut", clearProps: clearStyles,
+        }, at);
+      }
+    });
+    return reveal;
+  }
   const card = kind === "card";
   const distance = wide ? 10 : 5;
 

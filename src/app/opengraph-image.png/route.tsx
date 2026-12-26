@@ -12,6 +12,7 @@ const ringDiameters = [340, 412, 490, 576, 688];
 const ringCenter = { x: 926, y: 330 };
 
 export async function GET() {
+  const { background } = portfolio.design_direction.colors;
   const { sharePortrait } = portfolio.design_direction.character;
   const character = await readFile(join(process.cwd(), "public", sharePortrait.slice(1)));
 
@@ -23,8 +24,8 @@ export async function GET() {
         width: "100%",
         height: "100%",
         overflow: "hidden",
-        backgroundColor: "#282828",
-        backgroundImage: "linear-gradient(108deg, #282828 46%, #20332f 100%)",
+        backgroundColor: background,
+        backgroundImage: `linear-gradient(108deg, ${background} 46%, #103038 100%)`,
         color: "#f5f5f2",
       }}
     >

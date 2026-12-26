@@ -16,6 +16,14 @@ const serviceIcons: Record<string, ActionIconName> = {
   "production-and-maintenance": "server",
 };
 
+const serviceFlow: Record<string, ActionIconName[]> = {
+  "web-applications": ["application", "server", "database"],
+  "websites-and-landings": ["website", "responsive", "form"],
+  "dashboards-and-workflows": ["database", "access", "dashboard"],
+  "apis-and-integrations": ["integration", "server", "events"],
+  "production-and-maintenance": ["application", "testing", "launch"],
+};
+
 const arabicServices: Record<string, Pick<(typeof services.items)[number], "title" | "summary" | "deliverables">> = arabic.services.items;
 
 export function ServicesSection({ locale }: { locale: Locale }) {
@@ -48,6 +56,11 @@ export function ServicesSection({ locale }: { locale: Locale }) {
                     </ul>
                   </div>
                   <div className={styles.technology}>
+                    <div className={styles.flow} aria-hidden="true">
+                      {serviceFlow[service.id]?.map((icon) => (
+                        <span key={icon}><ActionIcon name={icon} size={26} /></span>
+                      ))}
+                    </div>
                     <SkillList locale={locale} skills={describeSkills(service.skills)} variant="service" />
                   </div>
                 </div>

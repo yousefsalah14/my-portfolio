@@ -35,7 +35,6 @@ export function CaseStudy({ locale, slug }: { locale: Locale; slug: string }) {
   const cover = projectCover(project);
   const screenshots = cover ? [cover, ...project.screenshots.filter(({ path }) => path !== cover.path)] : [];
   const next = localizeProject(featuredProjects[index + 1] ?? featuredProjects[0], locale);
-  const publicSource = project.repositories.find(({ visibility }) => visibility === "public");
   const inquiry = new URL(profile.contacts.email_url);
   const subject = copy.caseStudy.subject(project.name.replace(/[\r\n]+/g, " "));
   const body = copy.caseStudy.body(profile.localName, project.name).join("\r\n\r\n");
@@ -54,17 +53,16 @@ export function CaseStudy({ locale, slug }: { locale: Locale; slug: string }) {
         </header>
 
         <div className={styles.caseLayout}>
-          {screenshots.length > 0 && <MediaGallery locale={locale} images={screenshots} label={copy.caseStudy.screenshots(project.name)} eager />}
+          {screenshots.length > 0 && <MediaGallery locale={locale} images={screenshots.map(({ path, caption, kind }) => ({ path, caption, kind }))} label={copy.caseStudy.screenshots(project.name)} eager />}
           <div className={styles.caseSummary}>
             <p className={styles.caseDescription}>{project.description}</p>
-            <div className={styles.projectActions}>
-              {project.production_url && (
-                <NewTabLink locale={locale} className={styles.primaryLink} href={project.production_url}>{copy.liveSite} <ActionIcon name="external" /></NewTabLink>
-              )}
-              {publicSource && (
-                <NewTabLink locale={locale} className={styles.siteLink} href={publicSource.url}>{copy.caseStudy.publicSource} <ActionIcon name="external" /></NewTabLink>
-              )}
-            </div>
+            {project.production_url && (
+              <div className={styles.projectActions}>
+                <NewTabLink locale={locale} className={styles.primaryLink} href={project.production_url}>
+                  {copy.liveSite} <ActionIcon name="external" />
+                </NewTabLink>
+              </div>
+            )}
             {project.production_note && <p className={styles.caseNote}>{project.production_note}</p>}
             {(project.company || project.client) && (
               <dl className={styles.projectFacts}>

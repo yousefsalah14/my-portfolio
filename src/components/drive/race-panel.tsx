@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/locale";
 import { Icon } from "./drive-controls";
-import { driveCopy, type Vehicle } from "./route";
+import { driveCopy, type Difficulty, type Vehicle } from "./route";
 import { raceTime, type RaceStatus, type Standing } from "./race";
 import styles from "./drive.module.css";
 
@@ -40,12 +40,14 @@ type Props = {
   locale: Locale;
   race: RaceStatus;
   order: Standing[];
+  level: Difficulty;
+  collected: number;
   vehicle: Vehicle;
   resume: () => void;
   changeMode: (race: boolean) => void;
 };
 
-export function RacePanel({ locale, race, order, vehicle, resume, changeMode }: Props) {
+export function RacePanel({ locale, race, order, vehicle, level, collected, resume, changeMode }: Props) {
   const copy = driveCopy[locale];
   const finished = race.phase === "finished";
   return (
@@ -75,6 +77,25 @@ export function RacePanel({ locale, race, order, vehicle, resume, changeMode }: 
           </li>
         ))}
       </ol>
+      {finished && (
+        <div className={styles.lapStats}>
+          <div>
+            <Icon kind="star" />
+            {copy.collected} <bdi>{collected}</bdi>
+          </div>
+          <div>
+            <Icon kind="race" />
+            {copy.overtakes} <bdi>{race.overtakes}</bdi>
+          </div>
+          {race.best !== undefined && (
+            <div>
+              <Icon kind="trophy" />
+              {race.improved ? copy.newBest : copy.lapBest} · {copy.levels[level]}
+              <bdi dir="ltr">{raceTime(race.best, true)}</bdi>
+            </div>
+          )}
+        </div>
+      )}
       {!finished && <p>{copy.raceTip}</p>}
       <footer>
         <button onClick={() => changeMode(!finished)}>

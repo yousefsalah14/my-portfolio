@@ -54,4 +54,4 @@ NEXT_PUBLIC_SITE_URL=https://yousefsalah.com SITE_INDEXABLE=false PORTFOLIO_STAT
 
 The build writes a static preview to `out/`. Review the homepage locally before deploying. See [the SEO checklist](docs/SEO.md) for the indexing settings used at launch.
 
-The homepage follows the Hon Tran v2 direction. Selected Work has its own Aristide Benoist-inspired project browser, with a mobile layout and case-study behavior specified in the context.
+The homepage follows the Hon Tran v2 direction. Selected Work includes Gallery, Grid and List views with a shared category filter. The gallery and cards take inspiration from [Faisal Nassef’s projects](https://www.faisalnassef.com/projects). The bilingual work process uses an animated pixel display for its five steps. Skills pairs a circuit board with short explanations for each tool. The work timeline, role cards, and testimonials support mobile layouts in both reading directions.

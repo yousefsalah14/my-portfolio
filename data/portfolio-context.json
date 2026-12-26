@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-26",
   "content_language": "en",
   "project": "Yousef Salah professional portfolio",
   "status": "homepage-preview",
@@ -16,8 +16,8 @@
       "About & Work section with an employer picker, education and volunteering",
       "Roles in software engineering, teaching and competition leadership",
       "Evaaz program roles and sourced results, education and volunteering icons, and the Elsewedy gallery popup",
-      "Services and a filterable project grid with a gallery view and shareable case studies",
-      "Skills section with large transparent logos and a brief fade on scroll",
+      "Services, five workflow steps and filterable Gallery, Grid and List views with shareable case studies",
+      "Full-width skill icons with category filters and an expandable list",
       "Testimonials gallery below Skills with a featured video, attributed quotes and an author picker",
       "GSAP wordmark, gallery transitions, one-time section and media reveals, and count-up statistics. Framer Motion panel changes.",
       "Contact section with featured email and WhatsApp links, profile links, and a suited pixel portrait",
@@ -46,10 +46,10 @@
       "intent": "Use a short introduction, compact technical metadata and a quiet technical backdrop. Show a brief non-blocking full-screen opening count and let the animated Yousef Salah wordmark close the hero at every width. On phones, frame the character and profile details together above the contact buttons."
     },
     "secondary_reference": {
-      "name": "Aristide Benoist",
-      "url": "https://aristidebenoist.com/",
+      "name": "Faisal Nassef",
+      "url": "https://www.faisalnassef.com/projects",
       "applies_to": "selected-work",
-      "intent": "Adapt the narrow project-cover strip, focused project preview, contribution metadata and case-study navigation."
+      "intent": "Use a scroll-driven sequence of circular previews followed by responsive project cards with local artwork and case studies."
     },
     "interpretation": "An original professional engineer portfolio combining these directions, not a direct copy.",
     "mood": [
@@ -60,9 +60,9 @@
       "Personal"
     ],
     "colors": {
-      "background": "#282828",
+      "background": "#0b141b",
       "accent": "#1eaa98",
-      "source": "User-selected attached visual reference"
+      "source": "Deep blue charcoal with the original teal accent"
     },
     "background": "Subtle circuit rings, a dot field and a low-contrast teal glow.",
     "hero_title": "Yousef Salah",
@@ -83,11 +83,11 @@
       "animation_context": "public/images/character/animation-spec.json"
     },
     "project_presentation": {
-      "reference": "https://aristidebenoist.com/",
-      "desktop": "Default to Gallery with thumbnail and arrow navigation. Keep the gallery in the normal page flow so visitors can scroll directly to Skills. Preserve the category filter and Grid.",
-      "mobile": "Place previous and next arrows and scrollable thumbnails above the active preview, which also supports swiping. Offer an image-led List through the view switch. Preserve the category filter and project links. Case study screens use a native swipe gallery with labeled controls.",
+      "reference": "https://www.faisalnassef.com/projects",
+      "desktop": "Use four featured previews with progress, arrow controls and a shortcut to the remaining cards. Preserve the category filter, Grid and List views and Skills link.",
+      "mobile": "Stack the summary, circular preview and accessible project links above numbered chapter controls. Follow with vertical project cards. Keep the List option and category filter. Case study screens use a native swipe gallery with labeled controls.",
       "case_study": "Shareable route, project title, category, company or client, contribution, description, verified stack, captioned screens and live URL when available.",
-      "motion": "Brief crop or opacity changes; preserve native page scrolling, keyboard navigation, and reduced-motion access."
+      "motion": "Use native scrolling, layered previews and brief crossfades. Show static projects in document order on short screens or for reduced motion."
     }
   },
   "planned_sections": [
@@ -124,8 +124,13 @@
       ]
     },
     {
+      "id": "process",
+      "purpose": "Show five steps from user flows to deployment with a synchronized dial and a link to Projects.",
+      "data_files": ["process.json", "arabic.json"]
+    },
+    {
       "id": "projects",
-      "purpose": "Aristide-inspired browser for selected projects with a larger active preview, case studies, descriptions, screenshots, contribution and verified production links.",
+      "purpose": "Show four highlighted projects and image-led cards with links to bilingual case studies and verified production sites. Offer a compact list and keep repository references internal.",
       "data_files": [
         "projects.json",
         "categories.json"
@@ -156,7 +161,7 @@
     },
     {
       "id": "contact",
-      "purpose": "Feature email and WhatsApp, with links to GitHub, LinkedIn, phone and CV below. Show the suited portrait to the right on wider screens and between the intro and contact links on mobile.",
+      "purpose": "Feature email and WhatsApp, with links to LinkedIn, phone and CV below. Show the suited portrait to the right on wider screens and between the intro and contact links on mobile.",
       "data_files": [
         "social-links.json",
         "profile.json"

@@ -129,7 +129,7 @@ export function homepageJsonLd(locale: Locale) {
           image: profilePortraitUrl,
           jobTitle: person.localTitle,
           knowsLanguage: person.languages.map(({ name }) => name),
-          sameAs: [profile.contacts.github, profile.contacts.linkedin],
+          sameAs: [profile.contacts.linkedin],
           homeLocation: {
             "@type": "City",
             name: person.location.city,

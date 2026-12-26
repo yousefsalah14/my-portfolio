@@ -8,7 +8,7 @@ The navigation order is About & Work, Roles, Services, Projects, Skills, Testimo
 
 ## About & Work
 
-Open on Work Experience, with separate Education and Volunteering tabs. The section introduces Yousef with his bio, interests and languages. The employer picker shows official company logos and opens details about the company, Yousef’s role, and related projects. Education shows the university, degree, faculty and honors. Volunteering includes IEEE service, judging and recognition. Project screenshots belong in Projects.
+Open on Work Experience, with separate Education and Volunteering tabs. The section introduces Yousef with his bio, interests and languages. A horizontal timeline shows company logos. Choosing an employer updates the illustrated skyline, position, dates, responsibilities and related projects. The skyline is decorative and does not represent actual offices. The #work and #experience anchors open the work tab. Education shows the university, degree, faculty and honors. Volunteering includes IEEE service, judging and recognition. Project screenshots belong in Projects.
 
 The employer picker takes inspiration from the focused experience view in Brittany Chiang’s earlier portfolio. [Brittany Chiang’s portfolio v4](https://v4.brittanychiang.com/)
 
@@ -18,13 +18,13 @@ At Evaaz, Yousef was **EdTech Developer & Full Stack Developer (Remote)** from A
 
 ## Roles
 
-The Roles section follows About & Work. It groups potential roles by software engineering and teaching and leadership. Each role includes an example from Yousef’s work. Keep potential roles separate from job titles in the work timeline. The English and Arabic pages render the full list in the initial HTML with a link to Contact.
+The Roles section follows About & Work. It groups potential roles by software engineering and teaching and leadership. Explain what Yousef offers in each role without naming projects, clients or employers. Keep potential roles separate from job titles in the work timeline. Show all seven roles together as individual cards with distinct colors and pixel badges. Stack the cards on phones. The English and Arabic pages render the full list in the initial HTML with a link to Contact.
 
 ## Visual direction
 
 The homepage follows the editorial structure of [Hon Tran v2](https://www.hontran.dev/v2). Use an oversized name, tight metadata, a short introduction and generous space around the content. Yousef's original palette, photos and project content give it its own identity.
 
-- Background: `#282828` charcoal.
+- Use `#0b141b` blue charcoal for the dark background.
 - Accent: `#1eaa98` teal.
 - The background uses subtle circuit rings, a dot field and a low-contrast teal glow.
 - Exact hero title: **Yousef Salah**.
@@ -32,17 +32,21 @@ The homepage follows the editorial structure of [Hon Tran v2](https://www.hontra
 - The hero character waves once, adding two steps on larger screens. The greeting stays in place and opens shortcuts to the featured case study, CV and Contact. See `public/images/character/animation-spec.json` for the compact wave sheet, full-size illustrations and frame order.
 - Use the suited portrait in the header, footer, browser tab and homepage link preview. The square Teams version is in `docs/references/character/`.
 
+## How I work
+
+Between Services and Projects, the steps in `data/process.json` and `data/arabic.json` describe planning, interfaces, backend work, testing and deployment. A pixel display illustrates the selected step. Its five buttons and the expandable step descriptions share one selection. Mirror the control order in Arabic.
+
 ## Projects
 
-Use [Aristide Benoist](https://aristidebenoist.com/) as the reference for how projects appear and open. The reference uses a horizontal strip of narrow image previews and a focused project view with its title, type, role, client and a route to explore it.
+[Faisal Nassef’s projects](https://www.faisalnassef.com/projects) guide the presentation. Keep the two-part layout, using real project visuals and links to Yousef’s case studies.
 
-The mobile layout draws on the image scale and fine separators in [Basement Studio’s showcase](https://basement.studio/showcase). A compact toolbar and flat thumbnail strip leave space for the full-width preview, with project details set below it.
-
-- **Gallery.** Show one active preview and a scrollable thumbnail strip, with previous and next arrows at every screen size. On phones, place the controls and thumbnails above the swipeable image and the case study link directly beneath the title. Keep thumbnail names accessible at every width. Keep the gallery in the normal page flow and include a direct link to Skills. Preview changes are immediate when reduced motion is enabled.
-- **List and Grid.** The view switch offers an image-led list on phones and a grid on larger screens. Both presentations share the category filter, project details and links. In case studies, additional screenshots use a native swipe gallery with visible previous and next controls.
+- **Gallery.** The first four featured entries share a full-width stage with a circular preview, a short summary and a progress bar for each project. Scroll normally, jump using a project name or number, use previous and next, or skip to the cards. On short screens or with reduced motion, show each project in document order.
+- **Cards.** Show the remaining projects in a mix of paired and full-width cards. Stack them on phones. Use each project’s category, local images and first three capabilities. On phones, Gallery uses compact previews after the four lead stories. Grid shows all matching cards with descriptions and feature lists. List shows compact rows with a thumbnail, title, category and a case study link. Category filters apply across all three views. Preserve the shortcut to Skills.
 - **Project detail.** Give each project a shareable route such as `/work/evaaz-lms`. Show the available screens with captions, the contribution, verified technologies and a clearly labeled live-site link where available. Omit unknown dates and unavailable production links. Label the Evaaz LMS screenshot as the public sign-in screen.
 - **Project inquiries.** “Build something like this” opens an email draft naming the current project, with prompts about what to build, who will use it and when to launch.
 - **Motion.** Load the first meaningful preview promptly and defer other images. Keep state changes short, avoid scroll capture and keep all project links usable when motion is reduced.
+
+Fast Order, ChatTna, Shopping and StudGo have screenshots of their locally built interfaces. The screens use sample data or a demo catalog. Keep GitHub links and screenshot provenance in the internal records. The website offers case studies and verified production links.
 
 ## Services and later content
 
@@ -50,11 +54,11 @@ Domains are planned. Project entries include descriptions, contribution details,
 
 Services uses expandable entries with deliverables and readable skill marks. The category icons share the CTA's teal palette. Pair the skill names in `services.json` with their matching local icon or a symbol for the skill.
 
-The Skills section sits below Projects. The All tab opens by default with six skills and a Show more control for the full list. Place Show less below the expanded list. Each category tab shows its complete list. On phones, use two rows of category buttons and three columns of skill tiles. The section groups technologies and practices from the CV, project records, public GitHub code, and Yousef's confirmations. Show labeled icons with soft shadows and a brief fade when switching categories. Keep the icons static when reduced motion is enabled. Project cards use a compact version of the same icons and labels.
+The Skills section sits below Projects. The All tab opens by default with six skills and a Show more control for the full list. Place Show less below the expanded list. Each category tab shows its complete list. On phones, use two rows of category buttons and three columns of skill tiles. The section groups technologies and practices from the CV, project records, public GitHub code, and Yousef's confirmations. Arrange labeled icons around a circuit board. Selecting a skill highlights its connection and displays the use from skills.json or the matching skill_uses entry in arabic.json. Keep all project previews and links in Selected Work. Keep the icons static when reduced motion is enabled. Case studies show the verified technology list.
 
-Keep the main Evaaz Academy website, WAICY program website, and Evaaz LMS as separate projects. [Evaaz Academy website](https://evaaz.com/)
+Keep Evaaz WAICY and Evaaz LMS separate. The old academy landing page is retired. PensGate and PensGate Dashboard are distinct projects. Yousef contributed to the backend of both. The dashboard requires authentication. The overview image comes from [Ahmed Ezzat’s public portfolio](https://ahmedezzatportfolio.vercel.app/).
 
-Testimonials sits directly below Skills. The full-width preview opens on Dr Ahmed Omar’s video and loads playback when requested. The author strip sits above the featured testimonial and scrolls horizontally on narrow screens. Visitors can choose an author or use the previous and next controls. Each testimonial shows the company badge, speaker’s name and role where supplied.
+Testimonials sits directly below Skills. The full-width preview opens on Dr Ahmed Omar’s video and loads playback when requested. The author strip sits above the featured testimonial and scrolls horizontally on narrow screens. Visitors can choose an author, swipe the preview or use the previous and next controls. Native video controls remain available during playback. Each testimonial shows the company badge, speaker’s name and role where supplied.
 
 The content is stored in `data/`, with `portfolio-context.json` as the machine-readable brief. `services.json` describes capabilities supported by prior work. `domains.json` connects industry contexts to actual projects. `testimonials.json` contains the approved quotes, video and attribution details.
 
@@ -70,13 +74,13 @@ Mobile-first is mandatory. Typography, timelines and images must reflow without 
 
 Motion is progressive enhancement: brief, responsive and non-blocking. Honor `prefers-reduced-motion`, retain native scrolling and avoid long intros or slow transitions. The content must remain accessible when animation is disabled.
 
-Use GSAP for the two-part hero title, project transitions and one-time section, image, card and statistic entrances. Use Framer Motion's mini module for panel changes. Keep the hero, headings and final statistics readable from the initial HTML. [Motion notes and references](THEME.md)
+Use native scroll progress and CSS transitions for the project gallery. Use GSAP for the two-part hero title and one-time section, image, card and statistic entrances. Use Framer Motion's mini module for panel changes. Keep the hero, headings and final statistics readable from the initial HTML. [Motion notes and references](THEME.md)
 
 The regular homepage remains the default. Drive my portfolio opens [Yousef Portfolio Map](INTERACTIVE-PORTFOLIO.md), the optional Three.js experience at `/drive/` or `/ar/drive/`. Keep the racing code out of the professional site’s bundles.
 
 ## Data integrity
 
-Treat company/client attribution separately from individual contribution. Preserve unknown technology stacks and exact dates as unknown. Repository work is not automatically a commercial delivery. Screenshots from a local source preview must retain that label. No private repository links, invented metrics, prices, reviews or outcomes.
+Treat company/client attribution separately from individual contribution. Preserve unknown technology stacks and exact dates as unknown. Repository work is not automatically a commercial delivery. Keep screenshot origin in project data and case-study notes. Omit source badges from all project cards. No private repository links, invented metrics, prices, reviews or outcomes.
 
 Show testimonials only after verifying the quote, author details and permission to display attribution. Hide the section while the collection is empty.
 

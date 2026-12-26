@@ -76,7 +76,7 @@ for (const file of files) {
     await walk(document, name);
   } catch (error) { fail(`${name}: ${error.message}`); }
 }
-const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context', 'arabic', 'roles'];
+const required = ['profile', 'cv', 'projects', 'skills', 'work-timeline', 'activity-timeline', 'education', 'social-links', 'categories', 'sources', 'services', 'domains', 'testimonials', 'portfolio-context', 'arabic', 'process', 'roles'];
 for (const name of required) if (!documents.has(`data/${name}.json`)) fail(`Required data/${name}.json is missing or invalid`);
 const get = (name) => documents.get(`data/${name}.json`);
 const projectItems = get('projects')?.items ?? [];
@@ -96,6 +96,7 @@ const publicRepositories = new Set([
   'https://github.com/yousefsalah14/chatApp-backend',
   'https://github.com/yousefsalah14/e-commerce-Frontend-',
   'https://github.com/yousefsalah14/E-commerce-Backend-',
+  'https://github.com/yousefsalah14/studgo',
   'https://github.com/yousefsalah14/jobSearch',
   'https://github.com/yousefsalah14/jobSearch-front',
 ]);
@@ -130,6 +131,7 @@ for (const project of projectItems) {
   const label = `Project ${project.id}`;
   if (!isText(project.name) || !isText(project.description)) fail(`${label}: name and description are required`);
   if (project.tier === 'featured' && !isText(project.seo_description)) fail(`${label}.seo_description: English search description required`);
+  if (project.tier === 'featured' && !isText(project.summary)) fail(`${label}.summary: English gallery summary required`);
   if (!Object.hasOwn(project, 'production_url')) fail(`${label}: production_url must be explicit (URL or null)`);
   else if (project.production_url !== null && !/^https:\/\//.test(project.production_url)) fail(`${label}: invalid production URL`);
   if (!Array.isArray(project.screenshots)) fail(`${label}: screenshots must be an array, even when empty`);
@@ -229,7 +231,7 @@ if (arabic) {
 
   for (const project of projectItems.filter(({ tier }) => tier === 'featured')) {
     const translation = arabic.projects?.[project.id];
-    checkTranslatedFields(project, translation, ['name', 'category', 'description', 'contribution', 'production_note', 'capabilities'], `projects.${project.id}`);
+    checkTranslatedFields(project, translation, ['name', 'category', 'summary', 'description', 'contribution', 'production_note', 'capabilities'], `projects.${project.id}`);
     if (!hasArabicText(translation?.seo_description)) fail(`projects.${project.id}.seo_description: Arabic search description required`);
     for (const image of project.screenshots ?? []) {
       checkTranslation(image.caption, translation?.captions?.[image.path], `projects.${project.id} ${image.path}`);
@@ -240,6 +242,21 @@ if (arabic) {
     for (const { id, label } of get('categories')?.[group] ?? []) {
       checkTranslation(label, translations?.[id], `${group} category ${id}`);
     }
+  }
+
+  for (const tool of get('skills')?.items ?? []) {
+    if (!isText(tool.use) || !hasArabicText(arabic.skill_uses?.[tool.id])) {
+      fail(`skills.${tool.id}: a short explanation is required in both languages`);
+    }
+  }
+
+  const workflow = get('process');
+  checkTranslatedFields(workflow, arabic.process, ['title', 'next'], 'process');
+  if (workflow?.steps?.length !== 5 || arabic.process?.steps?.length !== 5) fail('Five process steps are required in each language');
+  for (const [index, step] of (workflow?.steps ?? []).entries()) {
+    const fields = ['title', 'body', 'result'];
+    for (const key of fields) if (!isText(step[key])) fail(`process.steps[${index}].${key}: English text required`);
+    checkTranslatedFields(step, arabic.process?.steps?.[index], fields, `process.steps[${index}]`);
   }
 
   const services = get('services');

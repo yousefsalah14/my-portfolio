@@ -10,9 +10,9 @@ const indexable = process.env.SITE_INDEXABLE === "true";
 assert(!indexable || configuredOrigin, "The indexable export needs an explicit canonical origin");
 const out = resolve("out");
 const readData = async (file) => JSON.parse(await readFile(resolve("data", file), "utf8"));
-const [profile, arabic, projects, context, roles] = await Promise.all([
+const [profile, arabic, projects, context, roles, workflow, skills] = await Promise.all([
   readData("profile.json"), readData("arabic.json"), readData("projects.json"), readData("portfolio-context.json"),
-  readData("roles.json"),
+  readData("roles.json"), readData("process.json"), readData("skills.json"),
 ]);
 const origin = new URL(configuredOrigin || profile.contacts.portfolio).origin;
 if (indexable) assert.equal(`${origin}/`, profile.contacts.portfolio, "Published origin must match the CV portfolio link");
@@ -58,6 +58,7 @@ for (const project of [null, ...caseStudies]) {
     const expectedDescription = (localizedProject ?? localizedProfile).seo_description;
     expectedSitemap.set(canonical, { languages, images: sitemapImages });
     const html = await readFile(resolve(out, `.${path}index.html`), "utf8");
+    assert(!html.includes("github.com/yousefsalah14"), `GitHub link exposed at ${path}`);
     const document = attributes(html.match(/<html\b[^>]*>/)?.[0] ?? "");
     const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? "";
     const title = decodeHtml(head.match(/<title>([^<]+)<\/title>/)?.[1] ?? "");
@@ -110,9 +111,24 @@ for (const project of [null, ...caseStudies]) {
       assert.equal(person?.name, profile.display_name, `Profile name at ${path}`);
       assert.equal(person?.jobTitle, localizedProfile.title, `Profile role at ${path}`);
       assert.deepEqual(person?.knowsLanguage, localizedProfile.languages.map(({ name }) => name), `Spoken languages at ${path}`);
+      const steps = locale === "ar" ? arabic.process.steps : workflow.steps;
+      assert.equal(visible.match(/aria-controls="step-\d+"/g)?.length, steps.length, `Each process step has a button at ${path}`);
+      const processText = decodeHtml(visible.match(/<section\b[^>]*id="process"[^>]*>([\s\S]*?)<\/section>/)?.[1]?.replace(/<[^>]+>/g, "") ?? "");
+      for (const { title, body, result } of steps) {
+        assert([title, body, result].every((value) => processText.includes(value)), `Missing work step at ${path}: ${title}`);
+      }
+      assert.equal(visible.match(/aria-controls="project-results"/g)?.length, 3, `Gallery, Grid and List choices at ${path}`);
+      const toolkit = visible.match(/<section\b[^>]*id="skills"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+      assert(toolkit.includes('id="skill-tools"') && !toolkit.includes('/projects/') && !toolkit.includes('/work/'), `Skills only at ${path}`);
+      assert.equal(toolkit.match(/aria-controls="skill-display"/g)?.length, skills.preview_skill_ids.length, `Skill choices at ${path}`);
+      for (const id of skills.preview_skill_ids) {
+        const tool = skills.items.find((item) => item.id === id);
+        assert(tool && toolkit.includes(tool.name), `Missing skill ${id} at ${path}`);
+      }
       const section = visible.match(/<section\b[^>]*id="roles"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
       const text = decodeHtml(section.replace(/<[^>]+>/g, ""));
       const items = roles.groups.flatMap(({ items }) => items).map((item) => locale === "ar" ? arabic.roles.items[item.id] : item);
+      assert.equal(section.match(/<li\b[^>]*data-role=/g)?.length, items.length, `Individual role cards at ${path}`);
       assert.equal(page.hasPart?.["@id"], `${canonical}#roles`, `Roles section URL at ${path}`);
       assert.deepEqual(page.hasPart?.mainEntity?.itemListElement?.map(({ name }) => name), items.map(({ title }) => title),
         `Localized role list at ${path}`);
@@ -121,7 +137,7 @@ for (const project of [null, ...caseStudies]) {
         assert(text.includes(title) && text.includes(summary), `Missing visible role at ${path}: ${title}`);
       }
       assert.equal(person?.worksFor?.name, profile.current_company.name, `Employer in structured data at ${path}`);
-      assert.deepEqual(person?.sameAs, [profile.contacts.github, profile.contacts.linkedin], `Profile links at ${path}`);
+      assert.deepEqual(person?.sameAs, [profile.contacts.linkedin], `Profile links at ${path}`);
       assert.equal(page?.primaryImageOfPage?.url, portraitUrl, `Primary image at ${path}`);
       assert.equal(person?.image, portraitUrl, `Profile image in structured data at ${path}`);
       assert.equal(metadata["og:site_name"], profile.display_name, `Open Graph site name at ${path}`);
@@ -160,6 +176,7 @@ for (const project of [null, ...caseStudies]) {
         assert(pageLinks.has(`${path}work/${id}/`), `Case-study link missing from homepage at ${path}`);
       }
     } else {
+      for (const screenshot of project.screenshots) expectedAssets.add(screenshot.path);
       const breadcrumbs = graph.find((item) => item["@type"] === "BreadcrumbList");
       assert(title.includes(localizedProject.name) && title.includes(localizedProject.category) && title.endsWith(localizedProfile.display_name),
         `Localized case-study title at ${path}`);

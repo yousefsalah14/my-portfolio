@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-12-26",
   "content_language": "en",
   "projects": [
     {
@@ -26,6 +26,10 @@
     {
       "id": "forms",
       "label": "Forms and workflows"
+    },
+    {
+      "id": "dashboards",
+      "label": "Dashboards"
     },
     {
       "id": "commerce",

@@ -1,4 +1,6 @@
 import { Fragment } from "react";
+import arabic from "@data/arabic.json";
+import workflow from "@data/process.json";
 import context from "@data/portfolio-context.json";
 import social from "@data/social-links.json";
 import { AboutWork } from "@/components/about-work";
@@ -14,6 +16,7 @@ import { ServicesSection } from "@/components/services-section";
 import { SiteFrame } from "@/components/site-chrome";
 import { SkillsSection } from "@/components/skills-section";
 import { TestimonialsSection } from "@/components/testimonials-section";
+import { WorkProcess } from "@/components/work-process";
 import { labels } from "@/lib/labels";
 import { portfolioPath, type Locale } from "@/lib/locale";
 import { portfolioProfile } from "@/lib/portfolio-profile";
@@ -92,6 +95,7 @@ export function PortfolioHome({ locale }: { locale: Locale }) {
         <AboutWork locale={locale} />
         <RolesSection locale={locale} />
         <ServicesSection locale={locale} />
+        <WorkProcess copy={locale === "ar" ? arabic.process : workflow} />
         <ProjectsSection locale={locale} />
         <SkillsSection locale={locale} />
         <TestimonialsSection locale={locale} />

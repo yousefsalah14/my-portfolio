@@ -10,6 +10,7 @@ Prepared from the enhanced CV, user corrections and verified project records.
 | `cv.json` | Structured CV references and document paths |
 | `work-timeline.json` | Six employment entries and the Elsewedy Electric internship, with original date precision |
 | `activity-timeline.json` | Volunteering, teaching, awards and judging; undated entries remain undated |
+| `process.json` | Five workflow steps with real project examples and deliverables |
 | `projects.json` | Client and technical projects with descriptions, contributions, categories, skills, and screenshots |
 | `skills.json` | Skills from the CV, projects, public GitHub code, and user confirmations |
 | `education.json` | Degree, institution, dates and grade |
